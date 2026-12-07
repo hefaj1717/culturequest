@@ -1,0 +1,11 @@
+node_modules
+.expo
+dist
+coverage
+pnpm-lock.yaml
+supabase/.temp
+packages/db-types/src/database.ts
+supabase/config.toml
+docs/
+CLAUDE.md
+START.md

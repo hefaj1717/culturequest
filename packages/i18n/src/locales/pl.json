@@ -1,0 +1,85 @@
+{
+  "common": {
+    "retry": "Spróbuj ponownie",
+    "close": "Zamknij",
+    "back": "Wstecz",
+    "loading": "Ładowanie",
+    "errorTitle": "Coś poszło nie tak",
+    "errorBody": "Nie udało się pobrać danych. Sprawdź internet i spróbuj jeszcze raz.",
+    "noPhoto": "Brak zdjęcia: {{place}}"
+  },
+  "tabs": {
+    "home": "Główna",
+    "discover": "Odkrywaj",
+    "quests": "Questy",
+    "profile": "Profil"
+  },
+  "home": {
+    "title": "Dziś w Lublinie",
+    "empty": "Wydarzenia z miasta pojawią się tu już wkrótce."
+  },
+  "discover": {
+    "title": "Odkrywaj",
+    "empty": "Tu znajdziesz wszystko, co dzieje się w Lublinie."
+  },
+  "quests": {
+    "title": "Questy",
+    "empty": "Pierwsze questy po Lublinie są w przygotowaniu."
+  },
+  "profile": {
+    "title": "Profil",
+    "empty": "Po zalogowaniu zobaczysz tu swój paszport i XP.",
+    "devComponents": "Komponenty (tryb deweloperski)"
+  },
+  "sheet": {
+    "dismissHint": "Przesuń w dół albo stuknij poza arkuszem, żeby zamknąć"
+  },
+  "events": {
+    "going_one": "{{count}} osoba się wybiera",
+    "going_few": "{{count}} osoby się wybierają",
+    "going_many": "{{count}} osób się wybiera",
+    "going_other": "{{count}} osoby się wybiera"
+  },
+  "dev": {
+    "title": "Komponenty",
+    "themeLabel": "Motyw",
+    "themeSystem": "Systemowy",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "sectionText": "Tekst",
+    "sectionButtons": "Przyciski",
+    "sectionCards": "Karty i lista",
+    "sectionChips": "Filtry",
+    "sectionImages": "Zdjęcia",
+    "sectionStates": "Stany ekranu",
+    "sectionSheet": "Arkusz",
+    "sampleDisplay": "Odkrywaj",
+    "sampleTitle": "Noc Kultury na Starym Mieście",
+    "sampleHeading": "Teraz w mieście",
+    "sampleItemTitle": "Koncert w Centrum Spotkania Kultur",
+    "sampleBody": "Wieczór z muzyką klezmerską na dziedzińcu Zamku Lubelskiego. Wstęp wolny, warto przyjść wcześniej.",
+    "sampleSecondary": "Plac Litewski 2 · 19:00",
+    "sampleCaption": "Pieczątka do paszportu",
+    "sampleLabel": "Wybieram się",
+    "buttonPrimary": "Zapisz",
+    "buttonAccent": "Zrób check-in",
+    "buttonOutline": "Pokaż na mapie",
+    "buttonText": "Więcej",
+    "buttonDisabled": "Niedostępne",
+    "buttonLoading": "Zapisywanie",
+    "cardBody": "Teatr NN, Grodzka 21 · jutro 18:00",
+    "listItemTitle": "Brama Krakowska",
+    "listItemSubtitle": "Muzeum Narodowe w Lublinie",
+    "chipToday": "Dziś",
+    "chipWeekend": "Weekend",
+    "chipFree": "Za darmo",
+    "chipMusic": "Muzyka",
+    "imagePlace": "Zamek Lubelski",
+    "emptySample": "Na dziś nie ma więcej wydarzeń. Zajrzyj jutro rano.",
+    "emptyAction": "Pokaż cały tydzień",
+    "openSheet": "Otwórz arkusz",
+    "sheetTitle": "Filtry",
+    "sheetBody": "Tu w Etapie 4 pojawią się filtry wydarzeń: dzień, dzielnica, rodzaj.",
+    "sheetApply": "Zastosuj"
+  }
+}

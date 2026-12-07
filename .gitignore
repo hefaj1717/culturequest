@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# generated native folders (Continuous Native Generation)
+/apps/mobile/ios
+/apps/mobile/android
+.kotlin/
+
+# signing material
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Metro
+.metro-health-check*
+
+# env files – never commit secrets
+.env
+.env.*
+!.env.example
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# test & build output
+coverage/
+*.tsbuildinfo
+
+# logs
+npm-debug.*
+pnpm-debug.log*
+*.log
+
+# OS / editors
+.DS_Store
+.idea/

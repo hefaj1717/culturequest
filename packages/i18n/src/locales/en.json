@@ -1,0 +1,83 @@
+{
+  "common": {
+    "retry": "Try again",
+    "close": "Close",
+    "back": "Back",
+    "loading": "Loading",
+    "errorTitle": "Something went wrong",
+    "errorBody": "We couldn't load this. Check your connection and try again.",
+    "noPhoto": "No photo: {{place}}"
+  },
+  "tabs": {
+    "home": "Home",
+    "discover": "Discover",
+    "quests": "Quests",
+    "profile": "Profile"
+  },
+  "home": {
+    "title": "Today in Lublin",
+    "empty": "Events from around the city will show up here soon."
+  },
+  "discover": {
+    "title": "Discover",
+    "empty": "Everything happening in Lublin will be here."
+  },
+  "quests": {
+    "title": "Quests",
+    "empty": "The first quests around Lublin are on their way."
+  },
+  "profile": {
+    "title": "Profile",
+    "empty": "Sign in to see your passport and XP here.",
+    "devComponents": "Components (development)"
+  },
+  "sheet": {
+    "dismissHint": "Swipe down or tap outside the sheet to close"
+  },
+  "events": {
+    "going_one": "{{count}} person is going",
+    "going_other": "{{count}} people are going"
+  },
+  "dev": {
+    "title": "Components",
+    "themeLabel": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "sectionText": "Text",
+    "sectionButtons": "Buttons",
+    "sectionCards": "Cards and list",
+    "sectionChips": "Filters",
+    "sectionImages": "Images",
+    "sectionStates": "Screen states",
+    "sectionSheet": "Sheet",
+    "sampleDisplay": "Discover",
+    "sampleTitle": "Culture Night in the Old Town",
+    "sampleHeading": "On in the city now",
+    "sampleItemTitle": "Concert at the Centre for the Meeting of Cultures",
+    "sampleBody": "An evening of klezmer music in the courtyard of Lublin Castle. Free entry – come early.",
+    "sampleSecondary": "Plac Litewski 2 · 7 pm",
+    "sampleCaption": "Passport stamp",
+    "sampleLabel": "I'm going",
+    "buttonPrimary": "Save",
+    "buttonAccent": "Check in",
+    "buttonOutline": "Show on map",
+    "buttonText": "More",
+    "buttonDisabled": "Unavailable",
+    "buttonLoading": "Saving",
+    "cardBody": "NN Theatre, Grodzka 21 · tomorrow 6 pm",
+    "listItemTitle": "Kraków Gate",
+    "listItemSubtitle": "National Museum in Lublin",
+    "chipToday": "Today",
+    "chipWeekend": "Weekend",
+    "chipFree": "Free",
+    "chipMusic": "Music",
+    "imagePlace": "Lublin Castle",
+    "emptySample": "No more events today. Check back tomorrow morning.",
+    "emptyAction": "Show the whole week",
+    "openSheet": "Open sheet",
+    "sheetTitle": "Filters",
+    "sheetBody": "Event filters arrive here in stage 4: day, district, type.",
+    "sheetApply": "Apply"
+  }
+}
