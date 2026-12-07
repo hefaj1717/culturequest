@@ -6,7 +6,12 @@
     "loading": "Loading",
     "errorTitle": "Something went wrong",
     "errorBody": "We couldn't load this. Check your connection and try again.",
-    "noPhoto": "No photo: {{place}}"
+    "noPhoto": "No photo: {{place}}",
+    "live": "Live",
+    "clearSearch": "Clear search",
+    "notBuiltTitle": "Not ready yet",
+    "notBuiltBody": "This screen is coming in a later stage.",
+    "ok": "OK"
   },
   "tabs": {
     "home": "Home",
@@ -15,28 +20,125 @@
     "profile": "Profile"
   },
   "home": {
-    "title": "Today in Lublin",
-    "empty": "Events from around the city will show up here soon."
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "hello": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "notifications": "Notifications",
+    "notificationsUnread_one": "Notifications, {{count}} new",
+    "notificationsUnread_other": "Notifications, {{count}} new",
+    "now": "Happening now",
+    "liveUntil": "{{place}} · until {{time}}",
+    "imHere": "I'm here",
+    "upcoming": "Today and tomorrow",
+    "all": "See all",
+    "allEvents": "All events",
+    "upcomingEmpty": "Nothing else today or tomorrow. Have a look in Discover.",
+    "upcomingEmptyAction": "Discover",
+    "quest": "Your active quest",
+    "questSuggestion": "How about this quest?",
+    "questEmpty": "New quests around Lublin are on their way.",
+    "ranking": "Universities this month",
+    "rankingCaption": "Average XP per active student",
+    "rankingAll": "Full ranking",
+    "rankingFull": "Full university ranking",
+    "rankingMine": "Your university",
+    "rankingRow": "Rank {{rank}}: {{name}}, {{xp}} XP",
+    "rankingEmpty": "The ranking started in December. The first podium comes in January."
   },
   "discover": {
     "title": "Discover",
-    "empty": "Everything happening in Lublin will be here."
+    "empty": "Nothing matches these filters. Try widening them.",
+    "emptyNoEvents": "Nothing planned for the next few days. Check back tomorrow.",
+    "clearFilters": "Clear filters",
+    "view": "View",
+    "viewList": "List",
+    "viewMap": "Map",
+    "searchPlaceholder": "Events, places, organisers",
+    "filters": "Filters",
+    "filterToday": "Today",
+    "filterWeekend": "This weekend",
+    "filterFree": "Free",
+    "filterEnglish": "In English",
+    "filterCategories": "Categories",
+    "filterCategoriesCount": "Categories: {{count}}",
+    "categoriesTitle": "Categories",
+    "showResults_one": "Show {{count}} event",
+    "showResults_other": "Show {{count}} events"
   },
   "quests": {
     "title": "Quests",
-    "empty": "The first quests around Lublin are on their way."
+    "empty": "The first quests around Lublin are on their way.",
+    "progress_one": "{{done}} of {{count}} place",
+    "progress_other": "{{done}} of {{count}} places",
+    "stops_one": "{{count}} place",
+    "stops_other": "{{count}} places",
+    "summary": "{{stops}} · {{xp}} XP"
   },
   "profile": {
     "title": "Profile",
-    "empty": "Sign in to see your passport and XP here.",
-    "devComponents": "Components (development)"
+    "devComponents": "Components (development)",
+    "settings": "Settings",
+    "levelLine": "Level {{level}} · {{name}}",
+    "xp": "{{xp}} XP",
+    "toNextLevel": "{{xp}} XP to {{name}}",
+    "maxLevel": "You're at the top level",
+    "levelProgress": "Level progress: {{percent}}%",
+    "tokens_one": "{{count}} token to spend",
+    "tokens_other": "{{count}} tokens to spend",
+    "passport": "Passport",
+    "passportCount_one": "{{collected}} of {{count}} stamp",
+    "passportCount_other": "{{collected}} of {{count}} stamps",
+    "passportEmpty": "Your first stamp comes with your first check-in at an event.",
+    "stampCollected": "{{place}}, collected {{date}}",
+    "stampMissing": "{{place}}, not collected yet",
+    "rewards": "Rewards",
+    "rewardCost_one": "{{count}} token",
+    "rewardCost_other": "{{count}} tokens",
+    "rewardLine": "{{partner}} · {{cost}}",
+    "rewardReady": "Ready to claim",
+    "rewardMissing_one": "{{count}} more token needed",
+    "rewardMissing_other": "{{count}} more tokens needed",
+    "rewardsEmpty": "Partner cafés are just joining. Rewards will show up here soon.",
+    "history": "Recent check-ins",
+    "historyLine": "{{date}} · {{place}} · +{{xp}} XP",
+    "historyEmpty": "Events you check in at will show up here.",
+    "xpUnit": "XP"
   },
   "sheet": {
     "dismissHint": "Swipe down or tap outside the sheet to close"
   },
   "events": {
     "going_one": "{{count}} person is going",
-    "going_other": "{{count}} people are going"
+    "going_other": "{{count}} people are going",
+    "when": {
+      "today": "today {{time}}",
+      "tomorrow": "tomorrow {{time}}",
+      "later": "{{date}}, {{time}}"
+    },
+    "place": "{{when}} · {{place}}",
+    "free": "Free",
+    "price": "PLN {{price}}",
+    "reward": "+{{xp}} XP",
+    "meta": "{{price}} · {{reward}}",
+    "day": {
+      "today": "Today",
+      "tomorrow": "Tomorrow"
+    },
+    "categories": {
+      "music": "Music",
+      "theatre": "Theatre",
+      "exhibition": "Exhibitions",
+      "film": "Film",
+      "walk": "Walks",
+      "workshop": "Workshops"
+    }
   },
   "dev": {
     "title": "Components",
@@ -78,6 +180,21 @@
     "openSheet": "Open sheet",
     "sheetTitle": "Filters",
     "sheetBody": "Event filters arrive here in stage 4: day, district, type.",
-    "sheetApply": "Apply"
+    "sheetApply": "Apply",
+    "sectionMock": "Test data",
+    "mockHint": "Switches Home, Discover and Profile to the chosen state.",
+    "mockData": "Data",
+    "mockEmpty": "Empty",
+    "mockError": "Error",
+    "mockSlow": "Slow loading",
+    "sectionNavigation": "Headers, search, progress",
+    "sampleName": "Tomek Wiśniewski"
+  },
+  "levels": {
+    "1": "Newcomer",
+    "2": "Regular",
+    "3": "Explorer",
+    "4": "Influencer",
+    "5": "Legend"
   }
 }

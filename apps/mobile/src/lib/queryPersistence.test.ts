@@ -6,7 +6,7 @@ describe('isPersistableQueryKey', () => {
     expect(isPersistableQueryKey([root, { id: 'abc' }])).toBe(true);
   });
 
-  it.each([['rewards'], ['session'], ['notifications'], ['unknown']])(
+  it.each([['rewards'], ['session'], ['notifications'], ['visits'], ['unknown']])(
     'does not persist "%s"',
     (root) => {
       expect(isPersistableQueryKey([root])).toBe(false);

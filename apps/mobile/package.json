@@ -17,6 +17,7 @@
     "@expo-google-fonts/newsreader": "^0.4.1",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@sentry/react-native": "~8.28.1",
+    "@shopify/flash-list": "~2.3.3",
     "@tanstack/query-async-storage-persister": "^5.108.6",
     "@tanstack/react-query": "^5.108.6",
     "@tanstack/react-query-persist-client": "^5.108.6",
@@ -57,13 +58,21 @@
   "jest": {
     "preset": "jest-expo",
     "setupFiles": [
+      "@shopify/flash-list/jestSetup",
+      "react-native-gesture-handler/jestSetup",
       "./jest.setup.ts"
     ],
     "testPathIgnorePatterns": [
       "/node_modules/",
       "/.expo/"
     ],
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|@shopify/flash-list))",
+      "/node_modules/react-native-reanimated/plugin/",
+      "/node_modules/@react-native/babel-preset/"
+    ],
     "moduleNameMapper": {
+      "^phosphor-react-native/src/icons/(.*)$": "<rootDir>/../../node_modules/phosphor-react-native/lib/commonjs/icons/$1",
       "^react-native-reanimated$": "<rootDir>/test/reanimatedMock.tsx",
       "^react-native-worklets$": "<rootDir>/test/workletsMock.ts"
     }

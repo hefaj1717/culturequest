@@ -17,6 +17,8 @@ export interface ImageProps {
   /** Describes the photo for screen readers. Defaults to the place name. */
   accessibilityLabel?: string;
   aspectRatio?: number;
+  /** Small thumbnails: the fallback plate uses caption text and tighter padding. */
+  compact?: boolean;
   /** Applied to the frame (size, radius, margins). */
   style?: StyleProp<ViewStyle>;
 }
@@ -27,6 +29,7 @@ export function Image({
   placeName,
   accessibilityLabel,
   aspectRatio = 16 / 9,
+  compact = false,
   style,
 }: ImageProps) {
   const { colors, radius, spacing, motion } = useTheme();
@@ -61,8 +64,13 @@ export function Image({
         />
       ) : (
         // Calm plate with the place name – never a repeated stock photo.
-        <View style={[styles.plate, { padding: spacing.md }]}>
-          <Text variant="itemTitle" color="textSecondary" align="center" numberOfLines={3}>
+        <View style={[styles.plate, { padding: compact ? spacing.xxs : spacing.md }]}>
+          <Text
+            variant={compact ? 'caption' : 'itemTitle'}
+            color="textSecondary"
+            align="center"
+            numberOfLines={3}
+          >
             {placeName}
           </Text>
         </View>

@@ -4,6 +4,8 @@ import { ButtonSamples } from './components/ButtonSamples';
 import { CardSamples } from './components/CardSamples';
 import { ChipSamples } from './components/ChipSamples';
 import { ImageSamples } from './components/ImageSamples';
+import { MockModeSwitcher } from './components/MockModeSwitcher';
+import { NavigationSamples } from './components/NavigationSamples';
 import { SheetSample } from './components/SheetSample';
 import { StateSamples } from './components/StateSamples';
 import { TextSamples } from './components/TextSamples';
@@ -14,10 +16,12 @@ export function ComponentGallery() {
   return (
     <Screen scroll edges={['bottom']}>
       <ThemeSwitcher />
+      <MockModeSwitcher />
       <TextSamples />
       <ButtonSamples />
       <ChipSamples />
       <CardSamples />
+      <NavigationSamples />
       <ImageSamples />
       <StateSamples />
       <SheetSample />

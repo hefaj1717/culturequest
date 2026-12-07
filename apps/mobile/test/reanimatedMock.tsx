@@ -34,6 +34,9 @@ export const withRepeat = <T,>(animation: T): T => animation;
 export const cancelAnimation = (): void => undefined;
 export const useAnimatedStyle = <T,>(factory: () => T): T => factory();
 export const useReducedMotion = (): boolean => false;
+// Used by react-native-gesture-handler (Pressable in the filter sheet).
+export const isSharedValue = (value: unknown): boolean =>
+  typeof value === 'object' && value !== null && 'get' in value && 'set' in value;
 
 export function interpolate(value: number, input: number[], output: number[]): number {
   const [i0 = 0, i1 = 1] = input;
@@ -57,5 +60,8 @@ const AnimatedView = forwardRef<ComponentRef<typeof View>, ComponentProps<typeof
 );
 AnimatedView.displayName = 'Animated.View';
 
-const Animated = { View: AnimatedView };
+// react-native-gesture-handler wraps its detector with this at import time.
+export const createAnimatedComponent = <T,>(component: T): T => component;
+
+const Animated = { View: AnimatedView, createAnimatedComponent };
 export default Animated;

@@ -8,6 +8,10 @@ import { Text } from './Text';
 export interface ListItemProps {
   title: string;
   subtitle?: string;
+  /** Shown inline before the subtitle, e.g. the "Trwa" indicator. */
+  subtitlePrefix?: ReactNode;
+  /** Optional third line: one short sentence ("Za darmo · +50 XP"). */
+  meta?: string;
   /** Leading element, e.g. a small thumbnail. Not an icon – words over icons. */
   leading?: ReactNode;
   /** Trailing element, e.g. a time or a short status in words. */
@@ -21,6 +25,8 @@ export interface ListItemProps {
 export function ListItem({
   title,
   subtitle,
+  subtitlePrefix,
+  meta,
   leading,
   trailing,
   onPress,
@@ -36,9 +42,19 @@ export function ListItem({
         <Text variant="itemTitle" numberOfLines={2}>
           {title}
         </Text>
-        {subtitle ? (
+        {subtitle || subtitlePrefix ? (
+          <View style={[styles.subtitleRow, { gap: spacing.xs }]}>
+            {subtitlePrefix}
+            {subtitle ? (
+              <Text variant="secondary" numberOfLines={2} style={styles.subtitle}>
+                {subtitle}
+              </Text>
+            ) : null}
+          </View>
+        ) : null}
+        {meta ? (
           <Text variant="secondary" numberOfLines={2}>
-            {subtitle}
+            {meta}
           </Text>
         ) : null}
       </View>
@@ -65,7 +81,7 @@ export function ListItem({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? [title, subtitle].filter(Boolean).join(', ')}
+      accessibilityLabel={accessibilityLabel ?? [title, subtitle, meta].filter(Boolean).join(', ')}
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,
@@ -81,4 +97,6 @@ export function ListItem({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   texts: { flex: 1 },
+  subtitleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+  subtitle: { flexShrink: 1 },
 });

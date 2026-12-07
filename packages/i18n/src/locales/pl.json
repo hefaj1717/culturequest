@@ -6,7 +6,12 @@
     "loading": "Ładowanie",
     "errorTitle": "Coś poszło nie tak",
     "errorBody": "Nie udało się pobrać danych. Sprawdź internet i spróbuj jeszcze raz.",
-    "noPhoto": "Brak zdjęcia: {{place}}"
+    "noPhoto": "Brak zdjęcia: {{place}}",
+    "live": "Trwa",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "notBuiltTitle": "Jeszcze nie gotowe",
+    "notBuiltBody": "Ten ekran powstanie w jednym z kolejnych etapów.",
+    "ok": "OK"
   },
   "tabs": {
     "home": "Główna",
@@ -15,21 +20,112 @@
     "profile": "Profil"
   },
   "home": {
-    "title": "Dziś w Lublinie",
-    "empty": "Wydarzenia z miasta pojawią się tu już wkrótce."
+    "greeting": {
+      "morning": "Dzień dobry, {{name}}",
+      "afternoon": "Dzień dobry, {{name}}",
+      "evening": "Dobry wieczór, {{name}}"
+    },
+    "hello": {
+      "morning": "Dzień dobry",
+      "afternoon": "Dzień dobry",
+      "evening": "Dobry wieczór"
+    },
+    "notifications": "Powiadomienia",
+    "notificationsUnread_one": "Powiadomienia, {{count}} nowe",
+    "notificationsUnread_few": "Powiadomienia, {{count}} nowe",
+    "notificationsUnread_many": "Powiadomienia, {{count}} nowych",
+    "notificationsUnread_other": "Powiadomienia, {{count}} nowego",
+    "now": "Teraz",
+    "liveUntil": "{{place}} · do {{time}}",
+    "imHere": "Jestem na miejscu",
+    "upcoming": "Dziś i jutro",
+    "all": "Wszystkie",
+    "allEvents": "Wszystkie wydarzenia",
+    "upcomingEmpty": "Na dziś i jutro nic więcej nie ma. Zajrzyj do Odkrywaj.",
+    "upcomingEmptyAction": "Odkrywaj",
+    "quest": "Twój aktywny quest",
+    "questSuggestion": "Może ten quest?",
+    "questEmpty": "Nowe questy po Lublinie pojawią się wkrótce.",
+    "ranking": "Uczelnie w tym miesiącu",
+    "rankingCaption": "Średnia XP na aktywnego studenta",
+    "rankingAll": "Pełny ranking",
+    "rankingFull": "Pełny ranking uczelni",
+    "rankingMine": "Twoja uczelnia",
+    "rankingRow": "{{rank}}. miejsce: {{name}}, {{xp}} XP",
+    "rankingEmpty": "Ranking ruszył w grudniu. Pierwsze podium poznamy w styczniu."
   },
   "discover": {
     "title": "Odkrywaj",
-    "empty": "Tu znajdziesz wszystko, co dzieje się w Lublinie."
+    "empty": "Nic nie pasuje do tych filtrów. Spróbuj szerzej.",
+    "emptyNoEvents": "W najbliższych dniach nic nie zaplanowano. Zajrzyj jutro.",
+    "clearFilters": "Wyczyść filtry",
+    "view": "Widok",
+    "viewList": "Lista",
+    "viewMap": "Mapa",
+    "searchPlaceholder": "Wydarzenia, miejsca, organizatorzy",
+    "filters": "Filtry",
+    "filterToday": "Dziś",
+    "filterWeekend": "Ten weekend",
+    "filterFree": "Za darmo",
+    "filterEnglish": "Po angielsku",
+    "filterCategories": "Kategorie",
+    "filterCategoriesCount": "Kategorie: {{count}}",
+    "categoriesTitle": "Kategorie",
+    "showResults_one": "Pokaż {{count}} wydarzenie",
+    "showResults_few": "Pokaż {{count}} wydarzenia",
+    "showResults_many": "Pokaż {{count}} wydarzeń",
+    "showResults_other": "Pokaż {{count}} wydarzenia"
   },
   "quests": {
     "title": "Questy",
-    "empty": "Pierwsze questy po Lublinie są w przygotowaniu."
+    "empty": "Pierwsze questy po Lublinie są w przygotowaniu.",
+    "progress_one": "{{done}} z {{count}} miejsca",
+    "progress_few": "{{done}} z {{count}} miejsc",
+    "progress_many": "{{done}} z {{count}} miejsc",
+    "progress_other": "{{done}} z {{count}} miejsc",
+    "stops_one": "{{count}} miejsce",
+    "stops_few": "{{count}} miejsca",
+    "stops_many": "{{count}} miejsc",
+    "stops_other": "{{count}} miejsca",
+    "summary": "{{stops}} · {{xp}} XP"
   },
   "profile": {
     "title": "Profil",
-    "empty": "Po zalogowaniu zobaczysz tu swój paszport i XP.",
-    "devComponents": "Komponenty (tryb deweloperski)"
+    "devComponents": "Komponenty (tryb deweloperski)",
+    "settings": "Ustawienia",
+    "levelLine": "Poziom {{level}} · {{name}}",
+    "xp": "{{xp}} XP",
+    "toNextLevel": "{{xp}} XP do poziomu {{name}}",
+    "maxLevel": "Masz najwyższy poziom",
+    "levelProgress": "Postęp poziomu: {{percent}}%",
+    "tokens_one": "{{count}} żeton do wydania",
+    "tokens_few": "{{count}} żetony do wydania",
+    "tokens_many": "{{count}} żetonów do wydania",
+    "tokens_other": "{{count}} żetonu do wydania",
+    "passport": "Paszport",
+    "passportCount_one": "{{collected}} z {{count}} pieczątki",
+    "passportCount_few": "{{collected}} z {{count}} pieczątek",
+    "passportCount_many": "{{collected}} z {{count}} pieczątek",
+    "passportCount_other": "{{collected}} z {{count}} pieczątek",
+    "passportEmpty": "Pierwszą pieczątkę dostaniesz po check-inie na wydarzeniu.",
+    "stampCollected": "{{place}}, zebrana {{date}}",
+    "stampMissing": "{{place}}, jeszcze nie zebrana",
+    "rewards": "Nagrody",
+    "rewardCost_one": "{{count}} żeton",
+    "rewardCost_few": "{{count}} żetony",
+    "rewardCost_many": "{{count}} żetonów",
+    "rewardCost_other": "{{count}} żetonu",
+    "rewardLine": "{{partner}} · {{cost}}",
+    "rewardReady": "Możesz odebrać teraz",
+    "rewardMissing_one": "Brakuje {{count}} żetonu",
+    "rewardMissing_few": "Brakuje {{count}} żetonów",
+    "rewardMissing_many": "Brakuje {{count}} żetonów",
+    "rewardMissing_other": "Brakuje {{count}} żetonu",
+    "rewardsEmpty": "Kawiarnie partnerskie dopiero dołączają. Nagrody pojawią się tu wkrótce.",
+    "history": "Ostatnie check-iny",
+    "historyLine": "{{date}} · {{place}} · +{{xp}} XP",
+    "historyEmpty": "Tu zobaczysz wydarzenia, na których zrobisz check-in.",
+    "xpUnit": "XP"
   },
   "sheet": {
     "dismissHint": "Przesuń w dół albo stuknij poza arkuszem, żeby zamknąć"
@@ -38,7 +134,29 @@
     "going_one": "{{count}} osoba się wybiera",
     "going_few": "{{count}} osoby się wybierają",
     "going_many": "{{count}} osób się wybiera",
-    "going_other": "{{count}} osoby się wybiera"
+    "going_other": "{{count}} osoby się wybiera",
+    "when": {
+      "today": "dziś {{time}}",
+      "tomorrow": "jutro {{time}}",
+      "later": "{{date}}, {{time}}"
+    },
+    "place": "{{when}} · {{place}}",
+    "free": "Za darmo",
+    "price": "{{price}} zł",
+    "reward": "+{{xp}} XP",
+    "meta": "{{price}} · {{reward}}",
+    "day": {
+      "today": "Dziś",
+      "tomorrow": "Jutro"
+    },
+    "categories": {
+      "music": "Muzyka",
+      "theatre": "Teatr",
+      "exhibition": "Wystawy",
+      "film": "Film",
+      "walk": "Spacery",
+      "workshop": "Warsztaty"
+    }
   },
   "dev": {
     "title": "Komponenty",
@@ -80,6 +198,21 @@
     "openSheet": "Otwórz arkusz",
     "sheetTitle": "Filtry",
     "sheetBody": "Tu w Etapie 4 pojawią się filtry wydarzeń: dzień, dzielnica, rodzaj.",
-    "sheetApply": "Zastosuj"
+    "sheetApply": "Zastosuj",
+    "sectionMock": "Dane testowe",
+    "mockHint": "Przełącza Główną, Odkrywaj i Profil w wybrany stan.",
+    "mockData": "Dane",
+    "mockEmpty": "Puste",
+    "mockError": "Błąd",
+    "mockSlow": "Wolne ładowanie",
+    "sectionNavigation": "Nagłówki, wyszukiwarka, postęp",
+    "sampleName": "Tomek Wiśniewski"
+  },
+  "levels": {
+    "1": "Nowicjusz",
+    "2": "Bywalec",
+    "3": "Odkrywca",
+    "4": "Influencer",
+    "5": "Legenda"
   }
 }

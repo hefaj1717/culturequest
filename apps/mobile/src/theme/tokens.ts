@@ -144,6 +144,14 @@ export const sizes = {
   sheetHandleHeight: 4,
   listItemMinHeight: 56,
   chipHeight: 36,
+  /** Square photo in list rows (Discover, Home). */
+  thumbnail: 72,
+  avatar: 64,
+  progressHeight: 4,
+  /** Accent dot next to "Trwa" / "Live". */
+  liveDot: 8,
+  /** Width of the "Teraz" card when several live events scroll sideways. */
+  liveCardPeek: 0.86,
 } as const;
 
 /** Maximum text scale we design for; larger system settings are capped to keep layouts intact. */
