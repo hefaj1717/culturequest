@@ -11,7 +11,5 @@ allowBuilds:
   '@sentry/cli': true
   # Ships prebuilt binaries as optional dependencies; the source build is not needed.
   '@parcel/watcher': false
-
-minimumReleaseAgeExclude:
-  # Transitive dependency of expo-router, released inside pnpm's minimum release age window.
-  - '@radix-ui/react-primitive@2.2.2'
+  # Hooks are installed by the root "prepare" script instead of a dependency postinstall.
+  simple-git-hooks: false

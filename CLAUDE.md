@@ -180,11 +180,21 @@ Uwagi:
 
 - Pracujemy etapami z `docs/PLAN.md` → „Etapy budowy”. Jedno zadanie z listy etapu na raz.
 - Przed większym zadaniem: krótki plan (pliki do zmiany, kolejność), potem implementacja.
-- Po zadaniu uruchom: lint, typecheck, testy. Napraw błędy, zanim napiszesz, że gotowe.
+- Po każdym zadaniu sam uruchamiasz: `pnpm lint`, `pnpm typecheck`, `pnpm test`, a jeśli ruszałeś
+  bazę, także `supabase test db`. Naprawiasz błędy, zanim napiszesz, że gotowe.
+- Do każdej nowej funkcji dopisujesz testy w tym samym kroku: logika – Jest, komponenty –
+  React Native Testing Library, baza – pgTAP.
+- Hook pre-commit (`scripts/pre-commit.mjs`, instalowany przez simple-git-hooks w `pnpm install`)
+  sprawdza Prettier i ESLint na zmienionych plikach oraz typecheck i testy zmienionych pakietów
+  (z zależnymi). Nigdy go nie omijaj: żadnego `--no-verify` ani `SKIP_SIMPLE_GIT_HOOKS`.
 - Odhaczaj zrobione punkty w `docs/PLAN.md` (`- [x]`).
-- Commity małe, po angielsku, w formie `feat(events): add day-grouped list`. Nie pushuj bez prośby.
+- Commity małe, po angielsku, w formie `feat(events): add day-grouped list`.
+- Pushuj na main tylko po zielonych testach lokalnie. Nigdy nie rób force push.
+- Po commicie sam robisz `git push` na main i sprawdzasz CI: `gh run watch` (albo `gh run list`
+  + `gh run view --log-failed`). Jeśli CI jest czerwone, naprawiasz i pushujesz ponownie, aż będzie zielone.
 - Gdy coś w planie jest niejasne albo sprzeczne – zapytaj, nie zgaduj.
-- Na końcu każdego zadania: 2–3 zdania, co zrobiłeś i jak to sprawdzić na telefonie.
+- Na końcu każdego zadania: 2–3 zdania, co zrobiłeś i jak to sprawdzić na telefonie, oraz zawsze:
+  wynik testów lokalnie (liczba testów) i status CI z linkiem do przebiegu.
 
 ## Definicja „gotowe”
 

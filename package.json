@@ -11,7 +11,8 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "pnpm -r test",
-    "security:secrets": "gitleaks git --config .gitleaks.toml --redact --no-banner . && gitleaks git --pre-commit --staged --config .gitleaks.toml --redact --no-banner ."
+    "security:secrets": "gitleaks git --config .gitleaks.toml --redact --no-banner . && gitleaks git --pre-commit --staged --config .gitleaks.toml --redact --no-banner .",
+    "prepare": "simple-git-hooks"
   },
   "devDependencies": {
     "@types/jest": "30.0.0",
@@ -23,6 +24,10 @@
     "globals": "^17.15.0",
     "jest": "~30.5.2",
     "prettier": "^3.10.2",
+    "simple-git-hooks": "2.14.0",
     "typescript": "~6.0.3"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "node scripts/pre-commit.mjs"
   }
 }
