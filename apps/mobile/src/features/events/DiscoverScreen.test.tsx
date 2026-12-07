@@ -12,8 +12,9 @@ beforeEach(() => useMockApi.setState({ mode: 'data', latencyMs: 0 }));
 describe('DiscoverScreen', () => {
   it('lists events grouped by day, the live one marked "Trwa"', async () => {
     await renderWithProviders(<DiscoverScreen />);
-    expect(await screen.findByText('Dziś')).toBeOnTheScreen();
-    expect(screen.getByText('Koncert muzyki klezmerskiej')).toBeOnTheScreen();
+    // "Dziś" is also a filter chip, so look for the day heading by its role.
+    expect(await screen.findByText('Koncert muzyki klezmerskiej')).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Dziś' })).toBeOnTheScreen();
     expect(screen.getByText('Trwa')).toBeOnTheScreen();
     expect(screen.getAllByText('Za darmo · +40 XP').length).toBeGreaterThan(0);
   });
