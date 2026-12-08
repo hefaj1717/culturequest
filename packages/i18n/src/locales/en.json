@@ -36,6 +36,8 @@
     "now": "Happening now",
     "liveUntil": "{{place}} · until {{time}}",
     "imHere": "I'm here",
+    "alsoLive": "Also on:",
+    "alsoLiveLabel": "Also on now: {{title}}, {{place}}",
     "upcoming": "Today and tomorrow",
     "all": "See all",
     "allEvents": "All events",

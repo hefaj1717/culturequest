@@ -1,6 +1,6 @@
-import type { CheckInHistoryItem, PassportStamp } from './types';
+import type { CheckInHistoryRow, PassportStampRow } from './api';
 
-export const mockStamps: PassportStamp[] = [
+export const mockStampRows: PassportStampRow[] = [
   {
     id: 'stamp-csk',
     venue_name: 'Centrum Spotkań Kultur',
@@ -57,7 +57,7 @@ export const mockStamps: PassportStamp[] = [
   },
 ];
 
-export const mockCheckInHistory: CheckInHistoryItem[] = [
+export const mockCheckInHistoryRows: CheckInHistoryRow[] = [
   {
     id: 'ci-6',
     event_title: 'Wieczór z poezją Józefa Czechowicza',

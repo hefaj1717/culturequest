@@ -8,6 +8,12 @@ import { shouldPersistQuery } from './queryPersistence';
 
 const ONE_DAY = 24 * 60 * 60 * 1000;
 const QUERY_CACHE_KEY = 'cq.query-cache.v1';
+/**
+ * Bump whenever a persisted domain type in `features/*\/types.ts` changes shape, so phones do not
+ * restore data the new code cannot read (the app version alone may not change, e.g. in Expo Go).
+ * 2: domain types switched from snake_case rows to camelCase.
+ */
+export const CACHE_SHAPE_VERSION = 2;
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,8 +35,8 @@ export const queryPersister = createAsyncStoragePersister({
 export const persistOptions: PersistQueryClientProviderProps['persistOptions'] = {
   persister: queryPersister,
   maxAge: ONE_DAY,
-  // A new app version drops the old cache instead of restoring data in an outdated shape.
-  buster: Constants.expoConfig?.version ?? 'dev',
+  // A new app version or data shape drops the old cache instead of restoring outdated data.
+  buster: `${Constants.expoConfig?.version ?? 'dev'}+${CACHE_SHAPE_VERSION}`,
   dehydrateOptions: {
     shouldDehydrateQuery: shouldPersistQuery,
     shouldDehydrateMutation: () => false,

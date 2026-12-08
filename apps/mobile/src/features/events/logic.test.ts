@@ -1,4 +1,5 @@
-import { buildMockEvents } from './mock';
+import { toEventListItem } from './api';
+import { buildMockEventRows } from './mock';
 import {
   activeFilterCount,
   applyFilters,
@@ -14,7 +15,7 @@ import {
 import type { EventListItem } from './types';
 
 const now = new Date(2026, 11, 8, 18, 0); // Tuesday 18:00
-const events = buildMockEvents(now);
+const events = buildMockEventRows(now).map(toEventListItem);
 const byId = (id: string) => events.find((event) => event.id === id) as EventListItem;
 
 function event(overrides: Partial<EventListItem>): EventListItem {
@@ -22,7 +23,7 @@ function event(overrides: Partial<EventListItem>): EventListItem {
 }
 
 describe('mock events', () => {
-  it('cover the six pilot venues and have exactly one live event', () => {
+  it('cover the six pilot venues and have two live events', () => {
     const venues = new Set(events.map((item) => item.venue.name));
     expect(venues).toEqual(
       new Set([
@@ -34,13 +35,13 @@ describe('mock events', () => {
         'Klub Studencki Graffiti',
       ]),
     );
-    expect(events.filter((item) => isLive(item, now))).toHaveLength(1);
+    expect(events.filter((item) => isLive(item, now))).toHaveLength(2);
   });
 });
 
 describe('isLive', () => {
   it('is live from the start until just before the end', () => {
-    const item = event({ starts_at: '2026-12-08T17:00:00Z', ends_at: '2026-12-08T18:00:00Z' });
+    const item = event({ startsAt: '2026-12-08T17:00:00Z', endsAt: '2026-12-08T18:00:00Z' });
     expect(isLive(item, new Date('2026-12-08T17:00:00Z'))).toBe(true);
     expect(isLive(item, new Date('2026-12-08T18:00:00Z'))).toBe(false);
     expect(isLive(item, new Date('2026-12-08T16:59:00Z'))).toBe(false);
@@ -50,7 +51,7 @@ describe('isLive', () => {
 describe('selectHomeEvents', () => {
   it('splits live events from the next ones today and tomorrow', () => {
     const { live, upcoming } = selectHomeEvents(events, now);
-    expect(live.map((item) => item.id)).toEqual(['event-klezmer-csk']);
+    expect(live.map((item) => item.id)).toEqual(['event-klezmer-csk', 'event-fotografie-zamek']);
     expect(upcoming.map((item) => item.id)).toEqual([
       'event-spacer-teatr-nn',
       'event-standup-graffiti',
@@ -63,8 +64,8 @@ describe('selectHomeEvents', () => {
     const many = Array.from({ length: 8 }, (_, i) =>
       event({
         id: `e${i}`,
-        starts_at: new Date(2026, 11, 8, 19, i).toISOString(),
-        ends_at: new Date(2026, 11, 8, 21).toISOString(),
+        startsAt: new Date(2026, 11, 8, 19, i).toISOString(),
+        endsAt: new Date(2026, 11, 8, 21).toISOString(),
       }),
     );
     expect(selectHomeEvents(many, now).upcoming).toHaveLength(HOME_UPCOMING_LIMIT);
@@ -72,8 +73,8 @@ describe('selectHomeEvents', () => {
 
   it('drops events that have ended', () => {
     const ended = event({
-      starts_at: new Date(2026, 11, 8, 10).toISOString(),
-      ends_at: new Date(2026, 11, 8, 12).toISOString(),
+      startsAt: new Date(2026, 11, 8, 10).toISOString(),
+      endsAt: new Date(2026, 11, 8, 12).toISOString(),
     });
     expect(selectHomeEvents([ended], now)).toEqual({ live: [], upcoming: [] });
   });
@@ -94,8 +95,8 @@ describe('groupByDay', () => {
 
   it('lists an event that started yesterday and is still on under today', () => {
     const overnight = event({
-      starts_at: new Date(2026, 11, 7, 22).toISOString(),
-      ends_at: new Date(2026, 11, 8, 20).toISOString(),
+      startsAt: new Date(2026, 11, 7, 22).toISOString(),
+      endsAt: new Date(2026, 11, 8, 20).toISOString(),
     });
     expect(groupByDay([overnight], now)[0]?.key).toBe('2026-12-08');
   });
@@ -126,6 +127,7 @@ describe('filters', () => {
   it('"Dziś" keeps live and later-today events', () => {
     expect(ids(applyFilters(events, { ...NO_FILTERS, when: 'today' }, '', now))).toEqual([
       'event-klezmer-csk',
+      'event-fotografie-zamek',
       'event-spacer-teatr-nn',
       'event-standup-graffiti',
     ]);
@@ -142,13 +144,16 @@ describe('filters', () => {
 
   it('combines free, English and categories with the search query', () => {
     const free = applyFilters(events, { ...NO_FILTERS, free: true }, '', now);
-    expect(free.every((item) => item.is_free)).toBe(true);
+    expect(free.every((item) => item.isFree)).toBe(true);
 
     const english = applyFilters(events, { ...NO_FILTERS, english: true }, '', now);
     expect(english.every((item) => item.languages.includes('en'))).toBe(true);
 
     const filters = { ...NO_FILTERS, free: true, categories: ['exhibition' as const] };
-    expect(ids(applyFilters(events, filters, 'zamek', now))).toEqual(['event-noc-zamek']);
+    expect(ids(applyFilters(events, filters, 'zamek', now))).toEqual([
+      'event-fotografie-zamek',
+      'event-noc-zamek',
+    ]);
     expect(activeFilterCount(filters)).toBe(2);
   });
 });

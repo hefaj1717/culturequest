@@ -16,12 +16,12 @@ interface ProfileHeaderProps {
 export function ProfileHeader({ profile, onSettings }: ProfileHeaderProps) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
-  const fullName = [profile.first_name, profile.last_name].filter(Boolean).join(' ');
+  const fullName = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
 
   return (
     <View style={{ gap: spacing.sm }}>
       <View style={[styles.topRow, { gap: spacing.md }]}>
-        <Avatar name={fullName} uri={profile.avatar_url} />
+        <Avatar name={fullName} uri={profile.avatarUrl} />
         <IconButton
           icon={GearSixIcon}
           accessibilityLabel={t('profile.settings')}

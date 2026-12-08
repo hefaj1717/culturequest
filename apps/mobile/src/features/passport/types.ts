@@ -1,17 +1,17 @@
-/** Row of the planned `my_passport` view: every stamp in the city, collected or not. */
+/** Every stamp in the city, collected or not. */
 export interface PassportStamp {
   id: string;
-  venue_name: string;
+  venueName: string;
   /** Fits inside the stamp: "CSK", "Teatr NN". */
-  short_name: string;
-  collected_at: string | null;
+  shortName: string;
+  collectedAt: string | null;
 }
 
-/** Row of the user's own check-in history (event and venue joined). */
+/** One entry of the user's own check-in history. */
 export interface CheckInHistoryItem {
   id: string;
-  event_title: string;
-  venue_name: string;
-  xp_earned: number;
-  created_at: string;
+  eventTitle: string;
+  venueName: string;
+  xpEarned: number;
+  createdAt: string;
 }

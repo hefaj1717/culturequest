@@ -31,11 +31,11 @@ export function VisitHistory() {
         items.map((item, index) => (
           <ListItem
             key={item.id}
-            title={item.event_title}
+            title={item.eventTitle}
             subtitle={t('profile.historyLine', {
-              date: formatDayMonth(new Date(item.created_at), i18n.language),
-              place: item.venue_name,
-              xp: item.xp_earned,
+              date: formatDayMonth(new Date(item.createdAt), i18n.language),
+              place: item.venueName,
+              xp: item.xpEarned,
             })}
             divider={index < items.length - 1}
           />

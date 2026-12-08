@@ -140,6 +140,8 @@ export const sizes = {
   iconTab: 22,
   iconButton: 20,
   hairline: 1,
+  /** Outline of a selected filter chip – reads as chosen without a fill. */
+  chipSelectedBorder: 1.5,
   sheetHandleWidth: 36,
   sheetHandleHeight: 4,
   listItemMinHeight: 56,
@@ -150,8 +152,6 @@ export const sizes = {
   progressHeight: 4,
   /** Accent dot next to "Trwa" / "Live". */
   liveDot: 8,
-  /** Width of the "Teraz" card when several live events scroll sideways. */
-  liveCardPeek: 0.86,
 } as const;
 
 /** Maximum text scale we design for; larger system settings are capped to keep layouts intact. */

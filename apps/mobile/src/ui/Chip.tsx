@@ -11,11 +11,15 @@ export interface ChipProps {
   disabled?: boolean;
 }
 
-/** Filter pill. Selected uses `primary` – the accent colour is reserved for "happening now". */
+/**
+ * Filter pill, never filled. Selected: 1.5 px `primary` outline and `primary` text; unselected:
+ * hairline `border` and `textSecondary`. The accent colour is reserved for "happening now".
+ */
 export function Chip({ label, selected = false, onPress, disabled = false }: ChipProps) {
   const { colors, radius, spacing, sizes, motion } = useTheme();
   // Visual height is below the 44 pt touch minimum, so extend the hit area vertically.
   const slop = (sizes.hitTarget - sizes.chipHeight) / 2;
+  const borderWidth = selected ? sizes.chipSelectedBorder : sizes.hairline;
 
   return (
     <Pressable
@@ -27,17 +31,18 @@ export function Chip({ label, selected = false, onPress, disabled = false }: Chi
       hitSlop={{ top: slop, bottom: slop }}
       style={({ pressed }) => ({
         minHeight: sizes.chipHeight,
-        paddingHorizontal: spacing.md,
+        // The thicker outline eats into the padding, so the label does not shift on toggle.
+        paddingHorizontal: spacing.md - (borderWidth - sizes.hairline),
         borderRadius: radius.pill,
-        borderWidth: sizes.hairline,
+        borderWidth,
         borderColor: selected ? colors.primary : colors.border,
-        backgroundColor: selected ? colors.primary : colors.surface,
+        backgroundColor: 'transparent',
         alignItems: 'center',
         justifyContent: 'center',
         opacity: disabled ? motion.disabledOpacity : pressed ? motion.pressedOpacity : 1,
       })}
     >
-      <Text variant="label" color={selected ? 'onPrimary' : 'text'} numberOfLines={1}>
+      <Text variant="label" color={selected ? 'primary' : 'textSecondary'} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>

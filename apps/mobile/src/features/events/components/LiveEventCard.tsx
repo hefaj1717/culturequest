@@ -23,7 +23,7 @@ export function LiveEventCard({ event, onPress, onCheckIn }: LiveEventCardProps)
   const labels = useEventLabels();
   const placeAndEnd = t('home.liveUntil', {
     place: event.venue.name,
-    time: labels.time(event.ends_at),
+    time: labels.time(event.endsAt),
   });
 
   return (
@@ -35,8 +35,8 @@ export function LiveEventCard({ event, onPress, onCheckIn }: LiveEventCardProps)
         style={({ pressed }) => ({ opacity: pressed ? motion.pressedOpacity : 1 })}
       >
         <Image
-          uri={event.image_url}
-          blurhash={event.image_blurhash}
+          uri={event.imageUrl}
+          blurhash={event.imageBlurhash}
           placeName={event.venue.name}
           accessibilityLabel={event.title}
           style={{ borderRadius: 0 }}

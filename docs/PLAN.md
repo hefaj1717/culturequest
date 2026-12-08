@@ -342,7 +342,7 @@ Aplikacja ma 4 zakładki: Główna, Odkrywaj, Questy, Profil. Każdy ekran ma je
 Odpowiada na pytanie „co mogę dziś zrobić?”.
 
 1. Pasek: powitanie „Dobry wieczór, Tomek” i ikona powiadomień z kropką, gdy są nowe. Bez awatara (jest w zakładce Profil).
-2. Jeśli coś trwa: jedna duża karta „Teraz” ze zdjęciem, nazwą (Newsreader 24), miejscem, godziną i przyciskiem „Jestem na miejscu”, który otwiera skaner. Przy kilku trwających wydarzeniach przewijanie w poziomie.
+2. Jeśli coś trwa: jedna duża karta „Teraz” ze zdjęciem, nazwą (Newsreader 24), miejscem, godziną i przyciskiem „Jestem na miejscu”, który otwiera skaner. Przy kilku trwających wydarzeniach pierwsze jest dużą kartą, a pozostałe pod nią krótkimi wierszami „Trwa też: [nazwa] · [miejsce]” bez przycisku (dotknięcie otwiera szczegóły).
 3. „Dziś i jutro”: 3–5 wydarzeń jako wiersze listy (miniatura, nazwa, „jutro 19:00 · Teatr NN”) i link „Wszystkie”.
 4. „Twój aktywny quest”: nazwa, „2 z 4 miejsc”, cienki pasek postępu. Brak aktywnego questu: propozycja jednego.
 5. „Uczelnie w tym miesiącu”: 3 pierwsze miejsca w jednej linijce każde i Twoja uczelnia, jeśli jest niżej. Link do pełnego rankingu.
@@ -353,7 +353,7 @@ Odpowiada na pytanie „co mogę dziś zrobić?”.
 
 1. Tytuł „Odkrywaj” i przełącznik Lista / Mapa w prawym górnym rogu.
 2. Wyszukiwarka: wydarzenia, miejsca, organizatorzy w jednym polu. Wyniki pogrupowane.
-3. Filtry w jednym rzędzie: Dziś, Ten weekend, Za darmo, Po angielsku, Kategorie (otwiera arkusz z: muzyka, teatr, wystawy, film, spacery, warsztaty).
+3. Filtry w jednym rzędzie: Dziś, Ten weekend, Za darmo, Po angielsku, Kategorie (otwiera arkusz z: muzyka, teatr, wystawy, film, spacery, warsztaty). Bez wypełnienia: wybrany ma obrys 1,5 px i tekst w `primary` (600), niewybrany obrys `border` i tekst `textSecondary`.
 4. Lista pogrupowana po dniach („Dziś”, „Jutro”, „Sobota 12 grudnia”). Wiersz: zdjęcie 72×72, nazwa, „19:00 · Centrum Spotkań Kultur”, a pod spodem jedno zdanie, np. „Za darmo · +50 XP”. Trwające wydarzenie ma kropkę w kolorze akcentu i słowo „Trwa”.
 5. Mapa: pinezki grupowane, dotknięcie otwiera arkusz z kartą wydarzenia na dole ekranu.
 

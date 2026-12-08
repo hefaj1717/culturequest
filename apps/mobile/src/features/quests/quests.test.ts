@@ -1,5 +1,8 @@
+import { toQuestListItem } from './api';
 import { pickHomeQuest } from './hooks';
-import { mockQuests } from './mock';
+import { mockQuestRows } from './mock';
+
+const mockQuests = mockQuestRows.map(toQuestListItem);
 
 describe('pickHomeQuest', () => {
   it('prefers the quest in progress', () => {

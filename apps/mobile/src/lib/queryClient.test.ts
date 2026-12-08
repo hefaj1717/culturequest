@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { persistQueryClientSave } from '@tanstack/react-query-persist-client';
 
-import { clearUserData, persistOptions, queryClient } from './queryClient';
+import { CACHE_SHAPE_VERSION, clearUserData, persistOptions, queryClient } from './queryClient';
 
 async function persistedQueryKeys(): Promise<string[]> {
   await persistQueryClientSave({ queryClient, ...persistOptions });
@@ -14,6 +14,11 @@ async function persistedQueryKeys(): Promise<string[]> {
 }
 
 describe('query cache persistence', () => {
+  it('drops a cache saved before the camelCase domain types', () => {
+    expect(CACHE_SHAPE_VERSION).toBeGreaterThanOrEqual(2);
+    expect(persistOptions.buster).toMatch(new RegExp(`\\+${CACHE_SHAPE_VERSION}$`));
+  });
+
   afterEach(async () => {
     await clearUserData();
   });

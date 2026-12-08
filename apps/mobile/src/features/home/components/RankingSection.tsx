@@ -3,17 +3,17 @@ import { StyleSheet, View } from 'react-native';
 
 import { useMonthlyRanking } from '@/features/leaderboard/hooks';
 import { selectPodiumWithMine } from '@/features/leaderboard/logic';
-import type { UniversityRankingRow } from '@/features/leaderboard/types';
+import type { UniversityRank } from '@/features/leaderboard/types';
 import { formatNumber } from '@/lib/format';
 import { useTheme, type ColorToken } from '@/theme';
 import { EmptyState, ErrorState, SectionHeader, Skeleton, Text } from '@/ui';
 
 const RANK_COLORS: Record<number, ColorToken> = { 1: 'gold', 2: 'silver', 3: 'bronze' };
 
-function RankLine({ row }: { row: UniversityRankingRow }) {
+function RankLine({ row }: { row: UniversityRank }) {
   const { t, i18n } = useTranslation();
   const { spacing, typography } = useTheme();
-  const xp = formatNumber(row.avg_xp, i18n.language);
+  const xp = formatNumber(row.avgXp, i18n.language);
   const tabular = { fontVariant: typography.number.fontVariant };
 
   return (
@@ -21,7 +21,7 @@ function RankLine({ row }: { row: UniversityRankingRow }) {
       accessible
       accessibilityLabel={[
         t('home.rankingRow', { rank: row.rank, name: row.name, xp }),
-        row.is_mine ? t('home.rankingMine') : null,
+        row.isMine ? t('home.rankingMine') : null,
       ]
         .filter(Boolean)
         .join(', ')}
@@ -36,9 +36,9 @@ function RankLine({ row }: { row: UniversityRankingRow }) {
       </Text>
       <View style={styles.name}>
         <Text variant="body" numberOfLines={1}>
-          {row.short_name}
+          {row.shortName}
         </Text>
-        {row.is_mine ? <Text variant="caption">{t('home.rankingMine')}</Text> : null}
+        {row.isMine ? <Text variant="caption">{t('home.rankingMine')}</Text> : null}
       </View>
       <Text variant="body" style={tabular}>
         {t('profile.xp', { xp })}
@@ -77,7 +77,7 @@ export function RankingSection({ onSeeAll }: { onSeeAll: () => void }) {
       ) : (
         <View>
           {podium.map((row) => (
-            <RankLine key={row.university_id} row={row} />
+            <RankLine key={row.universityId} row={row} />
           ))}
           {mine ? <RankLine row={mine} /> : null}
         </View>

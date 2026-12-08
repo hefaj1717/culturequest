@@ -38,23 +38,23 @@ export function QuestSection({ onOpen }: { onOpen: (questId: string) => void }) 
           {picked.suggested ? (
             <Text variant="secondary">
               {t('quests.summary', {
-                stops: t('quests.stops', { count: picked.quest.stops_total }),
-                xp: picked.quest.xp_reward,
+                stops: t('quests.stops', { count: picked.quest.stopsTotal }),
+                xp: picked.quest.xpReward,
               })}
             </Text>
           ) : (
             <>
               <Text variant="secondary">
                 {t('quests.progress', {
-                  done: picked.quest.stops_completed,
-                  count: picked.quest.stops_total,
+                  done: picked.quest.stopsCompleted,
+                  count: picked.quest.stopsTotal,
                 })}
               </Text>
               <ProgressBar
-                value={picked.quest.stops_completed / picked.quest.stops_total}
+                value={picked.quest.stopsCompleted / picked.quest.stopsTotal}
                 accessibilityLabel={t('quests.progress', {
-                  done: picked.quest.stops_completed,
-                  count: picked.quest.stops_total,
+                  done: picked.quest.stopsCompleted,
+                  count: picked.quest.stopsTotal,
                 })}
               />
             </>

@@ -1,7 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { BellIcon } from 'phosphor-react-native/src/icons/Bell';
 
+import { colors, sizes } from '@/theme/tokens';
+
 import { initials } from './Avatar';
+import { Chip } from './Chip';
 import { IconButton } from './IconButton';
 import { LiveIndicator } from './LiveIndicator';
 import { ProgressBar } from './ProgressBar';
@@ -79,5 +82,27 @@ describe('small pieces', () => {
     );
     fireEvent.press(screen.getByRole('button', { name: 'Powiadomienia' }));
     expect(onPress).toHaveBeenCalled();
+  });
+});
+
+describe('Chip', () => {
+  it('outlines the selected chip in primary without a fill', async () => {
+    await render(<Chip label="Dziś" selected />);
+    expect(screen.getByRole('button', { name: 'Dziś' })).toHaveStyle({
+      borderWidth: sizes.chipSelectedBorder,
+      borderColor: colors.light.primary,
+      backgroundColor: 'transparent',
+    });
+    expect(screen.getByText('Dziś')).toHaveStyle({ color: colors.light.primary });
+  });
+
+  it('keeps an unselected chip quiet: hairline border, secondary text', async () => {
+    await render(<Chip label="Za darmo" />);
+    expect(screen.getByRole('button', { name: 'Za darmo' })).toHaveStyle({
+      borderWidth: sizes.hairline,
+      borderColor: colors.light.border,
+      backgroundColor: 'transparent',
+    });
+    expect(screen.getByText('Za darmo')).toHaveStyle({ color: colors.light.textSecondary });
   });
 });

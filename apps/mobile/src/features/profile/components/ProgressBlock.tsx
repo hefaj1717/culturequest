@@ -21,9 +21,9 @@ export function ProgressBlock({ profile }: { profile: MyProfile }) {
         <View style={[styles.row, { gap: spacing.md }]}>
           <Text
             variant="number"
-            accessibilityLabel={t('profile.xp', { xp: formatNumber(profile.total_xp, language) })}
+            accessibilityLabel={t('profile.xp', { xp: formatNumber(profile.totalXp, language) })}
           >
-            {formatNumber(profile.total_xp, language)}
+            {formatNumber(profile.totalXp, language)}
             <Text variant="heading">{` ${t('profile.xpUnit')}`}</Text>
           </Text>
           <Text variant="secondary" align="right" style={styles.tokens}>

@@ -32,10 +32,10 @@ export function useEventLabels() {
     meta: (event: EventListItem) =>
       t('events.meta', {
         price:
-          event.is_free || event.price_pln === null
+          event.isFree || event.pricePln === null
             ? t('events.free')
-            : t('events.price', { price: event.price_pln }),
-        reward: t('events.reward', { xp: event.xp_reward }),
+            : t('events.price', { price: event.pricePln }),
+        reward: t('events.reward', { xp: event.xpReward }),
       }),
   };
 }

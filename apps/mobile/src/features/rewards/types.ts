@@ -1,9 +1,14 @@
-/** Row of the planned `rewards` table joined with the partner. */
+export interface Partner {
+  id: string;
+  name: string;
+}
+
+/** A reward offered by a partner, priced in tokens. */
 export interface RewardListItem {
   id: string;
   title: string;
-  token_cost: number;
-  partner: { id: string; name: string };
-  image_url: string | null;
-  image_blurhash: string | null;
+  tokenCost: number;
+  partner: Partner;
+  imageUrl: string | null;
+  imageBlurhash: string | null;
 }

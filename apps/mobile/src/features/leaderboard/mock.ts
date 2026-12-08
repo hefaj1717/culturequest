@@ -1,6 +1,6 @@
-import type { UniversityRankingRow } from './types';
+import type { UniversityRankingRow } from './api';
 
-export const mockMonthlyRanking: UniversityRankingRow[] = [
+export const mockMonthlyRankingRows: UniversityRankingRow[] = [
   {
     university_id: 'uni-umcs',
     name: 'Uniwersytet Marii Curie-Skłodowskiej',

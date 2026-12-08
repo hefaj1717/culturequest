@@ -1,8 +1,6 @@
 /**
- * Shapes of the rows the app will read from Supabase (events joined with venue and organizer,
- * as returned by `select('*, venue:venues(*), organizer:organizers(id, name)')`).
- * Stage 2 replaces these with types derived from `@culturequest/db-types` – keep field names
- * in snake_case and identical to the planned columns.
+ * Domain types used by screens, hooks and logic. Database rows (snake_case) are mapped onto
+ * these only in `api.ts`. Dates stay ISO strings so the query cache survives JSON persistence.
  */
 export const EVENT_CATEGORIES = [
   'music',
@@ -29,16 +27,16 @@ export interface EventListItem {
   id: string;
   title: string;
   category: EventCategory;
-  starts_at: string;
-  ends_at: string;
-  is_free: boolean;
-  price_pln: number | null;
+  startsAt: string;
+  endsAt: string;
+  isFree: boolean;
+  pricePln: number | null;
   /** ISO 639-1 codes of the languages the event is held in; empty for music without words. */
   languages: string[];
-  xp_reward: number;
-  image_url: string | null;
-  image_blurhash: string | null;
-  going_count: number;
+  xpReward: number;
+  imageUrl: string | null;
+  imageBlurhash: string | null;
+  goingCount: number;
   venue: Venue;
   organizer: Organizer;
 }

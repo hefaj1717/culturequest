@@ -1,6 +1,6 @@
-import type { MyProfile } from './types';
+import type { MyProfileRow } from './api';
 
-export const mockProfile: MyProfile = {
+export const mockProfileRow: MyProfileRow = {
   id: 'user-tomek',
   first_name: 'Tomek',
   last_name: 'Wiśniewski',

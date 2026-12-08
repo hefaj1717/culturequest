@@ -12,6 +12,6 @@ export function sortRewardsByAvailability(
   tokens: number,
 ): RewardWithAvailability[] {
   return rewards
-    .map((reward) => ({ reward, missing: Math.max(0, reward.token_cost - tokens) }))
-    .sort((a, b) => a.missing - b.missing || a.reward.token_cost - b.reward.token_cost);
+    .map((reward) => ({ reward, missing: Math.max(0, reward.tokenCost - tokens) }))
+    .sort((a, b) => a.missing - b.missing || a.reward.tokenCost - b.reward.tokenCost);
 }

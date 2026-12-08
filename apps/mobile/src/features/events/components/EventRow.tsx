@@ -20,8 +20,7 @@ export function EventRow({ event, now, onPress, variant, divider = true }: Event
   const { t } = useTranslation();
   const labels = useEventLabels();
   const live = isLive(event, now);
-  const when =
-    variant === 'home' ? labels.when(event.starts_at, now) : labels.time(event.starts_at);
+  const when = variant === 'home' ? labels.when(event.startsAt, now) : labels.time(event.startsAt);
   const subtitle = live ? event.venue.name : t('events.place', { when, place: event.venue.name });
   const meta = variant === 'discover' ? labels.meta(event) : undefined;
 

@@ -1,4 +1,5 @@
-import type { EventListItem, Organizer, Venue } from './types';
+import type { EventRow } from './api';
+import type { Organizer, Venue } from './types';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -28,7 +29,7 @@ function at(now: Date, hoursFromNow: number): string {
   ).toISOString();
 }
 
-type Draft = Omit<EventListItem, 'starts_at' | 'ends_at' | 'image_url' | 'image_blurhash'> & {
+type Draft = Omit<EventRow, 'starts_at' | 'ends_at' | 'image_url' | 'image_blurhash'> & {
   startsIn: number;
   durationHours: number;
 };
@@ -47,6 +48,20 @@ const drafts: Draft[] = [
     going_count: 34,
     venue: venues.csk,
     organizer: organizers.csk,
+  },
+  {
+    id: 'event-fotografie-zamek',
+    title: 'Wystawa „Lublin nocą” – fotografie',
+    category: 'exhibition',
+    startsIn: -0.5,
+    durationHours: 3.5,
+    is_free: true,
+    price_pln: null,
+    languages: ['pl', 'en'],
+    xp_reward: 30,
+    going_count: 26,
+    venue: venues.zamek,
+    organizer: organizers.muzeum,
   },
   {
     id: 'event-spacer-teatr-nn',
@@ -148,8 +163,11 @@ const drafts: Draft[] = [
   },
 ];
 
-/** Events relative to `now`, so "Teraz" and "Dziś" always have something during development. */
-export function buildMockEvents(now: Date): EventListItem[] {
+/**
+ * Rows relative to `now`, so "Teraz" (two live events) and "Dziś" always have something
+ * during development. Snake_case like the database; `api.ts` maps them to domain types.
+ */
+export function buildMockEventRows(now: Date): EventRow[] {
   return drafts.map(({ startsIn, durationHours, ...event }) => ({
     ...event,
     starts_at: at(now, startsIn),

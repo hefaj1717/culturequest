@@ -39,7 +39,7 @@ export function RewardsSection({ tokens, onOpen }: RewardsSectionProps) {
             title={reward.title}
             subtitle={t('profile.rewardLine', {
               partner: reward.partner.name,
-              cost: t('profile.rewardCost', { count: reward.token_cost }),
+              cost: t('profile.rewardCost', { count: reward.tokenCost }),
             })}
             meta={
               missing === 0

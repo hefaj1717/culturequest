@@ -1,6 +1,6 @@
-import type { QuestListItem } from './types';
+import type { QuestRow } from './api';
 
-export const mockQuests: QuestListItem[] = [
+export const mockQuestRows: QuestRow[] = [
   {
     id: 'quest-czterech-kultur',
     title: 'Lublin czterech kultur',

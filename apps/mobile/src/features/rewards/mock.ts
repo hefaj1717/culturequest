@@ -1,11 +1,11 @@
-import type { RewardListItem } from './types';
+import type { RewardRow } from './api';
 
 // Partner names are placeholders until real cafés sign up.
 const kawiarnia = { id: 'partner-pod-brama', name: 'Kawiarnia Pod Bramą' };
 const ksiegarnia = { id: 'partner-na-grodzkiej', name: 'Księgarnia-kawiarnia Na Grodzkiej' };
 const bistro = { id: 'partner-kampus', name: 'Bistro Kampus' };
 
-export const mockRewards: RewardListItem[] = [
+export const mockRewardRows: RewardRow[] = [
   {
     id: 'reward-espresso',
     title: 'Espresso albo herbata',

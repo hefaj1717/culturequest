@@ -10,14 +10,14 @@ export interface LevelProgress {
 }
 
 export function levelProgress(
-  profile: Pick<MyProfile, 'total_xp' | 'level_xp_start' | 'next_level_xp'>,
+  profile: Pick<MyProfile, 'totalXp' | 'levelXpStart' | 'nextLevelXp'>,
 ): LevelProgress {
-  const { total_xp, level_xp_start, next_level_xp } = profile;
-  if (next_level_xp === null) return { fraction: 1, remaining: null };
-  const span = next_level_xp - level_xp_start;
+  const { totalXp, levelXpStart, nextLevelXp } = profile;
+  if (nextLevelXp === null) return { fraction: 1, remaining: null };
+  const span = nextLevelXp - levelXpStart;
   if (span <= 0) return { fraction: 1, remaining: 0 };
-  const fraction = Math.min(1, Math.max(0, (total_xp - level_xp_start) / span));
-  return { fraction, remaining: Math.max(0, next_level_xp - total_xp) };
+  const fraction = Math.min(1, Math.max(0, (totalXp - levelXpStart) / span));
+  return { fraction, remaining: Math.max(0, nextLevelXp - totalXp) };
 }
 
 /** Level names live in translations (`levels.1` … `levels.5`); clamp unknown levels. */

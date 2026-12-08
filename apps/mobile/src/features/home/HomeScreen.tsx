@@ -27,7 +27,7 @@ export function HomeScreen() {
   const profile = useMyProfile();
   const unread = useUnreadNotificationsCount();
   const { live, upcoming } = selectHomeEvents(events.data ?? [], now);
-  const firstName = profile.isPending ? undefined : (profile.data?.first_name ?? null);
+  const firstName = profile.isPending ? undefined : (profile.data?.firstName ?? null);
   const seeAll = () => router.navigate('/discover');
 
   return (

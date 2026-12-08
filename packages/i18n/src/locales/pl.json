@@ -38,6 +38,8 @@
     "now": "Teraz",
     "liveUntil": "{{place}} · do {{time}}",
     "imHere": "Jestem na miejscu",
+    "alsoLive": "Trwa też:",
+    "alsoLiveLabel": "Trwa też: {{title}}, {{place}}",
     "upcoming": "Dziś i jutro",
     "all": "Wszystkie",
     "allEvents": "Wszystkie wydarzenia",

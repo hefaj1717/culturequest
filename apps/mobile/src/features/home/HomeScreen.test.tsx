@@ -16,7 +16,12 @@ describe('HomeScreen', () => {
 
     expect(await screen.findByText(/, Tomek$/)).toBeOnTheScreen();
     expect(await screen.findByText('Koncert muzyki klezmerskiej')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Jestem na miejscu' })).toBeOnTheScreen();
+    expect(screen.getAllByRole('button', { name: 'Jestem na miejscu' })).toHaveLength(1);
+    expect(
+      screen.getByRole('button', {
+        name: 'Trwa też: Wystawa „Lublin nocą” – fotografie, Zamek Lubelski',
+      }),
+    ).toBeOnTheScreen();
     expect(await screen.findByText('Lublin czterech kultur')).toBeOnTheScreen();
     expect(screen.getByText('2 z 4 miejsc')).toBeOnTheScreen();
     expect(await screen.findByText('UMCS')).toBeOnTheScreen();

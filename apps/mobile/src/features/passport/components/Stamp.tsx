@@ -14,9 +14,9 @@ import type { PassportStamp } from '../types';
 export function Stamp({ stamp }: { stamp: PassportStamp }) {
   const { t, i18n } = useTranslation();
   const { colors, spacing, radius, sizes, typography } = useTheme();
-  const collected = stamp.collected_at !== null;
-  const date = stamp.collected_at
-    ? formatDayMonth(new Date(stamp.collected_at), i18n.language)
+  const collected = stamp.collectedAt !== null;
+  const date = stamp.collectedAt
+    ? formatDayMonth(new Date(stamp.collectedAt), i18n.language)
     : null;
 
   return (
@@ -25,8 +25,8 @@ export function Stamp({ stamp }: { stamp: PassportStamp }) {
       accessibilityRole="image"
       accessibilityLabel={
         date
-          ? t('profile.stampCollected', { place: stamp.venue_name, date })
-          : t('profile.stampMissing', { place: stamp.venue_name })
+          ? t('profile.stampCollected', { place: stamp.venueName, date })
+          : t('profile.stampMissing', { place: stamp.venueName })
       }
       style={[styles.cell, { gap: spacing.xs }]}
     >
@@ -49,7 +49,7 @@ export function Stamp({ stamp }: { stamp: PassportStamp }) {
           align="center"
           numberOfLines={3}
         >
-          {stamp.short_name}
+          {stamp.shortName}
         </Text>
       </View>
       {/* Same height with or without a date, so rows stay aligned. */}

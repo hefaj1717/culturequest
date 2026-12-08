@@ -22,7 +22,7 @@ export function PassportGrid() {
   const { spacing, typography } = useTheme();
   const passport = usePassport();
   const stamps = passport.data ?? [];
-  const collected = stamps.filter((stamp) => stamp.collected_at !== null).length;
+  const collected = stamps.filter((stamp) => stamp.collectedAt !== null).length;
 
   return (
     <View style={{ gap: spacing.sm }}>

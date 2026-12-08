@@ -8,8 +8,8 @@ export function EventThumbnail({ event }: { event: EventListItem }) {
   const { sizes } = useTheme();
   return (
     <Image
-      uri={event.image_url}
-      blurhash={event.image_blurhash}
+      uri={event.imageUrl}
+      blurhash={event.imageBlurhash}
       placeName={event.venue.name}
       accessibilityLabel={event.title}
       aspectRatio={1}

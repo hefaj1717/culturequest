@@ -3,22 +3,22 @@ import { addDays, dayKey, relativeDay } from '@/lib/format';
 import type { EventCategory, EventListItem } from './types';
 
 export function isLive(event: EventListItem, now: Date): boolean {
-  const start = Date.parse(event.starts_at);
-  const end = Date.parse(event.ends_at);
+  const start = Date.parse(event.startsAt);
+  const end = Date.parse(event.endsAt);
   return start <= now.getTime() && now.getTime() < end;
 }
 
 function hasEnded(event: EventListItem, now: Date): boolean {
-  return Date.parse(event.ends_at) <= now.getTime();
+  return Date.parse(event.endsAt) <= now.getTime();
 }
 
 function byStart(a: EventListItem, b: EventListItem): number {
-  return Date.parse(a.starts_at) - Date.parse(b.starts_at);
+  return Date.parse(a.startsAt) - Date.parse(b.startsAt);
 }
 
 /** The day an event is listed under: today while it is live, otherwise its start day. */
 function listingDay(event: EventListItem, now: Date): Date {
-  return isLive(event, now) ? now : new Date(event.starts_at);
+  return isLive(event, now) ? now : new Date(event.startsAt);
 }
 
 export const HOME_UPCOMING_LIMIT = 5;
@@ -32,7 +32,7 @@ export function selectHomeEvents(
   const live = sorted.filter((event) => isLive(event, now));
   const upcoming = sorted
     .filter((event) => !isLive(event, now) && !hasEnded(event, now))
-    .filter((event) => relativeDay(new Date(event.starts_at), now) !== 'later')
+    .filter((event) => relativeDay(new Date(event.startsAt), now) !== 'later')
     .slice(0, HOME_UPCOMING_LIMIT);
   return { live, upcoming };
 }
@@ -108,7 +108,7 @@ export function applyFilters(
     const day = dayKey(listingDay(event, now));
     if (filters.when === 'today' && day !== dayKey(now)) return false;
     if (weekend && !weekend.includes(day)) return false;
-    if (filters.free && !event.is_free) return false;
+    if (filters.free && !event.isFree) return false;
     if (filters.english && !event.languages.includes('en')) return false;
     if (filters.categories.length > 0 && !filters.categories.includes(event.category)) return false;
     return matchesQuery(event, query);
