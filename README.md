@@ -27,8 +27,10 @@ cp apps/mobile/.env.example apps/mobile/.env   # uzupełnij wartości
 pnpm --filter mobile start
 ```
 
-Aplikacja używa natywnych modułów spoza Expo Go, więc na telefonie potrzebny jest build deweloperski:
-`eas build --profile development` (raz), potem `pnpm --filter mobile start`.
+Na telefonie: zainstaluj Expo Go, uruchom `pnpm --filter mobile start` i zeskanuj kod QR
+(iOS – aparatem, Android – w Expo Go). Telefon i komputer w tej samej sieci Wi-Fi
+(albo `pnpm --filter mobile start -- --tunnel`). Build deweloperski (`eas build --profile development`
+i `pnpm --filter mobile start:dev-client`) będzie potrzebny dopiero przy module natywnym spoza Expo Go.
 Galeria komponentów w obu motywach: zakładka Profil → „Komponenty (tryb deweloperski)”.
 
 ## Sprawdzanie

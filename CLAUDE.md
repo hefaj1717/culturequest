@@ -51,6 +51,9 @@ lib/        supabase.ts, queryClient.ts, secureStorage.ts, sentry.ts
   z tłumaczeniem PL i EN dodanym w tym samym kroku. Zero tekstów wpisanych w JSX.
 - Plik ekranu maks. ~250 linii, komponent maks. ~150. Większy plik = podziel go.
 - Ekrany nie importują `supabase`. Dane tylko przez hooki z `features/*/hooks.ts`.
+- Ekrany, komponenty, hooki i logika używają typów domenowych w camelCase z `features/*/types.ts`.
+  Wiersze z bazy i mocki (snake_case, typ `*Row`) mapujemy na nie **wyłącznie w `api.ts`**
+  (funkcje `to*`, z testem). Daty zostają stringami ISO (cache zapisuje się jako JSON).
 - Zero kolorów, rozmiarów fontów, odstępów i promieni wpisanych na sztywno poza `theme/`.
 - Każdy ekran z danymi obsługuje 4 stany: ładowanie (Skeleton o wymiarach treści), pusty
   (EmptyState z jednym zdaniem i ewentualną akcją), błąd (z „Spróbuj ponownie”), dane.
@@ -156,7 +159,8 @@ Kontrast tekstu min. 4,5:1 (WCAG AA). Teksty skalują się do 130% bez łamania 
 
 ```
 pnpm install
-pnpm --filter mobile start          # Expo (dev client; galeria komponentów: Profil → Komponenty)
+pnpm --filter mobile start          # Expo Go: zeskanuj QR aparatem / w Expo Go (galeria: Profil → Komponenty)
+pnpm --filter mobile start:dev-client  # dopiero gdy dojdzie moduł natywny spoza Expo Go
 pnpm --filter mobile test           # Jest (aplikacja)
 pnpm lint && pnpm typecheck         # cały monorepo
 pnpm test                           # wszystkie testy jednostkowe
@@ -169,6 +173,8 @@ supabase test db                    # testy pgTAP
 ```
 
 Uwagi:
+- Pracujemy na **Expo Go**. Nowa zależność natywna musi być w Expo Go (sprawdź `expo install --check`);
+  jeśli nie jest – zapytaj, zanim ją dodasz. Instrukcje testowania na telefonie podawaj dla Expo Go.
 - pnpm 12 blokuje skrypty instalacyjne zależności. Decyzje są w `pnpm-workspace.yaml` → `allowBuilds`.
 - Ikony Phosphor importuj pojedynczo: `phosphor-react-native/src/icons/<Nazwa>` (pilnuje ESLint).
 - W Jest Reanimated i worklets są podmienione na `apps/mobile/test/*Mock.ts*` – rozszerz mock,
