@@ -27,9 +27,7 @@ export function NameScreen({ onDone }: { onDone: () => void }) {
         control={control}
         name="firstName"
         label={t('onboarding.name.label')}
-        autoCapitalize="words"
-        autoComplete="given-name"
-        textContentType="givenName"
+        kind="name"
         onSubmitEditing={submit}
       />
       {save.isError ? (

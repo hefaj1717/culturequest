@@ -23,15 +23,13 @@ export function ResetPasswordScreen({ email }: { email: string }) {
 
   return (
     <AuthLayout title={t('auth.reset.title')} lead={t('auth.reset.lead', { email })}>
-      <FormTextField control={control} name="code" code label={t('auth.fields.code')} />
+      <FormTextField control={control} name="code" kind="otp" label={t('auth.fields.code')} />
       <FormTextField
         control={control}
         name="password"
-        password
+        kind="newPassword"
         label={t('auth.fields.newPassword')}
         hint={t('auth.fields.passwordHint')}
-        autoComplete="new-password"
-        textContentType="newPassword"
         onSubmitEditing={submit}
       />
       <FormError error={reset.error} />

@@ -2,9 +2,15 @@ import { useState, type ComponentRef, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
-import { maxFontSizeMultiplier, useTheme } from '@/theme';
+import { fieldMaxFontSizeMultiplier, useTheme } from '@/theme';
 
 import { Text } from './Text';
+import {
+  isPasswordKind,
+  fieldTextStyle,
+  textFieldKinds,
+  type TextFieldKind,
+} from './textFieldKinds';
 
 export interface TextFieldProps extends Omit<
   TextInputProps,
@@ -15,10 +21,11 @@ export interface TextFieldProps extends Omit<
   /** Already translated. Replaces the hint and turns the border red. */
   error?: string;
   hint?: string;
-  /** Hidden text with a "Pokaż" / "Ukryj" word button – words over icons. */
-  password?: boolean;
-  /** Six-digit code: large tabular digits, number pad, SMS / e-mail autofill. */
-  code?: boolean;
+  /**
+   * Keyboard, autofill and spell-check preset. `password` / `newPassword` hide the text behind
+   * a "Pokaż" / "Ukryj" word button; `otp` shows large tabular digits. Default: plain text.
+   */
+  kind?: TextFieldKind;
 }
 
 export function TextField({
@@ -26,14 +33,15 @@ export function TextField({
   label,
   error,
   hint,
-  password = false,
-  code = false,
+  kind = 'text',
   ...inputProps
 }: TextFieldProps) {
   const { colors, sizes, spacing, radius, typography } = useTheme();
   const { t } = useTranslation();
   const [revealed, setRevealed] = useState(false);
   const note = error ?? hint;
+  const password = isPasswordKind(kind);
+  const code = kind === 'otp';
 
   return (
     <View style={{ gap: spacing.xs }}>
@@ -44,7 +52,7 @@ export function TextField({
         style={[
           styles.row,
           {
-            minHeight: sizes.buttonHeight,
+            minHeight: sizes.fieldHeight,
             borderRadius: radius.field,
             borderWidth: sizes.hairline,
             borderColor: error ? colors.danger : colors.border,
@@ -58,22 +66,15 @@ export function TextField({
           accessibilityLabel={label}
           accessibilityHint={note}
           placeholderTextColor={colors.textMuted}
-          maxFontSizeMultiplier={maxFontSizeMultiplier}
+          maxFontSizeMultiplier={fieldMaxFontSizeMultiplier}
           secureTextEntry={password && !revealed}
-          autoCorrect={password || code ? false : inputProps.autoCorrect}
-          {...(code
-            ? {
-                keyboardType: 'number-pad' as const,
-                textContentType: 'oneTimeCode' as const,
-                autoComplete: 'one-time-code' as const,
-                maxLength: 6,
-              }
-            : null)}
+          {...textFieldKinds[kind]}
           {...inputProps}
           style={[
             styles.input,
-            code ? [typography.heading, styles.code] : typography.body,
-            { color: colors.text, paddingVertical: spacing.xs, paddingRight: spacing.sm },
+            fieldTextStyle(code ? typography.heading : typography.body),
+            code ? styles.code : null,
+            { color: colors.text, paddingVertical: spacing.sm, paddingRight: spacing.sm },
           ]}
         />
         {password ? (
@@ -100,7 +101,8 @@ export function TextField({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  input: { flex: 1 },
+  /** Fills the field's height; iOS and Android then centre the text natively. */
+  input: { flex: 1, alignSelf: 'stretch' },
   code: { fontVariant: ['tabular-nums'] },
   reveal: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
 });

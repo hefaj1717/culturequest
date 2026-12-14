@@ -250,7 +250,14 @@
     "mockSlow": "Wolne ładowanie",
     "sectionNavigation": "Nagłówki, wyszukiwarka, postęp",
     "sampleName": "Tomek Wiśniewski",
-    "sectionForms": "Formularze"
+    "sectionForms": "Formularze",
+    "sectionFieldKinds": "Pola tekstowe: wszystkie rodzaje",
+    "fieldText": "Zwykły tekst",
+    "fieldSampleText": "Zażółć gęślą jaźń, gąbka, Jagoda",
+    "fieldSampleEmail": "jagoda.gesla@umcs.edu.pl",
+    "fieldSamplePassword": "Gęślą jaźń, gąbka 2026",
+    "fieldSampleName": "Jagoda",
+    "fieldSampleSearch": "gąbka, jazz, Józefów"
   },
   "levels": {
     "1": "Nowicjusz",

@@ -19,6 +19,7 @@ export function VenueSheet({ pin, now, onOpen, onClose }: VenueSheetProps) {
   const { t } = useTranslation();
   return (
     <Sheet
+      scrollable
       visible={pin !== null}
       onClose={onClose}
       title={pin?.venue.name ?? t('discover.viewMap')}

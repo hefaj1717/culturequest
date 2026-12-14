@@ -36,10 +36,7 @@ export function StudentEmailScreen({ onCodeSent, onSkip }: StudentEmailScreenPro
         name="studentEmail"
         label={t('university.studentEmail.label')}
         hint={t('university.studentEmail.hint')}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        autoComplete="email"
-        textContentType="emailAddress"
+        kind="email"
         onSubmitEditing={submit}
       />
       <UniversityErrorText error={request.error} />

@@ -40,7 +40,7 @@ export function StudentEmailCodeScreen({
       <FormTextField
         control={control}
         name="code"
-        code
+        kind="otp"
         label={t('auth.fields.code')}
         onSubmitEditing={submit}
       />

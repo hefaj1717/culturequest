@@ -86,3 +86,10 @@ describe('other forms', () => {
     });
   });
 });
+
+describe('signInSchema', () => {
+  it('trims and lower-cases an autofilled e-mail, so "Student@… " still signs in', () => {
+    const parsed = signInSchema.parse({ email: ' Student@UMCS.edu.pl ', password: 'x' });
+    expect(parsed.email).toBe('student@umcs.edu.pl');
+  });
+});

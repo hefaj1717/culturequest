@@ -140,6 +140,8 @@ export const radius = {
 
 export const sizes = {
   buttonHeight: 48,
+  /** Text field: a little taller than a button, so descenders (ą, ę, g, j, y) never touch the edge. */
+  fieldHeight: 52,
   hitTarget: 44,
   iconTab: 22,
   iconButton: 20,
@@ -170,6 +172,8 @@ export const sizes = {
 
 /** Maximum text scale we design for; larger system settings are capped to keep layouts intact. */
 export const maxFontSizeMultiplier = 1.3;
+/** Text fields may grow a bit further: what you type must stay readable. The field grows with it. */
+export const fieldMaxFontSizeMultiplier = 1.4;
 
 export const motion = {
   durationFast: 200,
