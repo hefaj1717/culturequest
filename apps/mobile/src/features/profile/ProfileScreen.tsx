@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { useSignOut } from '@/features/auth/hooks';
 import { PassportGrid } from '@/features/passport/components/PassportGrid';
 import { VisitHistory } from '@/features/passport/components/VisitHistory';
 import { RewardsSection } from '@/features/rewards/components/RewardsSection';
@@ -28,6 +29,7 @@ function ProfileSkeleton() {
 
 export function ProfileScreen() {
   const { t } = useTranslation();
+  const signOut = useSignOut();
   const { spacing } = useTheme();
   const profile = useMyProfile();
 
@@ -48,15 +50,22 @@ export function ProfileScreen() {
           <VisitHistory />
         </View>
       )}
-      {__DEV__ ? (
-        <View style={{ paddingTop: spacing.xl }}>
+      {/* Until settings exist (stage 7), sign-out lives at the bottom of the profile. */}
+      <View style={{ paddingTop: spacing.xl }}>
+        <Button
+          variant="text"
+          label={t('profile.signOut')}
+          loading={signOut.isPending}
+          onPress={() => signOut.mutate()}
+        />
+        {__DEV__ ? (
           <Button
             variant="text"
             label={t('profile.devComponents')}
             onPress={() => router.push('/dev/ui')}
           />
-        </View>
-      ) : null}
+        ) : null}
+      </View>
     </Screen>
   );
 }

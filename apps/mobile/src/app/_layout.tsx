@@ -9,9 +9,11 @@ import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { useAppGate } from '@/features/auth/useAppGate';
 import { persistOptions, queryClient } from '@/lib/queryClient';
 import { initSentry, withSentry } from '@/lib/sentry';
 import { toNavigationTheme, useAppFonts, useTheme } from '@/theme';
+import { ErrorState, Screen } from '@/ui';
 
 initSentry();
 void SplashScreen.preventAutoHideAsync();
@@ -19,35 +21,69 @@ void SplashScreen.preventAutoHideAsync();
 function RootLayout() {
   const theme = useTheme();
   const [fontsLoaded, fontError] = useAppFonts();
-  const ready = fontsLoaded || fontError !== null;
+  const fontsReady = fontsLoaded || fontError !== null;
 
   useEffect(() => {
     // Root view colour shows behind screens during transitions and keyboard animations.
     void SystemUI.setBackgroundColorAsync(theme.colors.background);
   }, [theme.colors.background]);
 
-  useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
-  }, [ready]);
-
   // Keep the splash screen until fonts are in, so text never jumps between fonts.
-  if (!ready) return null;
+  if (!fontsReady) return null;
 
   return (
     <GestureHandlerRootView style={styles.fill}>
       <SafeAreaProvider>
         <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
           <ThemeProvider value={toNavigationTheme(theme)}>
-            <Stack
-              screenOptions={{
-                headerShown: false,
-                contentStyle: { backgroundColor: theme.colors.background },
-              }}
-            />
+            <GatedStack />
           </ThemeProvider>
         </PersistQueryClientProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
+  );
+}
+
+/**
+ * Signed out → (auth). Signed in without finished onboarding → onboarding/. Otherwise the app.
+ * Stack.Protected moves the user when the area changes (sign-in, sign-out, onboarding done).
+ */
+function GatedStack() {
+  const theme = useTheme();
+  const { area, retry, retrying } = useAppGate();
+
+  useEffect(() => {
+    if (area !== 'loading') void SplashScreen.hideAsync();
+  }, [area]);
+
+  if (area === 'loading') return null;
+  if (area === 'onboardingError') {
+    return (
+      <Screen>
+        <ErrorState onRetry={retry} retrying={retrying} />
+      </Screen>
+    );
+  }
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: theme.colors.background },
+      }}
+    >
+      <Stack.Protected guard={area === 'auth'}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={area === 'onboarding'}>
+        <Stack.Screen name="onboarding" />
+      </Stack.Protected>
+      <Stack.Protected guard={area === 'app'}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="dev/ui" />
+      </Stack.Protected>
+      <Stack.Screen name="auth/callback" />
+    </Stack>
   );
 }
 

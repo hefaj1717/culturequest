@@ -12,7 +12,11 @@ const metrics = {
 export function renderWithProviders(ui: ReactElement) {
   // No retries, so error states show at once; no GC timers left running after the test.
   const client = new QueryClient({
-    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+    defaultOptions: {
+      queries: { retry: false, gcTime: Infinity },
+      // Without this, every mutation leaves a 5-minute timer and Jest never exits.
+      mutations: { gcTime: Infinity },
+    },
   });
   return render(
     <SafeAreaProvider initialMetrics={metrics}>

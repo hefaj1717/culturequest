@@ -3,6 +3,7 @@ import { Screen } from '@/ui';
 import { ButtonSamples } from './components/ButtonSamples';
 import { CardSamples } from './components/CardSamples';
 import { ChipSamples } from './components/ChipSamples';
+import { FormSamples } from './components/FormSamples';
 import { ImageSamples } from './components/ImageSamples';
 import { MockModeSwitcher } from './components/MockModeSwitcher';
 import { NavigationSamples } from './components/NavigationSamples';
@@ -20,6 +21,7 @@ export function ComponentGallery() {
       <TextSamples />
       <ButtonSamples />
       <ChipSamples />
+      <FormSamples />
       <CardSamples />
       <NavigationSamples />
       <ImageSamples />

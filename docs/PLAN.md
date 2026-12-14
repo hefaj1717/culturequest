@@ -334,7 +334,7 @@ Aplikacja ma 4 zakładki: Główna, Odkrywaj, Questy, Profil. Każdy ekran ma je
 
 - 3 krótkie plansze: „Chodź na wydarzenia”, „Zbieraj pieczątki”, „Odbieraj nagrody w lubelskich kawiarniach”. Zdjęcie z Lublina plus jedno zdanie. Można pominąć.
 - Logowanie: Apple, Google, e-mail. Rejestracja e-mailem w 2 krokach: e-mail i hasło, potem imię.
-- Po rejestracji: wybór uczelni z listy z wyszukiwarką (można pominąć – „Nie studiuję”), zgoda na lokalizację z wyjaśnieniem „Potrzebujemy jej tylko przy check-inie”, zgoda na powiadomienia.
+- Po rejestracji: wybór uczelni z listy z wyszukiwarką (można pominąć – „Nie studiuję”), potem e-mail studencki z kodem 6 cyfr („Pomiń, dodam później”), plansza o lokalizacji „Potrzebujemy jej tylko przy check-inie” (systemowa prośba dopiero przy pierwszym check-inie), zgoda na powiadomienia (można pominąć).
 - Usuwamy: hero „Your city. Your adventure.” przed zalogowaniem.
 
 ### 2. Główna
@@ -476,11 +476,17 @@ Odbiór: `supabase db reset` buduje bazę od zera bez błędów. Wszystkie testy
 
 ### Etap 3. Logowanie i onboarding (tydzień 4)
 
-- [ ] Szyfrowane przechowywanie sesji (LargeSecureStore)
-- [ ] Rejestracja e-mail z potwierdzeniem, logowanie Apple i Google
-- [ ] CAPTCHA przy rejestracji, potwierdzenie wieku 16+
-- [ ] Plansze powitalne, wybór uczelni, zgody na lokalizację i powiadomienia
-- [ ] Reset hasła przez deep link
+- [x] Szyfrowane przechowywanie sesji (LargeSecureStore)
+- [x] Rejestracja e-mail z potwierdzeniem kodem 6 cyfr (zamiast linku – patrz niżej)
+- [x] Logowanie Apple (natywnie) i Google (przez przeglądarkę) – kod gotowy, ukryte flagami `EXPO_PUBLIC_AUTH_APPLE` / `EXPO_PUBLIC_AUTH_GOOGLE`
+- [ ] Założyć konto Apple Developer, Services ID i klucz `.p8`; klienta OAuth w Google Cloud; wpisać w Supabase i włączyć flagi. Google na iOS tylko razem z Apple (App Store 4.8) – pilnuje tego `visibleSocialProviders`
+- [x] CAPTCHA (Cloudflare Turnstile) przy rejestracji, logowaniu i resecie hasła, potwierdzenie wieku 16+
+- [ ] Produkcyjny klucz Turnstile: site key w `EXPO_PUBLIC_TURNSTILE_SITE_KEY`, sekret w Supabase, domena `culturequest.pl` (origin WebView) na liście w Cloudflare
+- [x] Plansze powitalne, wybór uczelni, wyjaśnienie lokalizacji, zgoda na powiadomienia
+- [x] Uczelnia bez ręcznego zatwierdzania: e-mail logowania z domeny uczelni = od razu zweryfikowana; inaczej kod 6 cyfr na e-mail studencki (15 min, 5 prób, 3 kody/h, jeden e-mail = jedno konto). Admin nadal może zmienić status (wpis w `audit_log`)
+- [ ] Dostawca poczty w chmurze dla Edge Function `student-email-code` (lokalnie Mailpit; w chmurze zwraca `mail_not_configured`). Do decyzji: np. Resend lub SMTP Supabase
+- [x] Reset hasła kodem 6 cyfr z maila
+- [ ] Deep linki (potwierdzenie e-maila, reset hasła) dopiero w buildzie produkcyjnym; wtedy usunąć `exp://**` z `additional_redirect_urls`
 
 Odbiór: nowy użytkownik przechodzi od instalacji do ekranu głównego w mniej niż 60 s. Po zamknięciu i otwarciu aplikacji jest dalej zalogowany.
 
@@ -498,6 +504,7 @@ Odbiór: przewijanie 100 wydarzeń bez gubienia klatek na średnim Androidzie. P
 ### Etap 5. Check-in, XP i paszport (tydzień 6–7)
 
 - [ ] Skaner QR z obsługą uprawnień do aparatu
+- [ ] Systemowa prośba o lokalizację przy pierwszym check-inie (`expo-location` już zainstalowane; onboarding tylko wyjaśnia)
 - [ ] Wywołanie funkcji check-in, ekran sukcesu z animacją pieczątki i wibracją
 - [ ] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia
 - [ ] Poziomy i XP na profilu, paszport z pieczątkami
@@ -522,6 +529,7 @@ Odbiór: przejście całego questu z 3 punktami w terenie. Postęp widoczny na g
 - [ ] Ranking uczelni (miesiąc / rok) i profil uczelni
 - [ ] Profil organizatora z obserwowaniem
 - [ ] Ustawienia: język, motyw, zgody, eksport danych, usunięcie konta
+- [ ] Ustawienia: e-mail studencki (ekrany `StudentEmailScreen` / `StudentEmailCodeScreen` z `features/university`), zmiana uczelni, wyloguj (tymczasowo na dole Profilu)
 
 Odbiór: pełna ścieżka od check-inu do odebrania kawy w kawiarni partnerskiej. Dwa jednoczesne odbiory tej samej nagrody są niemożliwe.
 

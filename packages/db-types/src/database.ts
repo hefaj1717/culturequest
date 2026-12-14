@@ -474,6 +474,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          age_confirmed_at: string | null
           avatar_url: string | null
           city_id: string
           created_at: string
@@ -481,11 +482,13 @@ export type Database = {
           id: string
           last_name: string | null
           locale: string
+          onboarding_completed_at: string | null
           tokens: number
           updated_at: string
           xp: number
         }
         Insert: {
+          age_confirmed_at?: string | null
           avatar_url?: string | null
           city_id?: string
           created_at?: string
@@ -493,11 +496,13 @@ export type Database = {
           id: string
           last_name?: string | null
           locale?: string
+          onboarding_completed_at?: string | null
           tokens?: number
           updated_at?: string
           xp?: number
         }
         Update: {
+          age_confirmed_at?: string | null
           avatar_url?: string | null
           city_id?: string
           created_at?: string
@@ -505,6 +510,7 @@ export type Database = {
           id?: string
           last_name?: string | null
           locale?: string
+          onboarding_completed_at?: string | null
           tokens?: number
           updated_at?: string
           xp?: number
@@ -932,6 +938,51 @@ export type Database = {
           },
         ]
       }
+      student_email_verifications: {
+        Row: {
+          attempts: number
+          code_hash: string
+          created_at: string
+          expires_at: string
+          student_email: string
+          university_id: string
+          user_id: string
+        }
+        Insert: {
+          attempts?: number
+          code_hash: string
+          created_at?: string
+          expires_at: string
+          student_email: string
+          university_id: string
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          code_hash?: string
+          created_at?: string
+          expires_at?: string
+          student_email?: string
+          university_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_email_verifications_university_id_fkey"
+            columns: ["university_id"]
+            isOneToOne: false
+            referencedRelation: "universities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_email_verifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       token_transactions: {
         Row: {
           amount: number
@@ -1125,7 +1176,7 @@ export type Database = {
         Row: {
           created_at: string
           status: Database["public"]["Enums"]["membership_status"]
-          student_email: string
+          student_email: string | null
           university_id: string
           updated_at: string
           user_id: string
@@ -1134,7 +1185,7 @@ export type Database = {
         Insert: {
           created_at?: string
           status?: Database["public"]["Enums"]["membership_status"]
-          student_email: string
+          student_email?: string | null
           university_id: string
           updated_at?: string
           user_id: string
@@ -1143,7 +1194,7 @@ export type Database = {
         Update: {
           created_at?: string
           status?: Database["public"]["Enums"]["membership_status"]
-          student_email?: string
+          student_email?: string | null
           university_id?: string
           updated_at?: string
           user_id?: string
@@ -1321,6 +1372,9 @@ export type Database = {
         }
         Returns: Json
       }
+      claim_university_from_login_email: { Args: never; Returns: Json }
+      complete_onboarding: { Args: never; Returns: Json }
+      confirm_age: { Args: never; Returns: Json }
       consume_places_search_quota: { Args: never; Returns: boolean }
       get_event_qr_payload: { Args: { p_event_id: string }; Returns: Json }
       get_my_profile: {
@@ -1343,6 +1397,10 @@ export type Database = {
         }[]
       }
       get_venue_qr_payload: { Args: { p_venue_id: string }; Returns: Json }
+      issue_student_email_code: {
+        Args: { p_student_email: string; p_user_id: string }
+        Returns: Json
+      }
       my_passport: {
         Args: never
         Returns: {
@@ -1369,10 +1427,7 @@ export type Database = {
       }
       redeem_reward_confirm: { Args: { p_code: string }; Returns: Json }
       redeem_reward_start: { Args: { p_reward_id: string }; Returns: Json }
-      set_my_university: {
-        Args: { p_student_email: string; p_university_id: string }
-        Returns: Json
-      }
+      set_my_university: { Args: { p_university_id: string }; Returns: Json }
       university_ranking: {
         Args: { p_period: string }
         Returns: {
@@ -1385,6 +1440,7 @@ export type Database = {
           university_id: string
         }[]
       }
+      verify_student_email_code: { Args: { p_code: string }; Returns: Json }
     }
     Enums: {
       app_role: "student" | "organizer" | "partner" | "admin"
