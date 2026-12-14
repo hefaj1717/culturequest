@@ -192,15 +192,23 @@ Uwagi:
   React Native Testing Library, baza – pgTAP.
 - Hook pre-commit (`scripts/pre-commit.mjs`, instalowany przez simple-git-hooks w `pnpm install`)
   sprawdza Prettier i ESLint na zmienionych plikach oraz typecheck i testy zmienionych pakietów
-  (z zależnymi). Nigdy go nie omijaj: żadnego `--no-verify` ani `SKIP_SIMPLE_GIT_HOOKS`.
+  (z zależnymi). Nie proponuj jego omijania: żadnego `--no-verify` ani `SKIP_SIMPLE_GIT_HOOKS`.
 - Odhaczaj zrobione punkty w `docs/PLAN.md` (`- [x]`).
-- Commity małe, po angielsku, w formie `feat(events): add day-grouped list`.
-- Pushuj na main tylko po zielonych testach lokalnie. Nigdy nie rób force push.
-- Po commicie sam robisz `git push` na main i sprawdzasz CI: `gh run watch` (albo `gh run list`
-  + `gh run view --log-failed`). Jeśli CI jest czerwone, naprawiasz i pushujesz ponownie, aż będzie zielone.
 - Gdy coś w planie jest niejasne albo sprzeczne – zapytaj, nie zgaduj.
-- Na końcu każdego zadania: 2–3 zdania, co zrobiłeś i jak to sprawdzić na telefonie, oraz zawsze:
-  wynik testów lokalnie (liczba testów) i status CI z linkiem do przebiegu.
+
+### Git – wykonuje go użytkownik
+
+- Nie wykonujesz żadnych komend zmieniających stan gita: commit, push, merge, rebase,
+  checkout, branch, reset, stash. Wolno Ci tylko: `git status`, `git diff`, `git log`.
+- Po zadaniu uruchamiasz lint, typecheck i testy (`pnpm lint`, `pnpm typecheck`, `pnpm test`,
+  a przy zmianach w bazie `supabase test db`) i naprawiasz błędy.
+- Na końcu każdego zadania podajesz:
+  - 2–3 zdania, co zrobiłeś i jak to sprawdzić na telefonie,
+  - wynik testów lokalnie (liczba testów),
+  - listę zmienionych plików,
+  - proponowaną nazwę gałęzi (np. `feat/home-live-cards`),
+  - proponowany opis commita po angielsku w formacie `feat(zakres): opis`.
+- Po pushu użytkownika możesz sprawdzić CI przez `gh run list` i `gh pr checks`, jeśli o to poprosi.
 
 ## Definicja „gotowe”
 
