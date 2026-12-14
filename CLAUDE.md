@@ -15,7 +15,8 @@ używamy wyłącznie jako źródła logiki SQL i wiedzy o domenie. **Nie kopiuje
 
 - Nazwa: **CultureQuest**.
 - Dwie wartości: **XP** (poziom i ranking, nigdy nie maleje) oraz **żetony** (wydawane na nagrody).
-  Żetony pokazujemy tylko w profilu i przy nagrodach. W kodzie: `xp`, `tokens`.
+  Żetony pokazujemy tylko w profilu, przy nagrodach i jako nagrodę na ekranie sukcesu
+  check-inu („+50 XP · +5 żetonów”). W kodzie: `xp`, `tokens`.
 - Mapa cieplna aktywności miasta **nie wchodzi** do MVP. Mapa wydarzeń z pinezkami – tak.
 - Ranking uczelni: średnia XP na aktywnego studenta w danym miesiącu.
 - Panel organizatora, partnera i admina to **osobna aplikacja webowa** (`apps/panel`), nie modale w aplikacji mobilnej.

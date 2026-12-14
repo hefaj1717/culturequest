@@ -87,7 +87,7 @@ Nie wchodzi: NFT, gildie i „raid questy”, przewidywanie tłumu przez AI, int
 
 ### Decyzje podjęte przed startem (można zmienić w CLAUDE.md)
 
-- [x] XP liczy poziom i ranking, „żetony” wydaje się na nagrody (pokazywane tylko w profilu i przy nagrodach).
+- [x] XP liczy poziom i ranking, „żetony” wydaje się na nagrody (pokazywane tylko w profilu, przy nagrodach i jako nagroda na ekranie sukcesu check-inu).
 - [x] Mapa cieplna z heksagonami nie wchodzi do MVP. Zostaje zwykła mapa wydarzeń z pinezkami.
 - [x] Nazwa: CultureQuest.
 
