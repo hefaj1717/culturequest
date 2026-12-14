@@ -432,5 +432,62 @@
       "network": "Brak połączenia. Sprawdź internet.",
       "generic": "Coś poszło nie tak. Spróbuj jeszcze raz."
     }
+  },
+  "checkIn": {
+    "caption": "Zeskanuj kod przy wejściu",
+    "frameLabel": "Ramka skanera. Ustaw w niej kod QR z wejścia.",
+    "notOurCode": "To nie jest kod CultureQuest. Szukaj kodu przy wejściu albo u obsługi.",
+    "checking": "Sprawdzamy, czy jesteś przy wejściu…",
+    "torchOn": "Włącz latarkę",
+    "torchOff": "Wyłącz latarkę",
+    "scanAgain": "Zeskanuj ponownie",
+    "openSettings": "Otwórz ustawienia",
+    "camera": {
+      "title": "Potrzebujemy aparatu",
+      "lead": "Aparatem skanujesz kod przy wejściu. Nie robimy ani nie zapisujemy zdjęć.",
+      "blocked": "Aparat jest wyłączony dla CultureQuest. Włącz go w ustawieniach telefonu, żeby zeskanować kod.",
+      "allow": "Pozwól na aparat"
+    },
+    "location": {
+      "title": "Sprawdzimy, czy jesteś na miejscu",
+      "approximateTitle": "Potrzebujemy dokładnej lokalizacji",
+      "intro": "Przy check-inie porównujemy Twoją lokalizację z wejściem. Zapisujemy tylko odległość, nie Twoją pozycję. Za chwilę telefon zapyta o zgodę.",
+      "continue": "Dalej",
+      "denied": "Bez lokalizacji nie zrobisz check-inu. Pozwól na nią podczas używania aplikacji.",
+      "allow": "Pozwól na lokalizację",
+      "blocked": "Lokalizacja jest wyłączona dla CultureQuest. W ustawieniach telefonu wybierz: Lokalizacja → Podczas używania aplikacji.",
+      "approximate": "Przybliżona lokalizacja myli się nawet o kilka kilometrów. W ustawieniach CultureQuest włącz dokładną lokalizację.",
+      "off": "Usługi lokalizacji w telefonie są wyłączone. Włącz je w ustawieniach i wróć tutaj."
+    },
+    "success": {
+      "title": "Jesteś na miejscu",
+      "place": "Check-in zapisany: {{place}}.",
+      "otherTarget": "Ten kod był z innego miejsca. Check-in zapisany: {{place}}.",
+      "rewards_one": "+{{xp}} XP · +{{count}} żeton",
+      "rewards_few": "+{{xp}} XP · +{{count}} żetony",
+      "rewards_many": "+{{xp}} XP · +{{count}} żetonów",
+      "rewards_other": "+{{xp}} XP · +{{count}} żetonu",
+      "levelUp": "Nowy poziom: {{name}}",
+      "questDone": "Quest ukończony: {{title}}",
+      "done": "Gotowe"
+    },
+    "errors": {
+      "title": "Check-in się nie udał",
+      "tooFar": "Jesteś za daleko od wejścia (ok. {{distance}} m). Podejdź bliżej i zeskanuj kod jeszcze raz.",
+      "accuracyNote": "GPS mierzył z dokładnością do {{accuracy}} m. Na zewnątrz, z dala od wysokich ścian, zwykle jest lepiej.",
+      "lowAccuracy": "GPS mierzy teraz z dokładnością do {{accuracy}} m, a potrzebujemy 100 m. Wyjdź na chwilę na zewnątrz albo stań przy oknie.",
+      "noLocation": "Telefon jeszcze nie ustalił, gdzie jesteś. Odczekaj chwilę, najlepiej na zewnątrz, i zeskanuj kod ponownie.",
+      "invalidLocation": "Nie udało się odczytać lokalizacji. Zeskanuj kod jeszcze raz.",
+      "qrExpired": "Ten kod już wygasł. Zeskanuj nowy – zmienia się co 30 sekund.",
+      "invalidQr": "Ten kod nie pasuje. Zeskanuj kod wyświetlany przy wejściu.",
+      "notStarted": "Check-in ruszy o {{time}}, pół godziny przed startem.",
+      "finished": "To wydarzenie już się skończyło.",
+      "unavailable": "Tego wydarzenia nie ma już w programie.",
+      "alreadyCheckedIn": "Check-in w tym miejscu jest już na Twoim koncie.",
+      "rateLimited": "Za dużo prób w krótkim czasie. Odczekaj minutę i spróbuj ponownie.",
+      "notAllowed": "To konto nie może robić check-inów.",
+      "offline": "Brak połączenia. Check-in potrzebuje internetu – spróbuj, gdy wróci zasięg.",
+      "generic": "Coś poszło nie tak. Zeskanuj kod jeszcze raz."
+    }
   }
 }

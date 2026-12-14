@@ -410,5 +410,60 @@
       "network": "No connection. Check your internet.",
       "generic": "Something went wrong. Try again."
     }
+  },
+  "checkIn": {
+    "caption": "Scan the code at the entrance",
+    "frameLabel": "Scanner frame. Fit the entrance QR code inside it.",
+    "notOurCode": "That's not a CultureQuest code. Look for the code at the entrance or ask the staff.",
+    "checking": "Checking that you're at the entrance…",
+    "torchOn": "Turn on torch",
+    "torchOff": "Turn off torch",
+    "scanAgain": "Scan again",
+    "openSettings": "Open settings",
+    "camera": {
+      "title": "We need the camera",
+      "lead": "You scan the entrance code with the camera. We don't take or keep any photos.",
+      "blocked": "Camera access is off for CultureQuest. Turn it on in your phone's settings to scan the code.",
+      "allow": "Allow camera"
+    },
+    "location": {
+      "title": "Let's check you're there",
+      "approximateTitle": "We need your precise location",
+      "intro": "At check-in we compare your location with the entrance. We only store the distance, never your position. Your phone will ask for permission next.",
+      "continue": "Continue",
+      "denied": "You can't check in without location. Allow it while using the app.",
+      "allow": "Allow location",
+      "blocked": "Location is off for CultureQuest. In your phone's settings choose: Location → While using the app.",
+      "approximate": "Approximate location can be several kilometres off. Turn on precise location in CultureQuest's settings.",
+      "off": "Location services are off on your phone. Turn them on in settings and come back."
+    },
+    "success": {
+      "title": "You're in",
+      "place": "Checked in: {{place}}.",
+      "otherTarget": "That code was for another place. Checked in: {{place}}.",
+      "rewards_one": "+{{xp}} XP · +{{count}} token",
+      "rewards_other": "+{{xp}} XP · +{{count}} tokens",
+      "levelUp": "New level: {{name}}",
+      "questDone": "Quest complete: {{title}}",
+      "done": "Done"
+    },
+    "errors": {
+      "title": "Check-in didn't work",
+      "tooFar": "You're too far from the entrance (about {{distance}} m). Get closer and scan the code again.",
+      "accuracyNote": "GPS accuracy was {{accuracy}} m. Outdoors, away from tall walls, it's usually better.",
+      "lowAccuracy": "GPS accuracy is {{accuracy}} m right now and we need 100 m. Step outside for a moment or stand by a window.",
+      "noLocation": "Your phone hasn't found your location yet. Wait a moment, ideally outdoors, and scan the code again.",
+      "invalidLocation": "We couldn't read your location. Scan the code again.",
+      "qrExpired": "This code has expired. Scan a fresh one – it changes every 30 seconds.",
+      "invalidQr": "This code doesn't match. Scan the code shown at the entrance.",
+      "notStarted": "Check-in opens at {{time}}, half an hour before the start.",
+      "finished": "This event has already ended.",
+      "unavailable": "This event is no longer on the programme.",
+      "alreadyCheckedIn": "You've already checked in here.",
+      "rateLimited": "Too many attempts in a short time. Wait a minute and try again.",
+      "notAllowed": "This account can't check in.",
+      "offline": "No connection. Check-in needs the internet – try again when you have signal.",
+      "generic": "Something went wrong. Scan the code again."
+    }
   }
 }

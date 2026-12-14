@@ -48,7 +48,7 @@ export interface CheckInSuccess {
 
 /**
  * Why a check-in did not happen, as the screens tell it. Server reasons map onto these in
- * `checkInErrorCode`; `offline` and `generic` come from the phone.
+ * `checkInErrorCode`; `noLocation`, `offline` and `generic` come from the phone.
  */
 export type CheckInErrorCode =
   | 'notAllowed'
@@ -62,6 +62,7 @@ export type CheckInErrorCode =
   | 'lowAccuracy'
   | 'tooFar'
   | 'alreadyCheckedIn'
+  | 'noLocation'
   | 'offline'
   | 'generic';
 

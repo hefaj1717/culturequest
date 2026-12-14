@@ -4,6 +4,7 @@ import {
   isOtherTarget,
   isPoorAccuracy,
   parseQrPayload,
+  rejectionCopy,
 } from './logic';
 
 const EVENT_ID = '3f2b8c1e-9a4d-4e6f-8b21-5c7d9e0a1b2c';
@@ -94,5 +95,43 @@ describe('isOtherTarget', () => {
   it('is true for another event or a venue', () => {
     expect(isOtherTarget(event, 'b')).toBe(true);
     expect(isOtherTarget({ target: { kind: 'venue', id: 'a' } }, 'a')).toBe(true);
+  });
+});
+
+describe('rejectionCopy', () => {
+  it('lets the user scan again when they can fix it on the spot', () => {
+    for (const code of [
+      'tooFar',
+      'lowAccuracy',
+      'qrExpired',
+      'invalidQr',
+      'noLocation',
+      'offline',
+    ] as const) {
+      expect(rejectionCopy({ code }, 10).canScanAgain).toBe(true);
+    }
+  });
+
+  it('only closes when scanning again cannot help', () => {
+    for (const code of [
+      'notStarted',
+      'finished',
+      'unavailable',
+      'alreadyCheckedIn',
+      'rateLimited',
+    ] as const) {
+      expect(rejectionCopy({ code }, 10).canScanAgain).toBe(false);
+    }
+  });
+
+  it('adds the accuracy line to "too far" only for a poor reading', () => {
+    expect(rejectionCopy({ code: 'tooFar' }, 48).accuracyNote).toBe(true);
+    expect(rejectionCopy({ code: 'tooFar' }, 12).accuracyNote).toBe(false);
+    expect(rejectionCopy({ code: 'tooFar' }, null).accuracyNote).toBe(false);
+    expect(rejectionCopy({ code: 'lowAccuracy' }, 150).accuracyNote).toBe(false);
+  });
+
+  it('points at the translation of the code', () => {
+    expect(rejectionCopy({ code: 'qrExpired' }, null).key).toBe('checkIn.errors.qrExpired');
   });
 });

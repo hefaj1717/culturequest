@@ -507,10 +507,10 @@ Odbiór: przewijanie 100 wydarzeń bez gubienia klatek na średnim Androidzie. P
 
 ### Etap 5. Check-in, XP i paszport (tydzień 6–7)
 
-- [ ] Skaner QR z obsługą uprawnień do aparatu
-- [ ] Systemowa prośba o lokalizację przy pierwszym check-inie (`expo-location` już zainstalowane; onboarding tylko wyjaśnia)
+- [x] Skaner QR z obsługą uprawnień do aparatu (`expo-camera`, modal `check-in/scan`; kod QR decyduje o miejscu)
+- [x] Systemowa prośba o lokalizację przy pierwszym check-inie (najpierw jedno zdanie wyjaśnienia; odmowa, przybliżona lokalizacja i wyłączony GPS prowadzą do ustawień). GPS zbiera odczyty od otwarcia skanera, po zeskanowaniu czeka do 8 s na dokładność ≤25 m
 - [ ] Wywołanie funkcji check-in, ekran sukcesu z animacją pieczątki i wibracją
-- [ ] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia
+- [x] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia (przy „za daleko” także dokładność GPS, gdy była słaba; dziennik prób w `__DEV__`)
 - [ ] Poziomy i XP na profilu, paszport z pieczątkami
 - [ ] Tymczasowa strona testowa z rotującym QR (zanim powstanie panel)
 

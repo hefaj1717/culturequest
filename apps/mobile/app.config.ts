@@ -45,6 +45,27 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-secure-store',
     'expo-web-browser',
     [
+      'expo-camera',
+      {
+        cameraPermission:
+          'Aparatem skanujesz kod QR przy wejściu na wydarzenie. Nie robimy ani nie zapisujemy zdjęć.',
+        microphonePermission: false,
+        recordAudioAndroid: false,
+      },
+    ],
+    [
+      'expo-location',
+      {
+        // Only while the app is in use, only at check-in. The server stores the distance, not the position.
+        locationWhenInUsePermission:
+          'Przy check-inie sprawdzamy, czy jesteś przy wejściu. Zapisujemy tylko odległość, nie Twoją pozycję.',
+        locationAlwaysAndWhenInUsePermission: false,
+        locationAlwaysPermission: false,
+        isIosBackgroundLocationEnabled: false,
+        isAndroidBackgroundLocationEnabled: false,
+      },
+    ],
+    [
       'expo-splash-screen',
       {
         image: './assets/splash-icon.png',

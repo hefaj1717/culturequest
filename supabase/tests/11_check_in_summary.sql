@@ -27,7 +27,7 @@ create function pg_temp.login(p_key text) returns void language sql as $$
     json_build_object('sub', (select id from fx where k = p_key), 'role', 'authenticated')::text, true);
 $$;
 
-select plan(10);
+select plan(13);
 
 select pg_temp.new_user('student', '{student}');
 insert into public.cities (id, name, country_code) values ('pgtap', 'Pgtap', 'PL');
@@ -57,13 +57,22 @@ create function pg_temp.qr(p_k text) returns text language sql stable as $$
   select payload from qr where k = p_k
 $$;
 
+-- Only the public wrappers may reach the core: no grant to PUBLIC, anon or authenticated.
 select is_empty($$
-  select f from unnest(array[
+  select f, r from unnest(array[
     'private.check_in_event_core(uuid,text,double precision,double precision,double precision)',
     'private.check_in_venue_core(uuid,text,double precision,double precision,double precision)',
     'private.check_in_summary(jsonb,uuid,uuid)'
-  ]) f where has_function_privilege('authenticated', f::regprocedure, 'execute')
-$$, 'authenticated cannot call the check-in core or the summary directly');
+  ]) f cross join unnest(array['public', 'anon', 'authenticated']) r
+  where has_function_privilege(r, f::regprocedure, 'execute')
+$$, 'PUBLIC, anon and authenticated cannot execute the check-in core or the summary');
+select is_empty($$
+  select p.oid::regprocedure, a.grantee::regrole
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  cross join lateral aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
+  where n.nspname = 'private' and p.proname in ('check_in_event_core', 'check_in_venue_core', 'check_in_summary')
+    and a.privilege_type = 'EXECUTE' and a.grantee not in (p.proowner, 'service_role'::regrole)
+$$, 'the check-in core has no EXECUTE grant beyond its owner and service_role');
 select ok(
   has_function_privilege('authenticated', 'public.check_in(uuid,text,double precision,double precision,double precision)', 'execute')
   and has_function_privilege('authenticated', 'public.check_in_venue(uuid,text,double precision,double precision,double precision)', 'execute'),
@@ -75,6 +84,12 @@ reset role;
 
 set local role authenticated;
 select pg_temp.login('student');
+select throws_ok(
+  $$select private.check_in_event_core(gen_random_uuid(), 'x', 0, 0, 0)$$, '42501', null,
+  'a student cannot call the event check-in core directly');
+select throws_ok(
+  $$select private.check_in_venue_core(gen_random_uuid(), 'x', 0, 0, 0)$$, '42501', null,
+  'a student cannot call the venue check-in core directly');
 
 -- venue check-in completes the quest: the level before counts the quest XP too
 create temp table r_venue as

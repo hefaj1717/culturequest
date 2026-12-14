@@ -1,4 +1,4 @@
-import type { CheckInErrorCode, CheckInSuccess, ScannedCode } from './types';
+import type { CheckInErrorCode, CheckInRejection, CheckInSuccess, ScannedCode } from './types';
 
 /**
  * Payload made by `private.qr_payload` (migration 0001):
@@ -60,4 +60,33 @@ export function isOtherTarget(
     openedFromEventId !== null &&
     (result.target.kind !== 'event' || result.target.id !== openedFromEventId)
   );
+}
+
+/** Problems the user can fix on the spot get "Zeskanuj ponownie"; the rest only close. */
+const CLOSE_ONLY: ReadonlySet<CheckInErrorCode> = new Set([
+  'notStarted',
+  'finished',
+  'unavailable',
+  'alreadyCheckedIn',
+  'notAllowed',
+  'rateLimited',
+]);
+
+export interface RejectionCopy {
+  key: `checkIn.errors.${CheckInErrorCode}`;
+  /** Add the GPS accuracy line ("za daleko" with a poor reading: a hint for field tests). */
+  accuracyNote: boolean;
+  canScanAgain: boolean;
+}
+
+export function rejectionCopy(
+  rejection: Pick<CheckInRejection, 'code'>,
+  sentAccuracyM: number | null,
+): RejectionCopy {
+  return {
+    key: `checkIn.errors.${rejection.code}`,
+    accuracyNote:
+      rejection.code === 'tooFar' && sentAccuracyM !== null && isPoorAccuracy(sentAccuracyM),
+    canScanAgain: !CLOSE_ONLY.has(rejection.code),
+  };
 }

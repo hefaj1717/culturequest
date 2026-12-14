@@ -24,7 +24,9 @@ export type ColorToken =
   | 'bronze'
   | 'danger'
   | 'overlay'
-  | 'scrim';
+  | 'scrim'
+  | 'cameraOverlay'
+  | 'onCamera';
 
 export type Palette = Record<ColorToken, string>;
 
@@ -52,6 +54,10 @@ export const colors: Record<ColorScheme, Palette> = {
     overlay: 'rgba(30, 30, 36, 0.4)',
     /** Behind icon buttons that sit on a photo (back, share on event details). */
     scrim: 'rgba(250, 246, 240, 0.88)',
+    /** Dims the camera preview around the QR frame. The preview is dark in both themes. */
+    cameraOverlay: 'rgba(0, 0, 0, 0.55)',
+    /** Text, frame and icons on the camera preview. */
+    onCamera: '#FFFFFF',
   },
   dark: {
     background: '#17171C',
@@ -72,6 +78,8 @@ export const colors: Record<ColorScheme, Palette> = {
     danger: '#F97066',
     overlay: 'rgba(0, 0, 0, 0.6)',
     scrim: 'rgba(23, 23, 28, 0.72)',
+    cameraOverlay: 'rgba(0, 0, 0, 0.55)',
+    onCamera: '#FFFFFF',
   },
 };
 
@@ -166,6 +174,9 @@ export const sizes = {
   checkboxIcon: 16,
   /** Event details photo: share of the screen height. */
   heroFraction: 0.4,
+  /** QR frame on the scanner: share of the screen width, and its outline. */
+  scannerFrameFraction: 0.68,
+  scannerFrameBorder: 2,
   /** Cloudflare Turnstile shows a 300×65 box when it needs a click. */
   captchaHeight: 72,
 } as const;

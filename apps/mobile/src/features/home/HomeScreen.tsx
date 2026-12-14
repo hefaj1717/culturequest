@@ -8,6 +8,7 @@ import { homeSearchParams, selectHomeEvents } from '@/features/events/logic';
 import { useOpenEvent } from '@/features/events/useOpenEvent';
 import { useUnreadNotificationsCount } from '@/features/notifications/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
+import { openCheckIn } from '@/features/check-in/openCheckIn';
 import { notBuiltYet } from '@/features/shell/notBuiltYet';
 import { useMockData } from '@/lib/mockApi';
 import { useNow } from '@/lib/useNow';
@@ -58,8 +59,11 @@ export function HomeScreen() {
           <ErrorState onRetry={() => void events.refetch()} retrying={events.isFetching} />
         ) : (
           <>
-            {/* The scanner arrives in stage 5. */}
-            <LiveNowSection events={live} onOpen={open} onCheckIn={notBuiltYet} />
+            <LiveNowSection
+              events={live}
+              onOpen={open}
+              onCheckIn={(event) => openCheckIn(event.id)}
+            />
             <UpcomingSection events={upcoming} now={now} onOpen={open} onSeeAll={seeAll} />
           </>
         )}
