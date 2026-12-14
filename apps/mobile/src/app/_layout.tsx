@@ -92,6 +92,7 @@ function GatedStack() {
           options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }}
         />
         <Stack.Screen name="dev/ui" />
+        <Stack.Screen name="dev/qr" />
       </Stack.Protected>
       <Stack.Screen name="auth/callback" />
     </Stack>

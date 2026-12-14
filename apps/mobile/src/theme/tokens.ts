@@ -26,7 +26,9 @@ export type ColorToken =
   | 'overlay'
   | 'scrim'
   | 'cameraOverlay'
-  | 'onCamera';
+  | 'onCamera'
+  | 'qrDark'
+  | 'qrLight';
 
 export type Palette = Record<ColorToken, string>;
 
@@ -58,6 +60,9 @@ export const colors: Record<ColorScheme, Palette> = {
     cameraOverlay: 'rgba(0, 0, 0, 0.55)',
     /** Text, frame and icons on the camera preview. */
     onCamera: '#FFFFFF',
+    /** QR codes are dark on light in both themes: inverted codes do not scan everywhere. */
+    qrDark: '#000000',
+    qrLight: '#FFFFFF',
   },
   dark: {
     background: '#17171C',
@@ -80,6 +85,8 @@ export const colors: Record<ColorScheme, Palette> = {
     scrim: 'rgba(23, 23, 28, 0.72)',
     cameraOverlay: 'rgba(0, 0, 0, 0.55)',
     onCamera: '#FFFFFF',
+    qrDark: '#000000',
+    qrLight: '#FFFFFF',
   },
 };
 

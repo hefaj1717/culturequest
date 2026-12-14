@@ -135,7 +135,8 @@
     "historyLine": "{{date}} · {{place}} · +{{xp}} XP",
     "historyEmpty": "Tu zobaczysz wydarzenia, na których zrobisz check-in.",
     "xpUnit": "XP",
-    "signOut": "Wyloguj się"
+    "signOut": "Wyloguj się",
+    "devQr": "Kod QR do testów"
   },
   "sheet": {
     "dismissHint": "Przesuń w dół albo stuknij poza arkuszem, żeby zamknąć"
@@ -257,7 +258,27 @@
     "fieldSampleEmail": "jagoda.gesla@umcs.edu.pl",
     "fieldSamplePassword": "Gęślą jaźń, gąbka 2026",
     "fieldSampleName": "Jagoda",
-    "fieldSampleSearch": "gąbka, jazz, Józefów"
+    "fieldSampleSearch": "gąbka, jazz, Józefów",
+    "qr": {
+      "title": "Kod QR do testów",
+      "codeSection": "Kod przy wejściu",
+      "noAccess": "Kod pokazuje konto organizatora albo admina (lokalnie: organizer@culturequest.test). Na tym koncie widzisz tylko swoje próby check-inu.",
+      "empty": "Brak wydarzeń w najbliższych 12 godzinach. Dodaj testowe: supabase/seeds/field_test_event.sql.",
+      "eventLine": "{{venue}} · {{from}}–{{to}}",
+      "venueLine": "Miejsce, check-in bez wydarzenia",
+      "change": "Wybierz inne",
+      "codeLabel": "Kod QR: {{title}}",
+      "nextCode": "Nowy kod za {{seconds}} s",
+      "refused": "Serwer nie wydał kodu: {{reason}}"
+    },
+    "log": {
+      "title": "Ostatnie próby check-inu",
+      "empty": "Na tym telefonie nie było jeszcze prób. Pojawią się tu po skanowaniu.",
+      "line": "{{time}} · {{result}}",
+      "numbers": "odległość {{distance}} m · dokładność GPS {{accuracy}} m · {{kind}}",
+      "share": "Udostępnij dziennik",
+      "clear": "Wyczyść"
+    }
   },
   "levels": {
     "1": "Nowicjusz",

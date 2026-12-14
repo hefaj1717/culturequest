@@ -64,11 +64,18 @@ export function ProfileScreen() {
           onPress={() => signOut.mutate()}
         />
         {__DEV__ ? (
-          <Button
-            variant="text"
-            label={t('profile.devComponents')}
-            onPress={() => router.push('/dev/ui')}
-          />
+          <>
+            <Button
+              variant="text"
+              label={t('profile.devComponents')}
+              onPress={() => router.push('/dev/ui')}
+            />
+            <Button
+              variant="text"
+              label={t('profile.devQr')}
+              onPress={() => router.push('/dev/qr')}
+            />
+          </>
         ) : null}
       </View>
     </Screen>

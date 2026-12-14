@@ -186,6 +186,8 @@ supabase db reset                   # migracje + seed od zera
 supabase test db                    # testy pgTAP
 supabase gen types typescript --local > packages/db-types/src/database.ts   # po każdej migracji
 docker exec -i supabase_db_culturequest psql -U postgres -d postgres < supabase/seeds/scroll_test_events.sql   # +120 wydarzeń (test płynności)
+docker exec -i supabase_db_culturequest psql -U postgres -d postgres -v venue=CSK -v hours=3 < supabase/seeds/field_test_event.sql   # wydarzenie „trwa teraz” (albo -v name=... -v lat=... -v lng=...)
+pnpm qr:test                        # rotujący QR na laptopie (http://localhost:5174, konto organizatora); w aplikacji: Profil → Kod QR do testów
 supabase functions serve places-search   # Edge Function lokalnie (sekrety: supabase/functions/.env)
 docker run --rm -v "$PWD/supabase/functions":/fns -w /fns denoland/deno:2.1.4 deno test places-search student-email-code   # testy Deno
 open http://127.0.0.1:54324              # Mailpit: kody z maili (rejestracja, reset hasła, e-mail studencki)

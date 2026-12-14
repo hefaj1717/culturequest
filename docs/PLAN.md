@@ -512,7 +512,7 @@ Odbiór: przewijanie 100 wydarzeń bez gubienia klatek na średnim Androidzie. P
 - [ ] Wywołanie funkcji check-in, ekran sukcesu z animacją pieczątki i wibracją
 - [x] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia (przy „za daleko” także dokładność GPS, gdy była słaba; dziennik prób w `__DEV__`)
 - [ ] Poziomy i XP na profilu, paszport z pieczątkami
-- [ ] Tymczasowa strona testowa z rotującym QR (zanim powstanie panel)
+- [x] Tymczasowa strona testowa z rotującym QR (zanim powstanie panel): w aplikacji Profil → „Kod QR do testów” (`dev/qr`, z dziennikiem prób check-inu), na laptopie `pnpm qr:test`; wydarzenie „trwa teraz” w dowolnym miejscu: `supabase/seeds/field_test_event.sql`
 
 Odbiór: test w terenie w 2 miejscach w Lublinie. Check-in działa przy wejściu. Z odległości 500 m, ze zdjęcia kodu sprzed 2 minut i drugi raz tego samego dnia jest odrzucany.
 

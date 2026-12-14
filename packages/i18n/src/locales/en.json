@@ -117,7 +117,8 @@
     "historyLine": "{{date}} · {{place}} · +{{xp}} XP",
     "historyEmpty": "Events you check in at will show up here.",
     "xpUnit": "XP",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "devQr": "Test QR code"
   },
   "sheet": {
     "dismissHint": "Swipe down or tap outside the sheet to close"
@@ -237,7 +238,27 @@
     "fieldSampleEmail": "jagoda.gesla@umcs.edu.pl",
     "fieldSamplePassword": "Gęślą jaźń, gąbka 2026",
     "fieldSampleName": "Jagoda",
-    "fieldSampleSearch": "gąbka, jazz, Józefów"
+    "fieldSampleSearch": "gąbka, jazz, Józefów",
+    "qr": {
+      "title": "Test QR code",
+      "codeSection": "Entrance code",
+      "noAccess": "Codes are shown by an organizer or admin account (locally: organizer@culturequest.test). On this account you only see your own check-in attempts.",
+      "empty": "No events in the next 12 hours. Add a test one: supabase/seeds/field_test_event.sql.",
+      "eventLine": "{{venue}} · {{from}}–{{to}}",
+      "venueLine": "Venue, check-in without an event",
+      "change": "Choose another",
+      "codeLabel": "QR code: {{title}}",
+      "nextCode": "New code in {{seconds}} s",
+      "refused": "The server refused a code: {{reason}}"
+    },
+    "log": {
+      "title": "Recent check-in attempts",
+      "empty": "No attempts on this phone yet. They'll show up here after scanning.",
+      "line": "{{time}} · {{result}}",
+      "numbers": "distance {{distance}} m · GPS accuracy {{accuracy}} m · {{kind}}",
+      "share": "Share log",
+      "clear": "Clear"
+    }
   },
   "levels": {
     "1": "Newcomer",
