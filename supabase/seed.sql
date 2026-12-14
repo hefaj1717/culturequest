@@ -1,6 +1,7 @@
 -- Local development data only (`supabase db reset`). Never run against a hosted project.
--- Venues are real places in Lublin. Coordinates are approximate: verify them on a map before
--- a field test (check-in accepts 150 m). Events, the partner café and people are made up.
+-- Venues are real places in Lublin. Coordinates: the main entrance from OpenStreetMap where it
+-- is mapped, otherwise the building (December 2026; check-in accepts 150 m). Same values in
+-- seeds/cloud_dev.sql: keep them in step. Events, the partner café and people are made up.
 --
 -- Test accounts (password for all: culturequest-dev):
 --   student@culturequest.test    student, UMCS (verified), has tokens
@@ -100,25 +101,25 @@ insert into public.organization_members (organization_id, user_id) values
 
 insert into public.venues (id, city_id, organization_id, name, short_name, address, latitude, longitude) values
   ('40000000-0000-4000-8000-000000000001', 'lublin', '30000000-0000-4000-8000-000000000001',
-   'Centrum Spotkania Kultur', 'CSK', 'plac Teatralny 1', 51.2470, 22.5487),
+   'Centrum Spotkania Kultur', 'CSK', 'plac Teatralny 1', 51.2465094, 22.5481647),
   ('40000000-0000-4000-8000-000000000002', 'lublin', null,
-   'Teatr im. Juliusza Osterwy', 'Teatr Osterwy', 'ul. Narutowicza 17', 51.2446, 22.5592),
+   'Teatr im. Juliusza Osterwy', 'Teatr Osterwy', 'ul. Narutowicza 17', 51.2462532, 22.5618261),
   ('40000000-0000-4000-8000-000000000003', 'lublin', null,
-   'Teatr Stary', 'Teatr Stary', 'ul. Jezuicka 18', 51.2470, 22.5674),
+   'Teatr Stary', 'Teatr Stary', 'ul. Jezuicka 18', 51.247426, 22.5691848),
   ('40000000-0000-4000-8000-000000000004', 'lublin', null,
-   'Centrum Kultury w Lublinie', 'Centrum Kultury', 'ul. Peowiaków 12', 51.2475, 22.5615),
+   'Centrum Kultury w Lublinie', 'Centrum Kultury', 'ul. Peowiaków 12', 51.2462792, 22.5580074),
   ('40000000-0000-4000-8000-000000000005', 'lublin', '30000000-0000-4000-8000-000000000002',
-   'Brama Grodzka – Teatr NN', 'Teatr NN', 'ul. Grodzka 21', 51.2499, 22.5701),
+   'Brama Grodzka – Teatr NN', 'Teatr NN', 'ul. Grodzka 21', 51.2495715, 22.5698906),
   ('40000000-0000-4000-8000-000000000006', 'lublin', null,
-   'Zamek Lubelski', 'Zamek', 'ul. Zamkowa 9', 51.2504, 22.5727),
+   'Zamek Lubelski', 'Zamek', 'ul. Zamkowa 9', 51.2505233, 22.5716196),
   ('40000000-0000-4000-8000-000000000007', 'lublin', null,
-   'Filharmonia Lubelska', 'Filharmonia', 'ul. Marii Curie-Skłodowskiej 5', 51.2455, 22.5478),
+   'Filharmonia Lubelska', 'Filharmonia', 'ul. Marii Curie-Skłodowskiej 5', 51.2461255, 22.5486612),
   ('40000000-0000-4000-8000-000000000008', 'lublin', '30000000-0000-4000-8000-000000000002',
-   'Trybunał Koronny', 'Trybunał', 'Rynek 1', 51.2477, 22.5680),
+   'Trybunał Koronny', 'Trybunał', 'Rynek 1', 51.2477418, 22.5678584),
   ('40000000-0000-4000-8000-000000000009', 'lublin', '30000000-0000-4000-8000-000000000002',
-   'Brama Krakowska', 'Brama Krakowska', 'plac Władysława Łokietka 3', 51.2473, 22.5659),
+   'Brama Krakowska', 'Brama Krakowska', 'plac Władysława Łokietka 3', 51.2475224, 22.5665315),
   ('40000000-0000-4000-8000-000000000010', 'lublin', null,
-   'Akademickie Centrum Kultury UMCS „Chatka Żaka”', 'Chatka Żaka', 'ul. Radziszewskiego 16', 51.2448, 22.5414);
+   'Akademickie Centrum Kultury UMCS „Chatka Żaka”', 'Chatka Żaka', 'ul. Radziszewskiego 16', 51.245201, 22.5377534);
 
 -- ------------------------------------------------------------------------------------------
 -- Events, relative to the moment of the reset so "today" always has something on.

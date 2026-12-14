@@ -6,6 +6,8 @@
   "scripts": {
     "start": "expo start --go",
     "start:dev-client": "expo start --dev-client",
+    "env:cloud": "cp .env.cloud .env.local && echo 'Supabase: chmura (.env.local). Uruchom: pnpm --filter mobile start --clear'",
+    "env:local": "rm -f .env.local && echo 'Supabase: lokalny (.env). Uruchom: pnpm --filter mobile start --clear'",
     "android": "expo start --go --android",
     "ios": "expo start --go --ios",
     "typecheck": "tsc --noEmit",

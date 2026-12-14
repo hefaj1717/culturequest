@@ -513,6 +513,8 @@ Odbiór: przewijanie 100 wydarzeń bez gubienia klatek na średnim Androidzie. P
 - [x] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia (przy „za daleko” także dokładność GPS, gdy była słaba; dziennik prób w `__DEV__`)
 - [x] Poziomy i XP na profilu, paszport z pieczątkami (z etapu 4, po check-inie odświeżane). Pieczątki jako okręgi z `short_name`, ilustracje miejsc później – osobne zadanie w etapie 8
 - [x] Tymczasowa strona testowa z rotującym QR (zanim powstanie panel): w aplikacji Profil → „Kod QR do testów” (`dev/qr`, z dziennikiem prób check-inu), na laptopie `pnpm qr:test`; wydarzenie „trwa teraz” w dowolnym miejscu: `supabase/seeds/field_test_event.sql`
+- [x] Współrzędne 10 miejsc z seeda z OpenStreetMap (wejście główne, gdzie jest w OSM, inaczej budynek); poprawki z terenu po sprawdzeniu w Lublinie
+- [ ] Projekt `culturequest-dev` w chmurze według `docs/CLOUD_DEV.md` (migracje, funkcje, konta testowe z `supabase/seeds/cloud_dev.sql`, `pnpm --filter mobile env:cloud`)
 
 Odbiór: test w terenie w 2 miejscach w Lublinie. Check-in działa przy wejściu. Z odległości 500 m, ze zdjęcia kodu sprzed 2 minut i drugi raz tego samego dnia jest odrzucany.
 
