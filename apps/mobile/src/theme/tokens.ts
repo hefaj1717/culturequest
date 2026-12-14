@@ -173,6 +173,9 @@ export const sizes = {
   /** Passport stamp circle and its outline. */
   stamp: 84,
   stampBorder: 1.5,
+  /** The stamp on the check-in success screen. */
+  stampLarge: 148,
+  stampLargeBorder: 2,
   progressHeight: 4,
   /** Accent dot next to "Trwa" / "Live". */
   liveDot: 8,
@@ -201,6 +204,18 @@ export const motion = {
   pressedOpacity: 0.7,
   disabledOpacity: 0.45,
   skeletonOpacity: { from: 1, to: 0.5 },
+  /** Check-in stamp: it hangs, comes down with gathering speed and presses into the page. */
+  stamp: {
+    delay: 150,
+    fall: 280,
+    press: 220,
+    fromScale: 1.8,
+    fromRotate: -14,
+    restRotate: -6,
+    pressScale: 0.94,
+  },
+  /** After the impact the rewards fade in. */
+  rewardsDelay: 450,
 } as const;
 
 /** The only shadow allowed in light mode is the bottom sheet's. */

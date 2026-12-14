@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CheckInStep } from './components/CheckInStep';
-import { CheckInDone } from './components/CheckInDone';
 import { CheckInRejected } from './components/CheckInRejected';
+import { CheckInSuccess } from './components/CheckInSuccess';
 import { ScannerView } from './components/ScannerView';
 import { useCheckInFlow, type LocationBlocker } from './useCheckInFlow';
 
@@ -54,7 +54,12 @@ export function CheckInScreen({ openedFromEventId }: CheckInScreenProps) {
     }
     case 'success':
       return (
-        <CheckInDone result={phase.result} openedFromEventId={openedFromEventId} onDone={close} />
+        <CheckInSuccess
+          result={phase.result}
+          at={phase.at}
+          openedFromEventId={openedFromEventId}
+          onDone={close}
+        />
       );
     case 'rejected':
       return (

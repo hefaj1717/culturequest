@@ -21,7 +21,7 @@ export type CheckInPhase =
   | { name: 'scanning' }
   | { name: 'locating' }
   | { name: 'submitting' }
-  | { name: 'success'; result: CheckInSuccess }
+  | { name: 'success'; result: CheckInSuccess; at: string }
   | {
       name: 'rejected';
       rejection: CheckInRejection;
@@ -123,7 +123,7 @@ export function useCheckInFlow() {
       const location = { latitude: fix.latitude, longitude: fix.longitude, accuracy: fix.accuracy };
       try {
         const result = await mutateAsync({ code, location });
-        setPhase({ name: 'success', result });
+        setPhase({ name: 'success', result, at: new Date().toISOString() });
       } catch (error) {
         setPhase({
           name: 'rejected',

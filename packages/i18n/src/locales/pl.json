@@ -490,7 +490,8 @@
       "rewards_other": "+{{xp}} XP · +{{count}} żetonu",
       "levelUp": "Nowy poziom: {{name}}",
       "questDone": "Quest ukończony: {{title}}",
-      "done": "Gotowe"
+      "done": "Gotowe",
+      "stampLabel": "Pieczątka w paszporcie: {{place}}"
     },
     "errors": {
       "title": "Check-in się nie udał",

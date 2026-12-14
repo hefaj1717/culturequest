@@ -466,7 +466,8 @@
       "rewards_other": "+{{xp}} XP · +{{count}} tokens",
       "levelUp": "New level: {{name}}",
       "questDone": "Quest complete: {{title}}",
-      "done": "Done"
+      "done": "Done",
+      "stampLabel": "Passport stamp: {{place}}"
     },
     "errors": {
       "title": "Check-in didn't work",

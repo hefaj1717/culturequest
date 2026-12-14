@@ -509,7 +509,7 @@ Odbiór: przewijanie 100 wydarzeń bez gubienia klatek na średnim Androidzie. P
 
 - [x] Skaner QR z obsługą uprawnień do aparatu (`expo-camera`, modal `check-in/scan`; kod QR decyduje o miejscu)
 - [x] Systemowa prośba o lokalizację przy pierwszym check-inie (najpierw jedno zdanie wyjaśnienia; odmowa, przybliżona lokalizacja i wyłączony GPS prowadzą do ustawień). GPS zbiera odczyty od otwarcia skanera, po zeskanowaniu czeka do 8 s na dokładność ≤25 m
-- [ ] Wywołanie funkcji check-in, ekran sukcesu z animacją pieczątki i wibracją
+- [x] Wywołanie funkcji check-in, ekran sukcesu z animacją pieczątki i wibracją (pieczątka „wbija się” ok. 0,9 s, wibracja w chwili uderzenia, przy „ogranicz ruch” bez animacji; „+50 XP · +5 żetonów”, nowy poziom, ukończony quest)
 - [x] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia (przy „za daleko” także dokładność GPS, gdy była słaba; dziennik prób w `__DEV__`)
 - [ ] Poziomy i XP na profilu, paszport z pieczątkami
 - [x] Tymczasowa strona testowa z rotującym QR (zanim powstanie panel): w aplikacji Profil → „Kod QR do testów” (`dev/qr`, z dziennikiem prób check-inu), na laptopie `pnpm qr:test`; wydarzenie „trwa teraz” w dowolnym miejscu: `supabase/seeds/field_test_event.sql`
