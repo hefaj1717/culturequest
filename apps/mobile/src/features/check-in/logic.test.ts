@@ -108,7 +108,7 @@ describe('rejectionCopy', () => {
       'noLocation',
       'offline',
     ] as const) {
-      expect(rejectionCopy({ code }, 10).canScanAgain).toBe(true);
+      expect(rejectionCopy({ code }, 10, 'event').canScanAgain).toBe(true);
     }
   });
 
@@ -120,18 +120,29 @@ describe('rejectionCopy', () => {
       'alreadyCheckedIn',
       'rateLimited',
     ] as const) {
-      expect(rejectionCopy({ code }, 10).canScanAgain).toBe(false);
+      expect(rejectionCopy({ code }, 10, 'event').canScanAgain).toBe(false);
     }
   });
 
   it('adds the accuracy line to "too far" only for a poor reading', () => {
-    expect(rejectionCopy({ code: 'tooFar' }, 48).accuracyNote).toBe(true);
-    expect(rejectionCopy({ code: 'tooFar' }, 12).accuracyNote).toBe(false);
-    expect(rejectionCopy({ code: 'tooFar' }, null).accuracyNote).toBe(false);
-    expect(rejectionCopy({ code: 'lowAccuracy' }, 150).accuracyNote).toBe(false);
+    expect(rejectionCopy({ code: 'tooFar' }, 48, 'event').accuracyNote).toBe(true);
+    expect(rejectionCopy({ code: 'tooFar' }, 12, 'event').accuracyNote).toBe(false);
+    expect(rejectionCopy({ code: 'tooFar' }, null, 'event').accuracyNote).toBe(false);
+    expect(rejectionCopy({ code: 'lowAccuracy' }, 150, 'event').accuracyNote).toBe(false);
+  });
+
+  it('says "already checked in" differently for an event and for a venue', () => {
+    expect(rejectionCopy({ code: 'alreadyCheckedIn' }, null, 'event').key).toBe(
+      'checkIn.errors.alreadyCheckedInEvent',
+    );
+    expect(rejectionCopy({ code: 'alreadyCheckedIn' }, null, 'venue').key).toBe(
+      'checkIn.errors.alreadyCheckedInVenue',
+    );
   });
 
   it('points at the translation of the code', () => {
-    expect(rejectionCopy({ code: 'qrExpired' }, null).key).toBe('checkIn.errors.qrExpired');
+    expect(rejectionCopy({ code: 'qrExpired' }, null, 'event').key).toBe(
+      'checkIn.errors.qrExpired',
+    );
   });
 });

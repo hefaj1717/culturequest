@@ -47,7 +47,12 @@ export function QrTestScreen() {
     if (selected) {
       return (
         <View style={{ gap: spacing.md }}>
-          <Text variant="heading">{selected.title}</Text>
+          <View style={{ gap: spacing.xxs }}>
+            <Text variant="secondary">
+              {t(selected.kind === 'event' ? 'dev.qr.eventCode' : 'dev.qr.venueCode')}
+            </Text>
+            <Text variant="heading">{selected.title}</Text>
+          </View>
           <RotatingQr target={selected} />
           <Button variant="text" label={t('dev.qr.change')} onPress={() => setSelected(null)} />
         </View>

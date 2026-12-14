@@ -93,3 +93,6 @@ join public.events e on e.id = f.event_id
 join public.venues v on v.id = f.venue_id;
 
 commit;
+
+\echo 'Na ekranie z kodem wybierz to wydarzenie w sekcji „Wydarzenia”, nie miejsce:'
+\echo 'kod miejsca zalicza się raz na osobę i na zawsze.'

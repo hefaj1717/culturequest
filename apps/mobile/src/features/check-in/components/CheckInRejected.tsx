@@ -4,12 +4,13 @@ import { formatNumber, formatTime } from '@/lib/format';
 import { Text } from '@/ui';
 
 import { rejectionCopy } from '../logic';
-import type { CheckInRejection } from '../types';
+import type { CheckInRejection, CheckInTarget } from '../types';
 import { CheckInStep } from './CheckInStep';
 
 export interface CheckInRejectedProps {
   rejection: CheckInRejection;
   sentAccuracyM: number | null;
+  targetKind: CheckInTarget['kind'];
   onScanAgain: () => void;
   onClose: () => void;
 }
@@ -18,11 +19,12 @@ export interface CheckInRejectedProps {
 export function CheckInRejected({
   rejection,
   sentAccuracyM,
+  targetKind,
   onScanAgain,
   onClose,
 }: CheckInRejectedProps) {
   const { t, i18n } = useTranslation();
-  const copy = rejectionCopy(rejection, sentAccuracyM);
+  const copy = rejectionCopy(rejection, sentAccuracyM, targetKind);
   const lead = t(copy.key, {
     distance: formatNumber(rejection.distanceM ?? 0, i18n.language),
     accuracy: formatNumber(Math.round(rejection.accuracyM ?? sentAccuracyM ?? 0), i18n.language),

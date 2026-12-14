@@ -511,7 +511,7 @@ Odbiór: przewijanie 100 wydarzeń bez gubienia klatek na średnim Androidzie. P
 - [x] Systemowa prośba o lokalizację przy pierwszym check-inie (najpierw jedno zdanie wyjaśnienia; odmowa, przybliżona lokalizacja i wyłączony GPS prowadzą do ustawień). GPS zbiera odczyty od otwarcia skanera, po zeskanowaniu czeka do 8 s na dokładność ≤25 m
 - [x] Wywołanie funkcji check-in, ekran sukcesu z animacją pieczątki i wibracją (pieczątka „wbija się” ok. 0,9 s, wibracja w chwili uderzenia, przy „ogranicz ruch” bez animacji; „+50 XP · +5 żetonów”, nowy poziom, ukończony quest)
 - [x] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia (przy „za daleko” także dokładność GPS, gdy była słaba; dziennik prób w `__DEV__`)
-- [ ] Poziomy i XP na profilu, paszport z pieczątkami
+- [x] Poziomy i XP na profilu, paszport z pieczątkami (z etapu 4, po check-inie odświeżane). Pieczątki jako okręgi z `short_name`, ilustracje miejsc później – osobne zadanie w etapie 8
 - [x] Tymczasowa strona testowa z rotującym QR (zanim powstanie panel): w aplikacji Profil → „Kod QR do testów” (`dev/qr`, z dziennikiem prób check-inu), na laptopie `pnpm qr:test`; wydarzenie „trwa teraz” w dowolnym miejscu: `supabase/seeds/field_test_event.sql`
 
 Odbiór: test w terenie w 2 miejscach w Lublinie. Check-in działa przy wejściu. Z odległości 500 m, ze zdjęcia kodu sprzed 2 minut i drugi raz tego samego dnia jest odrzucany.
@@ -544,6 +544,7 @@ Odbiór: pełna ścieżka od check-inu do odebrania kawy w kawiarni partnerskiej
 - [ ] Dostępność: VoiceOver i TalkBack na każdym ekranie, powiększony tekst 130%, kontrast
 - [ ] Tryb offline dla profilu, paszportu i ostatnich wydarzeń
 - [ ] Przegląd wszystkich ekranów z zasadami z sekcji „Kierunek wizualny”
+- [ ] Ilustrowane pieczątki paszportu (proste ilustracje miejsc: Brama Krakowska, Zamek, Teatr NN… – projekt z etapu 0) zamiast okręgów z `short_name`: `passport/components/Stamp.tsx` i `check-in/components/StampImpact.tsx`; miejsce bez ilustracji zostaje przy okręgu
 
 Odbiór: każdy ekran da się obsłużyć czytnikiem ekranu. Brak tekstów po angielsku w wersji polskiej.
 

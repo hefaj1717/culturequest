@@ -66,6 +66,7 @@ export function CheckInScreen({ openedFromEventId }: CheckInScreenProps) {
         <CheckInRejected
           rejection={phase.rejection}
           sentAccuracyM={phase.sentAccuracyM}
+          targetKind={phase.targetKind}
           onScanAgain={scanAgain}
           onClose={close}
         />

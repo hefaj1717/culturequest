@@ -1,5 +1,5 @@
 import { onlineManager } from '@tanstack/react-query';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking } from 'react-native';
 
 import { toCheckInRejection, useCheckIn } from './hooks';
@@ -10,7 +10,7 @@ import {
   watchLocation,
 } from './location';
 import { FixCollector, type LocationAccess } from './locationLogic';
-import type { CheckInRejection, CheckInSuccess, ScannedCode } from './types';
+import type { CheckInRejection, CheckInSuccess, CheckInTarget, ScannedCode } from './types';
 
 /** Why location is not usable yet: a permission state, or location services switched off. */
 export type LocationBlocker = Exclude<LocationAccess, 'granted'> | 'off';
@@ -27,6 +27,8 @@ export type CheckInPhase =
       rejection: CheckInRejection;
       /** What the phone sent; "Za daleko" mentions it when it was poor. */
       sentAccuracyM: number | null;
+      /** What the scanned code was for: "already checked in" reads differently for each. */
+      targetKind: CheckInTarget['kind'];
     };
 
 /** The phase that follows from the location state: a step to fix, or the scanner. */
@@ -36,7 +38,7 @@ async function readLocationPhase(): Promise<CheckInPhase> {
   return access === 'granted' ? { name: 'scanning' } : { name: 'location', blocker: access };
 }
 
-function noLocation(): CheckInPhase {
+function noLocation(targetKind: CheckInTarget['kind']): CheckInPhase {
   return {
     name: 'rejected',
     rejection: {
@@ -47,6 +49,7 @@ function noLocation(): CheckInPhase {
       opensAt: null,
     },
     sentAccuracyM: null,
+    targetKind,
   };
 }
 
@@ -110,13 +113,19 @@ export function useCheckInFlow() {
     }
   }, [phase, evaluate]);
 
+  // The camera reports the same code several times a second, faster than React re-renders the
+  // scanner as inactive. Without this synchronous lock one scan sent two check-ins: the first
+  // succeeded and the second ("already checked in") replaced it on screen.
+  const busy = useRef(false);
+
   const onCodeScanned = useCallback(
     async (code: ScannedCode) => {
-      if (phase.name !== 'scanning') return;
+      if (busy.current || phase.name !== 'scanning') return;
+      busy.current = true;
       setPhase({ name: 'locating' });
       const fix = await collector.waitForFix();
       if (!fix) {
-        setPhase(noLocation());
+        setPhase(noLocation(code.target.kind));
         return;
       }
       setPhase({ name: 'submitting' });
@@ -129,13 +138,17 @@ export function useCheckInFlow() {
           name: 'rejected',
           rejection: toCheckInRejection(error, onlineManager.isOnline()),
           sentAccuracyM: fix.accuracy,
+          targetKind: code.target.kind,
         });
       }
     },
     [phase.name, collector, mutateAsync],
   );
 
-  const scanAgain = useCallback(() => setPhase({ name: 'scanning' }), []);
+  const scanAgain = useCallback(() => {
+    busy.current = false;
+    setPhase({ name: 'scanning' });
+  }, []);
 
   return { phase, allowLocation, onCodeScanned, scanAgain };
 }

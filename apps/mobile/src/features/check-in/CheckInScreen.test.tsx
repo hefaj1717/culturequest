@@ -171,6 +171,50 @@ describe('CheckInScreen – scanner', () => {
     expect(screen.getByText('Nowy poziom: Bywalec')).toBeOnTheScreen();
   });
 
+  it('sends one check-in when the camera reports the same code twice in a row', async () => {
+    // The real failure: the second call answered "already checked in" and replaced the success.
+    mockSupabase.rpc.mockResolvedValueOnce(success()).mockResolvedValueOnce({
+      data: { success: false, error: 'already_checked_in' },
+      error: null,
+    });
+    await renderWithProviders(<CheckInScreen openedFromEventId={EVENT_ID} />);
+    await screen.findByText('Zeskanuj kod przy wejściu');
+    await act(() =>
+      emitFix({ latitude: 51.247, longitude: 22.5487, accuracy: 9, timestamp: Date.now() }),
+    );
+    await act(async () => {
+      mockCamera.onBarcodeScanned?.({ data: code(EVENT_ID) });
+      mockCamera.onBarcodeScanned?.({ data: code(EVENT_ID) });
+      mockCamera.onBarcodeScanned?.({ data: code(EVENT_ID) });
+    });
+
+    expect(await screen.findByText('Jesteś na miejscu')).toBeOnTheScreen();
+    expect(mockSupabase.rpc).toHaveBeenCalledTimes(1);
+  });
+
+  it('says "already checked in" for the event, and for the venue separately', async () => {
+    mockSupabase.rpc.mockResolvedValue({
+      data: { success: false, error: 'already_checked_in' },
+      error: null,
+    });
+    await renderWithProviders(<CheckInScreen openedFromEventId={null} />);
+    await screen.findByText('Zeskanuj kod przy wejściu');
+    await act(() =>
+      emitFix({ latitude: 51.247, longitude: 22.5487, accuracy: 9, timestamp: Date.now() }),
+    );
+    await scan(code(EVENT_ID));
+    expect(await screen.findByText('Masz już check-in na tym wydarzeniu.')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Zamknij' }));
+    await renderWithProviders(<CheckInScreen openedFromEventId={null} />);
+    await screen.findByText('Zeskanuj kod przy wejściu');
+    await act(() =>
+      emitFix({ latitude: 51.247, longitude: 22.5487, accuracy: 9, timestamp: Date.now() }),
+    );
+    await scan(code(EVENT_ID).replace('cq1.e.', 'cq1.v.'));
+    expect(await screen.findByText(/Masz już check-in w tym miejscu/)).toBeOnTheScreen();
+  });
+
   it('names the other place when the code was for another event', async () => {
     mockSupabase.rpc.mockResolvedValue(success({ event_title: 'Spacer po Starym Mieście' }));
     await renderWithProviders(<CheckInScreen openedFromEventId={EVENT_ID} />);

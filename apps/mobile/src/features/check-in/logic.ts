@@ -1,4 +1,10 @@
-import type { CheckInErrorCode, CheckInRejection, CheckInSuccess, ScannedCode } from './types';
+import type {
+  CheckInErrorCode,
+  CheckInRejection,
+  CheckInSuccess,
+  CheckInTarget,
+  ScannedCode,
+} from './types';
 
 /**
  * Payload made by `private.qr_payload` (migration 0001):
@@ -72,8 +78,14 @@ const CLOSE_ONLY: ReadonlySet<CheckInErrorCode> = new Set([
   'rateLimited',
 ]);
 
+/** "Already checked in" is said differently for an event and for a venue. */
+type RejectionKey =
+  | `checkIn.errors.${Exclude<CheckInErrorCode, 'alreadyCheckedIn'>}`
+  | 'checkIn.errors.alreadyCheckedInEvent'
+  | 'checkIn.errors.alreadyCheckedInVenue';
+
 export interface RejectionCopy {
-  key: `checkIn.errors.${CheckInErrorCode}`;
+  key: RejectionKey;
   /** Add the GPS accuracy line ("za daleko" with a poor reading: a hint for field tests). */
   accuracyNote: boolean;
   canScanAgain: boolean;
@@ -82,9 +94,16 @@ export interface RejectionCopy {
 export function rejectionCopy(
   rejection: Pick<CheckInRejection, 'code'>,
   sentAccuracyM: number | null,
+  targetKind: CheckInTarget['kind'],
 ): RejectionCopy {
+  const key: RejectionKey =
+    rejection.code === 'alreadyCheckedIn'
+      ? targetKind === 'event'
+        ? 'checkIn.errors.alreadyCheckedInEvent'
+        : 'checkIn.errors.alreadyCheckedInVenue'
+      : `checkIn.errors.${rejection.code}`;
   return {
-    key: `checkIn.errors.${rejection.code}`,
+    key,
     accuracyNote:
       rejection.code === 'tooFar' && sentAccuracyM !== null && isPoorAccuracy(sentAccuracyM),
     canScanAgain: !CLOSE_ONLY.has(rejection.code),
