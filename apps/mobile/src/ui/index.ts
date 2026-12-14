@@ -11,7 +11,7 @@ export { Skeleton, type SkeletonProps } from './Skeleton';
 export { Text, type TextProps, type TextRef } from './Text';
 export { Avatar, type AvatarProps } from './Avatar';
 export { IconButton, type IconButtonProps } from './IconButton';
-export { LiveIndicator } from './LiveIndicator';
+export { LiveDot, LiveIndicator } from './LiveIndicator';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { SearchField, type SearchFieldProps } from './SearchField';
 export { SectionHeader, type SectionHeaderProps } from './SectionHeader';

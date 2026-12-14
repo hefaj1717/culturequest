@@ -20,18 +20,24 @@ export function initials(name: string): string {
     .join('');
 }
 
-/** Round 64 pt avatar: the photo, or initials on a calm plate. Decorative – the name is shown next to it. */
+/**
+ * Round 64 pt avatar: the photo, or initials on a calm plate. Decorative – the name is shown next to it.
+ * The 1 px `border` outline marks the circle: `surfaceAlt` alone nearly vanishes on the light background.
+ */
 export function Avatar({ name, uri }: AvatarProps) {
   const { colors, sizes, radius } = useTheme();
   const frame = {
     width: sizes.avatar,
     height: sizes.avatar,
     borderRadius: radius.pill,
+    borderWidth: sizes.hairline,
+    borderColor: colors.border,
     backgroundColor: colors.surfaceAlt,
   };
 
   return (
     <View
+      testID="avatar"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[styles.frame, frame]}

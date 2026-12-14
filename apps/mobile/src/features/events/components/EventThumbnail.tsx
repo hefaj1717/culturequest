@@ -3,7 +3,7 @@ import { Image } from '@/ui';
 
 import type { EventListItem } from '../types';
 
-/** 72×72 photo for list rows; the venue name on a calm plate when there is no photo. */
+/** 72×72 photo for list rows; a bare `surfaceAlt` tile when there is no photo (the row names the venue). */
 export function EventThumbnail({ event }: { event: EventListItem }) {
   const { sizes } = useTheme();
   return (

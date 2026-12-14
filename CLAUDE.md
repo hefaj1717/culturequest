@@ -96,7 +96,7 @@ ani szablon AI. Spokojnie, minimalistycznie, treść i zdjęcia prowadzą.
 | textMuted (tylko placeholder/nieaktywne) | #7A838C | #7F8A90 |
 | primary (przyciski, linki) | #4F6874 | #9DB4BF |
 | onPrimary | #FFFFFF | #17171C |
-| accent (trwa teraz, główna akcja) | #A63446 | #E07A88 |
+| accent (trwa teraz, główna akcja) | #A63446 | #D46A79 |
 | onAccent | #FFFFFF | #17171C |
 | success | #2F7373 | #6FB8B5 |
 | gold / silver / bronze | #8A6A2B / #626E76 / #8C5A3A | #E4C36D / #BCCBD0 / #D4A47D |

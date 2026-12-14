@@ -9,7 +9,8 @@ import type { PassportStamp } from '../types';
 
 /**
  * Placeholder stamp until the illustrated ones (Brama Krakowska, Zamek, Teatr NN) are drawn:
- * collected = solid ring in `primary` on `surfaceAlt`, missing = faint outline.
+ * an 84 px circle with a 1.5 px outline. Collected = `primary` ring on `surfaceAlt` with the
+ * date underneath; missing = `border` ring, no fill.
  */
 export function Stamp({ stamp }: { stamp: PassportStamp }) {
   const { t, i18n } = useTranslation();
@@ -28,35 +29,37 @@ export function Stamp({ stamp }: { stamp: PassportStamp }) {
           ? t('profile.stampCollected', { place: stamp.venueName, date })
           : t('profile.stampMissing', { place: stamp.venueName })
       }
-      style={[styles.cell, { gap: spacing.xs }]}
+      style={[styles.cell, { width: sizes.stamp, gap: spacing.xs }]}
     >
       <View
         style={[
           styles.circle,
           {
+            width: sizes.stamp,
+            height: sizes.stamp,
             borderRadius: radius.pill,
             padding: spacing.xs,
-            borderWidth: collected ? sizes.hairline * 2 : sizes.hairline,
+            borderWidth: sizes.stampBorder,
             borderColor: collected ? colors.primary : colors.border,
-            borderStyle: collected ? 'solid' : 'dashed',
             backgroundColor: collected ? colors.surfaceAlt : 'transparent',
           },
         ]}
       >
         <Text
           variant="caption"
-          color={collected ? 'text' : 'textMuted'}
+          color={collected ? 'text' : 'textSecondary'}
           align="center"
           numberOfLines={3}
         >
           {stamp.shortName}
         </Text>
       </View>
-      {/* Same height with or without a date, so rows stay aligned. */}
+      {/* Never shorter than one line, so rows stay aligned; "30 października" may wrap. */}
       <Text
         variant="caption"
+        color="textSecondary"
         align="center"
-        numberOfLines={1}
+        numberOfLines={2}
         style={{ minHeight: typography.caption.lineHeight }}
       >
         {date ?? ''}
@@ -66,6 +69,6 @@ export function Stamp({ stamp }: { stamp: PassportStamp }) {
 }
 
 const styles = StyleSheet.create({
-  cell: { flex: 1, alignItems: 'center' },
-  circle: { width: '100%', aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
+  cell: { alignItems: 'center' },
+  circle: { alignItems: 'center', justifyContent: 'center' },
 });

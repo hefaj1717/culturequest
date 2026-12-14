@@ -10,6 +10,13 @@ describe('Image', () => {
     expect(screen.getByLabelText('Brak zdjęcia: Zamek Lubelski')).toBeOnTheScreen();
   });
 
+  it('leaves a compact thumbnail without a photo as a bare tile, still labelled', async () => {
+    await render(<Image placeName="Zamek Lubelski" aspectRatio={1} compact />);
+
+    expect(screen.queryByText('Zamek Lubelski')).toBeNull();
+    expect(screen.getByLabelText('Brak zdjęcia: Zamek Lubelski')).toBeOnTheScreen();
+  });
+
   it('labels a photo with the place name by default', async () => {
     await render(<Image uri="https://example.com/zamek.jpg" placeName="Zamek Lubelski" />);
 

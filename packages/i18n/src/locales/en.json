@@ -125,6 +125,7 @@
       "later": "{{date}}, {{time}}"
     },
     "place": "{{when}} · {{place}}",
+    "liveUntil": "On until {{time}}",
     "free": "Free",
     "price": "PLN {{price}}",
     "reward": "+{{xp}} XP",
