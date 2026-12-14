@@ -31,6 +31,8 @@ const finish =
 export const withTiming = <T,>(to: T, ...rest: unknown[]): T => finish(to, ...rest)();
 export const withSpring = withTiming;
 export const withRepeat = <T,>(animation: T): T => animation;
+export const withDelay = <T,>(_delayMs: number, animation: T): T => animation;
+export const withSequence = <T,>(...animations: T[]): T => animations[animations.length - 1] as T;
 export const cancelAnimation = (): void => undefined;
 export const useAnimatedStyle = <T,>(factory: () => T): T => factory();
 export const useReducedMotion = (): boolean => false;

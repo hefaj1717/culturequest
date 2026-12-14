@@ -135,7 +135,8 @@
     "historyLine": "{{date}} · {{place}} · +{{xp}} XP",
     "historyEmpty": "Tu zobaczysz wydarzenia, na których zrobisz check-in.",
     "xpUnit": "XP",
-    "signOut": "Wyloguj się"
+    "signOut": "Wyloguj się",
+    "devQr": "Kod QR do testów"
   },
   "sheet": {
     "dismissHint": "Przesuń w dół albo stuknij poza arkuszem, żeby zamknąć"
@@ -257,7 +258,33 @@
     "fieldSampleEmail": "jagoda.gesla@umcs.edu.pl",
     "fieldSamplePassword": "Gęślą jaźń, gąbka 2026",
     "fieldSampleName": "Jagoda",
-    "fieldSampleSearch": "gąbka, jazz, Józefów"
+    "fieldSampleSearch": "gąbka, jazz, Józefów",
+    "qr": {
+      "title": "Kod QR do testów",
+      "codeSection": "Kod przy wejściu",
+      "noAccess": "Kod pokazuje konto organizatora albo admina (lokalnie: organizer@culturequest.test). Na tym koncie widzisz tylko swoje próby check-inu.",
+      "empty": "Brak wydarzeń w najbliższych 12 godzinach. Dodaj testowe: supabase/seeds/field_test_event.sql.",
+      "eventLine": "{{venue}} · {{from}}–{{to}}",
+      "venueLine": "Kod miejsca",
+      "change": "Wybierz inne",
+      "codeLabel": "Kod QR: {{title}}",
+      "nextCode": "Nowy kod za {{seconds}} s",
+      "refused": "Serwer nie wydał kodu: {{reason}}",
+      "events": "Wydarzenia",
+      "eventsLead": "Kod wydarzenia: jeden check-in na wydarzenie. Każde nowe wydarzenie to nowy check-in.",
+      "venues": "Miejsca bez wydarzenia",
+      "venuesLead": "Kod miejsca (np. zabytek na szlaku): jeden check-in na osobę, na zawsze.",
+      "eventCode": "Kod wydarzenia",
+      "venueCode": "Kod miejsca bez wydarzenia (raz na osobę)"
+    },
+    "log": {
+      "title": "Ostatnie próby check-inu",
+      "empty": "Na tym telefonie nie było jeszcze prób. Pojawią się tu po skanowaniu.",
+      "line": "{{time}} · {{result}}",
+      "numbers": "odległość {{distance}} m · dokładność GPS {{accuracy}} m · {{kind}}",
+      "share": "Udostępnij dziennik",
+      "clear": "Wyczyść"
+    }
   },
   "levels": {
     "1": "Nowicjusz",
@@ -431,6 +458,65 @@
       "mailFailed": "Nie udało się wysłać e-maila. Spróbuj za chwilę.",
       "network": "Brak połączenia. Sprawdź internet.",
       "generic": "Coś poszło nie tak. Spróbuj jeszcze raz."
+    }
+  },
+  "checkIn": {
+    "caption": "Zeskanuj kod przy wejściu",
+    "frameLabel": "Ramka skanera. Ustaw w niej kod QR z wejścia.",
+    "notOurCode": "To nie jest kod CultureQuest. Szukaj kodu przy wejściu albo u obsługi.",
+    "checking": "Sprawdzamy, czy jesteś przy wejściu…",
+    "torchOn": "Włącz latarkę",
+    "torchOff": "Wyłącz latarkę",
+    "scanAgain": "Zeskanuj ponownie",
+    "openSettings": "Otwórz ustawienia",
+    "camera": {
+      "title": "Potrzebujemy aparatu",
+      "lead": "Aparatem skanujesz kod przy wejściu. Nie robimy ani nie zapisujemy zdjęć.",
+      "blocked": "Aparat jest wyłączony dla CultureQuest. Włącz go w ustawieniach telefonu, żeby zeskanować kod.",
+      "allow": "Pozwól na aparat"
+    },
+    "location": {
+      "title": "Sprawdzimy, czy jesteś na miejscu",
+      "approximateTitle": "Potrzebujemy dokładnej lokalizacji",
+      "intro": "Przy check-inie porównujemy Twoją lokalizację z wejściem. Zapisujemy tylko odległość, nie Twoją pozycję. Za chwilę telefon zapyta o zgodę.",
+      "continue": "Dalej",
+      "denied": "Bez lokalizacji nie zrobisz check-inu. Pozwól na nią podczas używania aplikacji.",
+      "allow": "Pozwól na lokalizację",
+      "blocked": "Lokalizacja jest wyłączona dla CultureQuest. W ustawieniach telefonu wybierz: Lokalizacja → Podczas używania aplikacji.",
+      "approximate": "Przybliżona lokalizacja myli się nawet o kilka kilometrów. W ustawieniach CultureQuest włącz dokładną lokalizację.",
+      "off": "Usługi lokalizacji w telefonie są wyłączone. Włącz je w ustawieniach i wróć tutaj."
+    },
+    "success": {
+      "title": "Jesteś na miejscu",
+      "place": "Check-in zapisany: {{place}}.",
+      "otherTarget": "Ten kod był z innego miejsca. Check-in zapisany: {{place}}.",
+      "rewards_one": "+{{xp}} XP · +{{count}} żeton",
+      "rewards_few": "+{{xp}} XP · +{{count}} żetony",
+      "rewards_many": "+{{xp}} XP · +{{count}} żetonów",
+      "rewards_other": "+{{xp}} XP · +{{count}} żetonu",
+      "levelUp": "Nowy poziom: {{name}}",
+      "questDone": "Quest ukończony: {{title}}",
+      "done": "Gotowe",
+      "stampLabel": "Pieczątka w paszporcie: {{place}}"
+    },
+    "errors": {
+      "title": "Check-in się nie udał",
+      "tooFar": "Jesteś za daleko od wejścia (ok. {{distance}} m). Podejdź bliżej i zeskanuj kod jeszcze raz.",
+      "accuracyNote": "GPS mierzył z dokładnością do {{accuracy}} m. Na zewnątrz, z dala od wysokich ścian, zwykle jest lepiej.",
+      "lowAccuracy": "GPS mierzy teraz z dokładnością do {{accuracy}} m, a potrzebujemy 100 m. Wyjdź na chwilę na zewnątrz albo stań przy oknie.",
+      "noLocation": "Telefon jeszcze nie ustalił, gdzie jesteś. Odczekaj chwilę, najlepiej na zewnątrz, i zeskanuj kod ponownie.",
+      "invalidLocation": "Nie udało się odczytać lokalizacji. Zeskanuj kod jeszcze raz.",
+      "qrExpired": "Ten kod już wygasł. Zeskanuj nowy – zmienia się co 30 sekund.",
+      "invalidQr": "Ten kod nie pasuje. Zeskanuj kod wyświetlany przy wejściu.",
+      "notStarted": "Check-in ruszy o {{time}}, pół godziny przed startem.",
+      "finished": "To wydarzenie już się skończyło.",
+      "unavailable": "Tego wydarzenia nie ma już w programie.",
+      "alreadyCheckedInEvent": "Masz już check-in na tym wydarzeniu.",
+      "alreadyCheckedInVenue": "Masz już check-in w tym miejscu. Miejsce bez wydarzenia zalicza się raz – kolejne punkty dają wydarzenia.",
+      "rateLimited": "Za dużo prób w krótkim czasie. Odczekaj minutę i spróbuj ponownie.",
+      "notAllowed": "To konto nie może robić check-inów.",
+      "offline": "Brak połączenia. Check-in potrzebuje internetu – spróbuj, gdy wróci zasięg.",
+      "generic": "Coś poszło nie tak. Zeskanuj kod jeszcze raz."
     }
   }
 }

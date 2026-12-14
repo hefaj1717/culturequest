@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { openCheckIn } from '@/features/check-in/openCheckIn';
 import { notBuiltYet } from '@/features/shell/notBuiltYet';
 import { openDirections } from '@/lib/maps';
 import { useNow } from '@/lib/useNow';
@@ -121,8 +122,7 @@ export function EventDetailsScreen({ eventId }: EventDetailsScreenProps) {
         isGoing={event.isGoing}
         xpReward={event.xpReward}
         goingFailed={setGoing.isError}
-        // The scanner arrives in stage 5.
-        onCheckIn={notBuiltYet}
+        onCheckIn={() => openCheckIn(event.id)}
         onToggleGoing={() => {
           setGoing.reset();
           setGoing.mutate({ event, going: !event.isGoing });

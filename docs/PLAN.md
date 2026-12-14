@@ -87,7 +87,7 @@ Nie wchodzi: NFT, gildie i „raid questy”, przewidywanie tłumu przez AI, int
 
 ### Decyzje podjęte przed startem (można zmienić w CLAUDE.md)
 
-- [x] XP liczy poziom i ranking, „żetony” wydaje się na nagrody (pokazywane tylko w profilu i przy nagrodach).
+- [x] XP liczy poziom i ranking, „żetony” wydaje się na nagrody (pokazywane tylko w profilu, przy nagrodach i jako nagroda na ekranie sukcesu check-inu).
 - [x] Mapa cieplna z heksagonami nie wchodzi do MVP. Zostaje zwykła mapa wydarzeń z pinezkami.
 - [x] Nazwa: CultureQuest.
 
@@ -507,12 +507,14 @@ Odbiór: przewijanie 100 wydarzeń bez gubienia klatek na średnim Androidzie. P
 
 ### Etap 5. Check-in, XP i paszport (tydzień 6–7)
 
-- [ ] Skaner QR z obsługą uprawnień do aparatu
-- [ ] Systemowa prośba o lokalizację przy pierwszym check-inie (`expo-location` już zainstalowane; onboarding tylko wyjaśnia)
-- [ ] Wywołanie funkcji check-in, ekran sukcesu z animacją pieczątki i wibracją
-- [ ] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia
-- [ ] Poziomy i XP na profilu, paszport z pieczątkami
-- [ ] Tymczasowa strona testowa z rotującym QR (zanim powstanie panel)
+- [x] Skaner QR z obsługą uprawnień do aparatu (`expo-camera`, modal `check-in/scan`; kod QR decyduje o miejscu)
+- [x] Systemowa prośba o lokalizację przy pierwszym check-inie (najpierw jedno zdanie wyjaśnienia; odmowa, przybliżona lokalizacja i wyłączony GPS prowadzą do ustawień). GPS zbiera odczyty od otwarcia skanera, po zeskanowaniu czeka do 8 s na dokładność ≤25 m
+- [x] Wywołanie funkcji check-in, ekran sukcesu z animacją pieczątki i wibracją (pieczątka „wbija się” ok. 0,9 s, wibracja w chwili uderzenia, przy „ogranicz ruch” bez animacji; „+50 XP · +5 żetonów”, nowy poziom, ukończony quest)
+- [x] Komunikaty błędów po polsku i angielsku dla każdego przypadku odrzucenia (przy „za daleko” także dokładność GPS, gdy była słaba; dziennik prób w `__DEV__`)
+- [x] Poziomy i XP na profilu, paszport z pieczątkami (z etapu 4, po check-inie odświeżane). Pieczątki jako okręgi z `short_name`, ilustracje miejsc później – osobne zadanie w etapie 8
+- [x] Tymczasowa strona testowa z rotującym QR (zanim powstanie panel): w aplikacji Profil → „Kod QR do testów” (`dev/qr`, z dziennikiem prób check-inu), na laptopie `pnpm qr:test`; wydarzenie „trwa teraz” w dowolnym miejscu: `supabase/seeds/field_test_event.sql`
+- [x] Współrzędne 10 miejsc z seeda z OpenStreetMap (wejście główne, gdzie jest w OSM, inaczej budynek); poprawki z terenu po sprawdzeniu w Lublinie
+- [ ] Projekt `culturequest-dev` w chmurze według `docs/CLOUD_DEV.md` (migracje, funkcje, konta testowe z `supabase/seeds/cloud_dev.sql`, `pnpm --filter mobile env:cloud`)
 
 Odbiór: test w terenie w 2 miejscach w Lublinie. Check-in działa przy wejściu. Z odległości 500 m, ze zdjęcia kodu sprzed 2 minut i drugi raz tego samego dnia jest odrzucany.
 
@@ -544,6 +546,7 @@ Odbiór: pełna ścieżka od check-inu do odebrania kawy w kawiarni partnerskiej
 - [ ] Dostępność: VoiceOver i TalkBack na każdym ekranie, powiększony tekst 130%, kontrast
 - [ ] Tryb offline dla profilu, paszportu i ostatnich wydarzeń
 - [ ] Przegląd wszystkich ekranów z zasadami z sekcji „Kierunek wizualny”
+- [ ] Ilustrowane pieczątki paszportu (proste ilustracje miejsc: Brama Krakowska, Zamek, Teatr NN… – projekt z etapu 0) zamiast okręgów z `short_name`: `passport/components/Stamp.tsx` i `check-in/components/StampImpact.tsx`; miejsce bez ilustracji zostaje przy okręgu
 
 Odbiór: każdy ekran da się obsłużyć czytnikiem ekranu. Brak tekstów po angielsku w wersji polskiej.
 

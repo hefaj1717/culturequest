@@ -12,7 +12,8 @@
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "pnpm -r test",
     "security:secrets": "gitleaks git --config .gitleaks.toml --redact --no-banner . && gitleaks git --pre-commit --staged --config .gitleaks.toml --redact --no-banner .",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "qr:test": "node scripts/qr-test.mjs"
   },
   "devDependencies": {
     "@types/jest": "30.0.0",

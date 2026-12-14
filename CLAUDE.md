@@ -15,7 +15,8 @@ używamy wyłącznie jako źródła logiki SQL i wiedzy o domenie. **Nie kopiuje
 
 - Nazwa: **CultureQuest**.
 - Dwie wartości: **XP** (poziom i ranking, nigdy nie maleje) oraz **żetony** (wydawane na nagrody).
-  Żetony pokazujemy tylko w profilu i przy nagrodach. W kodzie: `xp`, `tokens`.
+  Żetony pokazujemy tylko w profilu, przy nagrodach i jako nagrodę na ekranie sukcesu
+  check-inu („+50 XP · +5 żetonów”). W kodzie: `xp`, `tokens`.
 - Mapa cieplna aktywności miasta **nie wchodzi** do MVP. Mapa wydarzeń z pinezkami – tak.
 - Ranking uczelni: średnia XP na aktywnego studenta w danym miesiącu.
 - Panel organizatora, partnera i admina to **osobna aplikacja webowa** (`apps/panel`), nie modale w aplikacji mobilnej.
@@ -185,6 +186,10 @@ supabase db reset                   # migracje + seed od zera
 supabase test db                    # testy pgTAP
 supabase gen types typescript --local > packages/db-types/src/database.ts   # po każdej migracji
 docker exec -i supabase_db_culturequest psql -U postgres -d postgres < supabase/seeds/scroll_test_events.sql   # +120 wydarzeń (test płynności)
+docker exec -i supabase_db_culturequest psql -U postgres -d postgres -v venue=CSK -v hours=3 < supabase/seeds/field_test_event.sql   # wydarzenie „trwa teraz” (albo -v name=... -v lat=... -v lng=...)
+pnpm --filter mobile env:cloud      # aplikacja przeciw culturequest-dev (.env.cloud → .env.local); env:local wraca. Potem start --clear
+# Projekt w chmurze (culturequest-dev): docs/CLOUD_DEV.md; dane i konta testowe: supabase/seeds/cloud_dev.sql
+pnpm qr:test                        # rotujący QR na laptopie (http://localhost:5174, konto organizatora); w aplikacji: Profil → Kod QR do testów
 supabase functions serve places-search   # Edge Function lokalnie (sekrety: supabase/functions/.env)
 docker run --rm -v "$PWD/supabase/functions":/fns -w /fns denoland/deno:2.1.4 deno test places-search student-email-code   # testy Deno
 open http://127.0.0.1:54324              # Mailpit: kody z maili (rejestracja, reset hasła, e-mail studencki)

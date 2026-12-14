@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CultureQuest – kod QR do testów</title>
+    <!-- Development tool only (pnpm qr:test). Colours mirror apps/mobile/src/theme/tokens.ts. -->
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+      async
+      defer
+    ></script>
+    <style>
+      :root {
+        --background: #faf6f0;
+        --surface: #ffffff;
+        --border: #e8e0d5;
+        --text: #1e1e24;
+        --text-secondary: #5b6670;
+        --primary: #4f6874;
+        --danger: #b42318;
+        font-family: system-ui, sans-serif;
+        color: var(--text);
+        background: var(--background);
+      }
+      body {
+        margin: 0;
+        padding: 32px 20px;
+        display: flex;
+        justify-content: center;
+      }
+      main {
+        width: 100%;
+        max-width: 560px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      #qr-main:fullscreen {
+        background: var(--background);
+        justify-content: center;
+        padding: 32px;
+      }
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 0;
+      }
+      h2 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 16px 0 0;
+      }
+      p {
+        margin: 0;
+        line-height: 1.5;
+      }
+      .secondary {
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+      .error {
+        color: var(--danger);
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+      input {
+        font: inherit;
+        color: var(--text);
+        height: 48px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        height: 48px;
+        border-radius: 12px;
+        border: 1px solid var(--primary);
+        background: transparent;
+        color: var(--primary);
+        cursor: pointer;
+      }
+      button.filled {
+        background: var(--primary);
+        color: #ffffff;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li button {
+        width: 100%;
+        height: auto;
+        min-height: 56px;
+        padding: 8px 0;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        color: var(--text);
+        font-weight: 400;
+      }
+      li strong {
+        display: block;
+        font-weight: 600;
+      }
+      #qr-main {
+        align-items: center;
+        text-align: center;
+      }
+      #qr-image {
+        width: min(80vh, 100%);
+        aspect-ratio: 1;
+        background: #ffffff;
+      }
+      #countdown {
+        font-variant-numeric: tabular-nums;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="sign-in">
+        <div class="stack">
+          <h1>Kod QR do testów</h1>
+          <p class="secondary">
+            Zaloguj się kontem organizatora albo admina. Lokalnie: organizer@culturequest.test.
+          </p>
+          <label
+            >E-mail <input id="email" type="email" value="organizer@culturequest.test"
+          /></label>
+          <label
+            >Hasło <input id="password" type="password" autocomplete="current-password"
+          /></label>
+          <div id="captcha"></div>
+          <button id="sign-in-button" class="filled" disabled>Zaloguj się</button>
+          <p id="sign-in-error" class="error" hidden></p>
+        </div>
+      </section>
+
+      <section id="targets" hidden>
+        <div class="stack">
+          <h1>Co pokazać przy wejściu?</h1>
+          <p class="secondary">
+            Wydarzenia od pół godziny temu do 12 godzin naprzód, potem miejsca.
+          </p>
+          <h2>Wydarzenia</h2>
+          <p class="secondary">
+            Kod wydarzenia: jeden check-in na wydarzenie, każde nowe wydarzenie to nowy check-in.
+          </p>
+          <ul id="event-list"></ul>
+          <h2>Miejsca bez wydarzenia</h2>
+          <p class="secondary">
+            Kod miejsca (np. zabytek na szlaku): jeden check-in na osobę, na zawsze.
+          </p>
+          <ul id="venue-list"></ul>
+          <p id="targets-empty" class="secondary" hidden>
+            Brak wydarzeń. Dodaj testowe: supabase/seeds/field_test_event.sql.
+          </p>
+          <p id="targets-error" class="error" hidden></p>
+        </div>
+      </section>
+
+      <section id="qr-view" hidden>
+        <div id="qr-main" class="stack">
+          <p id="qr-kind" class="secondary"></p>
+          <h1 id="qr-title"></h1>
+          <img id="qr-image" alt="" />
+          <p id="countdown" class="secondary"></p>
+          <p id="qr-error" class="error" hidden></p>
+          <button id="fullscreen">Pełny ekran</button>
+          <button id="back">Wybierz inne</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const config = /*CONFIG*/ null;
+      const $ = (id) => document.getElementById(id);
+      // Kept in memory only: closing the tab signs out.
+      let session = null;
+      let captchaToken = null;
+      let timer = null;
+
+      function show(id) {
+        for (const section of ['sign-in', 'targets', 'qr-view']) $(section).hidden = section !== id;
+      }
+
+      async function auth(grant, body) {
+        const response = await fetch(`${config.supabaseUrl}/auth/v1/token?grant_type=${grant}`, {
+          method: 'POST',
+          headers: { apikey: config.anonKey, 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await response.json();
+        if (!response.ok)
+          throw new Error(data.msg || data.error_description || data.error || response.status);
+        session = data;
+      }
+
+      async function api(path, options = {}, retried = false) {
+        const response = await fetch(`${config.supabaseUrl}/rest/v1/${path}`, {
+          ...options,
+          headers: {
+            apikey: config.anonKey,
+            authorization: `Bearer ${session.access_token}`,
+            'content-type': 'application/json',
+          },
+        });
+        if (response.status === 401 && !retried) {
+          await auth('refresh_token', { refresh_token: session.refresh_token });
+          return api(path, options, true);
+        }
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || response.status);
+        return data;
+      }
+
+      window.addEventListener('load', () => {
+        turnstile.render('#captcha', {
+          sitekey: config.turnstileSiteKey,
+          callback: (token) => {
+            captchaToken = token;
+            $('sign-in-button').disabled = false;
+          },
+          'expired-callback': () => {
+            captchaToken = null;
+            $('sign-in-button').disabled = true;
+          },
+        });
+      });
+
+      $('sign-in-button').addEventListener('click', async () => {
+        $('sign-in-error').hidden = true;
+        try {
+          await auth('password', {
+            email: $('email').value.trim(),
+            password: $('password').value,
+            gotrue_meta_security: { captcha_token: captchaToken },
+          });
+          await loadTargets();
+        } catch (error) {
+          $('sign-in-error').textContent = `Nie udało się zalogować: ${error.message}`;
+          $('sign-in-error').hidden = false;
+          turnstile.reset('#captcha');
+          $('sign-in-button').disabled = true;
+        }
+      });
+
+      function line(title, subtitle, onClick) {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        const strong = document.createElement('strong');
+        strong.textContent = title;
+        const small = document.createElement('span');
+        small.className = 'secondary';
+        small.textContent = subtitle;
+        button.append(strong, small);
+        button.addEventListener('click', onClick);
+        item.append(button);
+        return item;
+      }
+
+      const time = (iso) =>
+        new Date(iso).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+
+      async function loadTargets() {
+        show('targets');
+        $('targets-error').hidden = true;
+        const uid = session.user.id;
+        const [roles, members] = await Promise.all([
+          api(`user_roles?select=role&user_id=eq.${uid}`),
+          api(`organization_members?select=organization_id&user_id=eq.${uid}`),
+        ]);
+        const isAdmin = roles.some((row) => row.role === 'admin');
+        const orgs = members.map((row) => row.organization_id);
+        if (!isAdmin && orgs.length === 0) {
+          $('targets-error').textContent =
+            'To konto nie jest organizatorem ani adminem. Zaloguj się kontem organizatora.';
+          $('targets-error').hidden = false;
+          return;
+        }
+        const from = new Date(Date.now() - 30 * 60_000).toISOString();
+        const to = new Date(Date.now() + 12 * 3_600_000).toISOString();
+        const orgFilter = isAdmin ? '' : `&organization_id=in.(${orgs.join(',')})`;
+        const [events, venues] = await Promise.all([
+          api(
+            `events?select=id,title,starts_at,ends_at,venue:venues!inner(name)&status=eq.approved` +
+              `&ends_at=gt.${encodeURIComponent(from)}&starts_at=lt.${encodeURIComponent(to)}` +
+              `&order=starts_at&limit=30${orgFilter}`,
+          ),
+          api(`venues?select=id,name&order=name&limit=30${orgFilter}`),
+        ]);
+        $('event-list').replaceChildren(
+          ...events.map((event) =>
+            line(
+              event.title,
+              `${event.venue.name} · ${time(event.starts_at)}–${time(event.ends_at)}`,
+              () => showQr({ kind: 'event', id: event.id, title: event.title }),
+            ),
+          ),
+        );
+        $('venue-list').replaceChildren(
+          ...venues.map((venue) =>
+            line(venue.name, 'Kod miejsca', () =>
+              showQr({ kind: 'venue', id: venue.id, title: venue.name }),
+            ),
+          ),
+        );
+        $('targets-empty').hidden = events.length > 0;
+      }
+
+      async function refreshQr(target) {
+        clearTimeout(timer);
+        try {
+          const result = await api(`rpc/get_${target.kind}_qr_payload`, {
+            method: 'POST',
+            body: JSON.stringify(
+              target.kind === 'event' ? { p_event_id: target.id } : { p_venue_id: target.id },
+            ),
+          });
+          if (!result.success) throw new Error(result.error);
+          $('qr-error').hidden = true;
+          $('qr-image').src = `/qr.svg?text=${encodeURIComponent(result.payload)}`;
+          const refreshAt = new Date(result.refresh_at).getTime();
+          const tick = () => {
+            const seconds = Math.max(0, Math.ceil((refreshAt - Date.now()) / 1000));
+            $('countdown').textContent = `Nowy kod za ${seconds} s`;
+            if (Date.now() >= refreshAt + 300) refreshQr(target);
+            else timer = setTimeout(tick, 250);
+          };
+          tick();
+        } catch (error) {
+          $('qr-error').textContent = `Serwer nie wydał kodu: ${error.message}. Ponawiam za 5 s.`;
+          $('qr-error').hidden = false;
+          timer = setTimeout(() => refreshQr(target), 5000);
+        }
+      }
+
+      function showQr(target) {
+        show('qr-view');
+        $('qr-title').textContent = target.title;
+        $('qr-kind').textContent =
+          target.kind === 'event' ? 'Kod wydarzenia' : 'Kod miejsca bez wydarzenia (raz na osobę)';
+        $('qr-image').alt = `Kod QR: ${target.title}`;
+        refreshQr(target);
+      }
+
+      $('back').addEventListener('click', () => {
+        clearTimeout(timer);
+        if (document.fullscreenElement) document.exitFullscreen();
+        show('targets');
+      });
+      $('fullscreen').addEventListener('click', () => $('qr-main').requestFullscreen());
+    </script>
+  </body>
+</html>
