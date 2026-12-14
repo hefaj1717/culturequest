@@ -67,14 +67,21 @@ select is_empty($$
     'private.hit_rate_limit(text,uuid,integer)',
     'private.check_in_fail(uuid,text,uuid,text,jsonb)',
     'private.handle_new_user()',
-    'private.write_audit()'
+    'private.write_audit()',
+    'private.hit_rate_limit_per(text,uuid,integer,text)',
+    'private.try_verify_with_login_email(uuid,text)',
+    'private.university_for_email(text)',
+    'private.is_student_email_taken(text,uuid)',
+    'private.student_email_code_hash(uuid,text)',
+    'public.issue_student_email_code(uuid,text)'
   ]) f where has_function_privilege('authenticated', f::regprocedure, 'execute')
 $$, 'authenticated cannot call internal functions');
 
 select is_empty($$
   select table_name from information_schema.role_table_grants
   where table_schema = 'public' and grantee = 'authenticated'
-    and table_name in ('event_secrets', 'venue_secrets', 'check_in_attempts', 'rate_limits')
+    and table_name in ('event_secrets', 'venue_secrets', 'check_in_attempts', 'rate_limits',
+                       'student_email_verifications')
 $$, 'secrets and rate-limit tables have no grants for authenticated');
 
 select is_empty($$

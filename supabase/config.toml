@@ -160,7 +160,8 @@ site_url = "http://127.0.0.1:3000"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["https://127.0.0.1:3000"]
+# culturequest:// = app builds; exp:// = Expo Go in development (remove before production).
+additional_redirect_urls = ["https://127.0.0.1:3000", "culturequest://**", "exp://**"]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # JWT issuer URL. If not set, defaults to auth.external_url.
@@ -179,7 +180,7 @@ enable_anonymous_sign_ins = false
 # Allow/disallow testing manual linking of accounts
 enable_manual_linking = false
 # Passwords shorter than this value will be rejected as weak. Minimum 6, recommended 8 or more.
-minimum_password_length = 6
+minimum_password_length = 10
 # Passwords that do not meet the following requirements will be rejected as weak. Supported values
 # are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
 password_requirements = ""
@@ -211,10 +212,13 @@ token_verifications = 30
 web3 = 30
 
 # Configure one of the supported captcha providers: `hcaptcha`, `turnstile`.
-# [auth.captcha]
-# enabled = true
-# provider = "hcaptcha"
-# secret = ""
+# Locally: Cloudflare's test secret, which accepts the test site key's tokens (always passes).
+# Cloud: real secret in the dashboard, site key in EXPO_PUBLIC_TURNSTILE_SITE_KEY.
+# Protects sign-up, password sign-in, resend and password reset.
+[auth.captcha]
+enabled = true
+provider = "turnstile"
+secret = "1x0000000000000000000000000000000AA"
 
 [auth.email]
 # Allow/disallow new user signups via email to your project.
@@ -223,7 +227,7 @@ enable_signup = true
 # addresses. If disabled, only the new email is required to confirm.
 double_confirm_changes = true
 # If enabled, users need to confirm their email address before signing in.
-enable_confirmations = false
+enable_confirmations = true
 # If enabled, users will need to reauthenticate or have logged in recently to change their password.
 secure_password_change = false
 # Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
@@ -242,6 +246,16 @@ otp_expiry = 3600
 # pass = "env(SENDGRID_API_KEY)"
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
+
+# The app confirms e-mails and resets passwords with the 6-digit code ({{ .Token }}), not links:
+# links into Expo Go break whenever the laptop's IP changes. Deep links come with production builds.
+[auth.email.template.confirmation]
+subject = "Kod do CultureQuest / Your CultureQuest code"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset hasła w CultureQuest / Reset your CultureQuest password"
+content_path = "./supabase/templates/recovery.html"
 
 # Uncomment to customize email template
 # [auth.email.template.invite]
@@ -319,6 +333,9 @@ max_frequency = "5s"
 # Use an external OAuth provider. The full list of providers are: `apple`, `azure`, `bitbucket`,
 # `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
 # `twitter`, `x`, `slack`, `spotify`, `workos`, `zoom`.
+# Sign in with Apple (native, signInWithIdToken). Off until the Apple Developer account exists
+# (docs/PLAN.md, stage 3). client_id = bundle id "pl.culturequest.app" (+ "host.exp.Exponent" for
+# Expo Go) and the Services ID; the secret is generated from the .p8 key.
 [auth.external.apple]
 enabled = false
 client_id = ""
@@ -333,6 +350,14 @@ url = ""
 skip_nonce_check = false
 # If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
 email_optional = false
+
+# Google through the browser (signInWithOAuth + expo-web-browser). Off until the OAuth client exists
+# in Google Cloud. If Google is on, Apple must be on too (App Store rule 4.8).
+[auth.external.google]
+enabled = false
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+skip_nonce_check = false
 
 # Allow Solana wallet holders to sign in to your project via the Sign in with Solana (SIWS, EIP-4361) standard.
 # You can configure "web3" rate limit in the [auth.rate_limit] section and set up [auth.captcha] if self-hosting.
@@ -382,8 +407,9 @@ inspector_port = 8083
 # The Deno major version to use.
 deno_version = 2
 
-# [edge_runtime.secrets]
-# secret_key = "env(SECRET_VALUE)"
+# Local only. student-email-code sends its mail through Mailpit's API (UI: http://127.0.0.1:54324).
+[edge_runtime.secrets]
+MAILPIT_URL = "http://inbucket:8025"
 
 [analytics]
 enabled = true
@@ -415,4 +441,8 @@ enabled = true
 
 # Requires a valid user JWT at the gateway; the function also checks the user and the quota.
 [functions.places-search]
+verify_jwt = true
+
+# Requires a valid user JWT; the code itself is issued by Postgres for the user in that JWT.
+[functions.student-email-code]
 verify_jwt = true

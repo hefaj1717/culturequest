@@ -127,7 +127,8 @@
     "history": "Ostatnie check-iny",
     "historyLine": "{{date}} · {{place}} · +{{xp}} XP",
     "historyEmpty": "Tu zobaczysz wydarzenia, na których zrobisz check-in.",
-    "xpUnit": "XP"
+    "xpUnit": "XP",
+    "signOut": "Wyloguj się"
   },
   "sheet": {
     "dismissHint": "Przesuń w dół albo stuknij poza arkuszem, żeby zamknąć"
@@ -209,7 +210,8 @@
     "mockError": "Błąd",
     "mockSlow": "Wolne ładowanie",
     "sectionNavigation": "Nagłówki, wyszukiwarka, postęp",
-    "sampleName": "Tomek Wiśniewski"
+    "sampleName": "Tomek Wiśniewski",
+    "sectionForms": "Formularze"
   },
   "levels": {
     "1": "Nowicjusz",
@@ -217,5 +219,172 @@
     "3": "Odkrywca",
     "4": "Influencer",
     "5": "Legenda"
+  },
+  "form": {
+    "show": "Pokaż",
+    "hide": "Ukryj",
+    "showPassword": "Pokaż hasło",
+    "hidePassword": "Ukryj hasło"
+  },
+  "validation": {
+    "emailRequired": "Wpisz adres e-mail.",
+    "emailInvalid": "To nie wygląda na adres e-mail.",
+    "passwordRequired": "Wpisz hasło.",
+    "passwordTooShort": "Hasło musi mieć co najmniej 10 znaków.",
+    "passwordTooLong": "Hasło może mieć najwyżej 72 znaki.",
+    "codeInvalid": "Kod ma 6 cyfr.",
+    "firstNameRequired": "Wpisz imię.",
+    "firstNameTooLong": "Imię może mieć najwyżej 50 znaków.",
+    "ageRequired": "Bez tego nie możemy założyć konta.",
+    "generic": "Sprawdź to pole."
+  },
+  "welcome": {
+    "progress": "{{current}} z {{total}}",
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "start": "Zaczynamy",
+    "places": {
+      "events": "Centrum Spotkania Kultur",
+      "stamps": "Brama Krakowska",
+      "rewards": "Stare Miasto"
+    },
+    "slides": {
+      "events": {
+        "title": "Chodź na wydarzenia",
+        "body": "Koncerty, spektakle i wystawy w Lublinie – zawsze wiesz, co dziś się dzieje."
+      },
+      "stamps": {
+        "title": "Zbieraj pieczątki",
+        "body": "Każda wizyta to pieczątka w paszporcie i punkty doświadczenia."
+      },
+      "rewards": {
+        "title": "Odbieraj nagrody w lubelskich kawiarniach",
+        "body": "Za żetony dostaniesz kawę albo zniżkę u naszych partnerów."
+      }
+    }
+  },
+  "auth": {
+    "captchaLabel": "Weryfikacja, że nie jesteś botem",
+    "captchaFailed": "Nie udało się sprawdzić, czy nie jesteś botem.",
+    "continueWithGoogle": "Kontynuuj z Google",
+    "devBypass": "Pomiń logowanie (tryb deweloperski)",
+    "fields": {
+      "email": "E-mail",
+      "password": "Hasło",
+      "newPassword": "Hasło",
+      "passwordHint": "Co najmniej 10 znaków.",
+      "code": "Kod z e-maila"
+    },
+    "signIn": {
+      "title": "Zaloguj się",
+      "lead": "Twoje pieczątki i żetony czekają.",
+      "forgot": "Nie pamiętam hasła",
+      "submit": "Zaloguj się",
+      "noAccount": "Pierwszy raz w CultureQuest?",
+      "createAccount": "Załóż konto"
+    },
+    "signUp": {
+      "title": "Załóż konto",
+      "lead": "E-mail i hasło, potem jeszcze tylko imię.",
+      "age": "Mam ukończone 16 lat",
+      "submit": "Dalej",
+      "haveAccount": "Mam już konto"
+    },
+    "verify": {
+      "title": "Sprawdź pocztę",
+      "lead": "Wysłaliśmy 6-cyfrowy kod na {{email}}. Wpisz go tutaj.",
+      "submit": "Potwierdź",
+      "resend": "Wyślij kod jeszcze raz",
+      "resent": "Wysłaliśmy nowy kod."
+    },
+    "forgot": {
+      "title": "Nowe hasło",
+      "lead": "Podaj e-mail konta. Wyślemy kod, którym ustawisz nowe hasło.",
+      "submit": "Wyślij kod"
+    },
+    "reset": {
+      "title": "Ustaw nowe hasło",
+      "lead": "Jeśli konto {{email}} istnieje, kod jest już w skrzynce.",
+      "submit": "Zapisz hasło"
+    },
+    "errors": {
+      "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
+      "emailNotConfirmed": "Najpierw potwierdź e-mail kodem z wiadomości.",
+      "userExists": "Konto z tym adresem już istnieje. Zaloguj się.",
+      "weakPassword": "To hasło jest za słabe. Wybierz dłuższe.",
+      "captcha": "Weryfikacja nie przeszła. Spróbuj jeszcze raz.",
+      "rateLimited": "Za dużo prób. Odczekaj chwilę.",
+      "codeInvalid": "Kod jest nieprawidłowy albo wygasł.",
+      "samePassword": "Nowe hasło musi być inne niż stare.",
+      "network": "Brak połączenia. Sprawdź internet.",
+      "notConfigured": "Aplikacja nie jest połączona z serwerem (brak konfiguracji).",
+      "generic": "Coś poszło nie tak. Spróbuj jeszcze raz."
+    }
+  },
+  "onboarding": {
+    "next": "Dalej",
+    "age": {
+      "title": "Jeszcze jedno",
+      "lead": "CultureQuest jest dla osób od 16 lat."
+    },
+    "name": {
+      "title": "Jak masz na imię?",
+      "lead": "Tak będziemy się do Ciebie zwracać.",
+      "label": "Imię"
+    },
+    "location": {
+      "title": "Lokalizacja",
+      "lead": "Potrzebujemy jej tylko przy check-inie, żeby sprawdzić, że jesteś na miejscu. Zapytamy o nią wtedy, nie teraz."
+    },
+    "notifications": {
+      "title": "Powiadomienia",
+      "lead": "Damy znać, gdy coś zacznie się w pobliżu albo nagroda będzie czekać. Bez spamu.",
+      "enable": "Włącz powiadomienia",
+      "later": "Nie teraz"
+    }
+  },
+  "university": {
+    "title": "Gdzie studiujesz?",
+    "lead": "Twoje punkty liczą się do rankingu uczelni.",
+    "search": "Szukaj uczelni",
+    "noResults": "Nie mamy uczelni „{{query}}”.",
+    "noneInCity": "Nie mamy jeszcze uczelni z Twojego miasta.",
+    "notStudying": "Nie studiuję",
+    "recognisedTitle": "Mamy Twoją uczelnię",
+    "recognised": "{{name}} – rozpoznaliśmy ją po Twoim adresie e-mail.",
+    "studentEmail": {
+      "title": "E-mail studencki",
+      "lead": "Wyślemy na niego kod. Dzięki temu Twoje punkty trafią do rankingu uczelni.",
+      "label": "E-mail na uczelni",
+      "hint": "Na przykład jan.kowalski@umcs.pl",
+      "send": "Wyślij kod",
+      "skip": "Pomiń, dodam później"
+    },
+    "code": {
+      "title": "Sprawdź skrzynkę uczelnianą",
+      "lead": "Kod wysłaliśmy na {{email}}. Jest ważny 15 minut.",
+      "submit": "Potwierdź",
+      "resend": "Wyślij nowy kod",
+      "resent": "Wysłaliśmy nowy kod."
+    },
+    "errors": {
+      "emailDomainMismatch": "Ten adres nie należy do wybranej uczelni.",
+      "emailTaken": "Ten adres potwierdził już ktoś inny.",
+      "alreadyVerified": "Ten adres jest już potwierdzony.",
+      "noUniversity": "Najpierw wybierz uczelnię.",
+      "rateLimited": "Wysłaliśmy już 3 kody w tej godzinie. Spróbuj później.",
+      "invalidCode": "Kod jest nieprawidłowy.",
+      "invalidCodeLeft_one": "Kod jest nieprawidłowy. Została {{count}} próba.",
+      "invalidCodeLeft_few": "Kod jest nieprawidłowy. Zostały {{count}} próby.",
+      "invalidCodeLeft_many": "Kod jest nieprawidłowy. Zostało {{count}} prób.",
+      "invalidCodeLeft_other": "Kod jest nieprawidłowy. Zostało {{count}} prób.",
+      "codeExpired": "Kod wygasł. Wyślij nowy.",
+      "tooManyAttempts": "Za dużo błędnych prób. Wyślij nowy kod.",
+      "noPendingCode": "Ten kod już nie działa. Wyślij nowy.",
+      "universityChanged": "Zmieniła się uczelnia. Wyślij nowy kod.",
+      "mailFailed": "Nie udało się wysłać e-maila. Spróbuj za chwilę.",
+      "network": "Brak połączenia. Sprawdź internet.",
+      "generic": "Coś poszło nie tak. Spróbuj jeszcze raz."
+    }
   }
 }

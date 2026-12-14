@@ -45,7 +45,8 @@ export const persistOptions: PersistQueryClientProviderProps['persistOptions'] =
 
 /**
  * Wipes everything we keep about the signed-in user: in-memory query cache and its copy on disk.
- * Call on sign-out (stage 3 also adds the encrypted session store here).
+ * Called by `signOut()` in `features/auth/sessionStore.ts`; the encrypted session itself is removed
+ * by Supabase during sign-out.
  *
  * Safe against the throttled persister: it always writes the arguments of its latest call, and
  * `clear()` triggers a cache event, so any write still pending afterwards carries an empty cache.

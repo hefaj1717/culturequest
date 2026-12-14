@@ -16,3 +16,6 @@ export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { SearchField, type SearchFieldProps } from './SearchField';
 export { SectionHeader, type SectionHeaderProps } from './SectionHeader';
 export { SegmentedControl, type SegmentedControlProps } from './SegmentedControl';
+export { Checkbox, type CheckboxProps } from './Checkbox';
+export { TextField, type TextFieldProps } from './TextField';
+export { FormTextField, type FormTextFieldProps } from './FormTextField';

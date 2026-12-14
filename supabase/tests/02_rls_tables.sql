@@ -27,7 +27,7 @@ create function pg_temp.login(p_key text) returns void language sql as $$
     json_build_object('sub', (select id from fx where k = p_key), 'role', 'authenticated')::text, true);
 $$;
 
-select plan(103);
+select plan(104);
 
 -- Fixtures (as postgres)
 select pg_temp.new_user('student', '{student}');
@@ -62,7 +62,7 @@ insert into public.rewards (id, organization_id, title, token_cost, status) valu
 insert into public.organization_follows values (pg_temp.id('student2'), pg_temp.id('org_a'), now());
 select private.award(pg_temp.id('student2'), 10, 1, 'pgtap:1', 'admin', null, 'test');
 
--- ------------------------------------------------------------------ anon: nothing at all (27)
+-- ------------------------------------------------------------------ anon: nothing at all (28)
 set local role anon;
 select throws_ok(format('select * from public.%I', t), '42501', null, 'anon cannot read ' || t)
 from unnest(array[
@@ -70,7 +70,8 @@ from unnest(array[
   'user_university_memberships', 'organizations', 'organization_members', 'venues', 'venue_secrets',
   'events', 'event_secrets', 'event_rsvps', 'check_ins', 'check_in_attempts', 'rate_limits', 'quests',
   'quest_stops', 'quest_stop_completions', 'quest_completions', 'rewards', 'reward_redemptions',
-  'xp_transactions', 'token_transactions', 'organization_follows', 'user_notifications', 'audit_log'
+  'xp_transactions', 'token_transactions', 'organization_follows', 'user_notifications', 'audit_log',
+  'student_email_verifications'
 ]) t;
 reset role;
 

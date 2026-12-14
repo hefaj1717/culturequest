@@ -137,8 +137,15 @@ Kontrast tekstu min. 4,5:1 (WCAG AA). Teksty skalują się do 130% bez łamania 
 - Sesja w aplikacji szyfrowana (klucz AES w `expo-secure-store`, wzorzec LargeSecureStore).
 - Klucze zewnętrzne (Google Places, push) tylko w Edge Functions. W aplikacji wolno mieć
   wyłącznie `EXPO_PUBLIC_SUPABASE_URL` i `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
-  Wyjątek: `EXPO_PUBLIC_SENTRY_DSN` – DSN Sentry jest publiczny z założenia i może być w aplikacji.
-  Bez DSN Sentry jest wyłączony. Token do wysyłania sourcemap (`SENTRY_AUTH_TOKEN`) tylko w sekretach EAS.
+  Wyjątki (publiczne z założenia): `EXPO_PUBLIC_SENTRY_DSN` (bez DSN Sentry jest wyłączony),
+  `EXPO_PUBLIC_TURNSTILE_SITE_KEY` (klucz witryny CAPTCHA; sekret Turnstile tylko w Supabase) oraz flagi
+  `EXPO_PUBLIC_AUTH_APPLE` / `EXPO_PUBLIC_AUTH_GOOGLE`. Token do wysyłania sourcemap (`SENTRY_AUTH_TOKEN`)
+  tylko w sekretach EAS.
+- Sesja w aplikacji: `apps/mobile/src/lib/secureStorage.ts` (LargeSecureStore). Klient Supabase tylko przez
+  `getSupabase()` z `lib/supabase.ts` i tylko w `features/*/api.ts`.
+- Kody 6-cyfrowe (potwierdzenie e-maila, reset hasła, e-mail studencki) zamiast linków – linki do Expo Go
+  psują się przy zmianie IP. Kod na e-mail studencki wydaje wyłącznie `service_role` (Edge Function
+  `student-email-code`); aplikacja nigdy go nie widzi.
 - Cache zapytań na dysku tylko dla kluczy z listy dozwolonych (`PERSISTED_QUERY_ROOTS` w
   `apps/mobile/src/lib/queryPersistence.ts`: events, quests, passport, profile, leaderboard).
   Nigdy kody odbioru nagród ani nic związanego z check-inem (blokuje to też filtr segmentów klucza).
@@ -172,10 +179,13 @@ supabase db reset                   # migracje + seed od zera
 supabase test db                    # testy pgTAP
 supabase gen types typescript --local > packages/db-types/src/database.ts   # po każdej migracji
 supabase functions serve places-search   # Edge Function lokalnie (sekrety: supabase/functions/.env)
-docker run --rm -v "$PWD/supabase/functions":/fns -w /fns denoland/deno:2.1.4 deno test places-search   # testy Deno
+docker run --rm -v "$PWD/supabase/functions":/fns -w /fns denoland/deno:2.1.4 deno test places-search student-email-code   # testy Deno
+open http://127.0.0.1:54324              # Mailpit: kody z maili (rejestracja, reset hasła, e-mail studencki)
 ```
 
 Uwagi:
+- Telefon łączy się z lokalnym Supabase przez IP komputera w sieci (`apps/mobile/.env`, wzór w `.env.example`).
+  Bez `.env` aplikacja startuje, a na ekranie logowania (tylko `__DEV__`) jest „Pomiń logowanie” – zakładki na mockach.
 - Pracujemy na **Expo Go**. Nowa zależność natywna musi być w Expo Go (sprawdź `expo install --check`);
   jeśli nie jest – zapytaj, zanim ją dodasz. Instrukcje testowania na telefonie podawaj dla Expo Go.
 - pnpm 12 blokuje skrypty instalacyjne zależności. Decyzje są w `pnpm-workspace.yaml` → `allowBuilds`.

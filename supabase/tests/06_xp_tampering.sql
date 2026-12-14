@@ -46,13 +46,10 @@ select throws_ok($$select private.hit_rate_limit('x', auth.uid(), 1)$$, '42501',
 select throws_ok($$insert into public.user_roles (user_id, role) values (auth.uid(), 'admin')$$, '42501', null, 'cannot grant self admin');
 select throws_ok($$select public.award_user_xp(100, 'x', 'x')$$, '42883', null, 'the legacy award_user_xp RPC does not exist');
 
-select is(public.set_my_university('pgtap-u', 'me@gmail.com') ->> 'error', 'email_domain_mismatch', 'university needs a matching email domain');
-reset role;
-insert into public.university_email_domains (university_id, domain) values ('pgtap-u', 'pgtap.edu.pl');
-set local role authenticated;
-select is(public.set_my_university('pgtap-u', 'Me@Student.Pgtap.edu.pl') ->> 'status', 'pending', 'membership starts as pending');
+select is(public.set_my_university('pgtap-u') ->> 'status', 'pending', 'membership starts as pending');
 update public.user_university_memberships set status = 'verified', verified_at = now() where user_id = auth.uid();
 select is((select status::text from public.user_university_memberships where user_id = auth.uid()), 'pending', 'cannot verify own membership');
+select throws_ok($$select public.issue_student_email_code(auth.uid(), 'me@pgtap.edu.pl')$$, '42501', null, 'cannot mint own student e-mail code');
 
 select results_eq($$select xp, tokens from public.profiles where id = auth.uid()$$, $$values (0, 0)$$, 'xp and tokens unchanged');
 reset role;

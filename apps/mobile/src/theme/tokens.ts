@@ -155,6 +155,11 @@ export const sizes = {
   progressHeight: 4,
   /** Accent dot next to "Trwa" / "Live". */
   liveDot: 8,
+  checkbox: 24,
+  checkboxBorder: 1.5,
+  checkboxIcon: 16,
+  /** Cloudflare Turnstile shows a 300×65 box when it needs a click. */
+  captchaHeight: 72,
 } as const;
 
 /** Maximum text scale we design for; larger system settings are capped to keep layouts intact. */

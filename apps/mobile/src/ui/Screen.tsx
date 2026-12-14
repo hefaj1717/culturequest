@@ -35,6 +35,9 @@ export function Screen({
           style={styles.fill}
           contentContainerStyle={[padding, { paddingBottom: spacing.xxl }, contentContainerStyle]}
           contentInsetAdjustmentBehavior="automatic"
+          // Forms: a tap on a button works while the keyboard is open, and the field stays visible.
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
         >
           {children}
         </ScrollView>

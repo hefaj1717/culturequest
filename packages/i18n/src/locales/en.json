@@ -111,7 +111,8 @@
     "history": "Recent check-ins",
     "historyLine": "{{date}} · {{place}} · +{{xp}} XP",
     "historyEmpty": "Events you check in at will show up here.",
-    "xpUnit": "XP"
+    "xpUnit": "XP",
+    "signOut": "Sign out"
   },
   "sheet": {
     "dismissHint": "Swipe down or tap outside the sheet to close"
@@ -191,7 +192,8 @@
     "mockError": "Error",
     "mockSlow": "Slow loading",
     "sectionNavigation": "Headers, search, progress",
-    "sampleName": "Tomek Wiśniewski"
+    "sampleName": "Tomek Wiśniewski",
+    "sectionForms": "Forms"
   },
   "levels": {
     "1": "Newcomer",
@@ -199,5 +201,170 @@
     "3": "Explorer",
     "4": "Influencer",
     "5": "Legend"
+  },
+  "form": {
+    "show": "Show",
+    "hide": "Hide",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "validation": {
+    "emailRequired": "Enter your e-mail.",
+    "emailInvalid": "That doesn't look like an e-mail address.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "The password needs at least 10 characters.",
+    "passwordTooLong": "The password can have at most 72 characters.",
+    "codeInvalid": "The code has 6 digits.",
+    "firstNameRequired": "Enter your first name.",
+    "firstNameTooLong": "The name can have at most 50 characters.",
+    "ageRequired": "We can't create an account without this.",
+    "generic": "Check this field."
+  },
+  "welcome": {
+    "progress": "{{current}} of {{total}}",
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Let's go",
+    "places": {
+      "events": "Centre for the Meeting of Cultures",
+      "stamps": "Kraków Gate",
+      "rewards": "Old Town"
+    },
+    "slides": {
+      "events": {
+        "title": "Go to events",
+        "body": "Concerts, plays and exhibitions in Lublin – always know what's on today."
+      },
+      "stamps": {
+        "title": "Collect stamps",
+        "body": "Every visit adds a stamp to your passport and experience points."
+      },
+      "rewards": {
+        "title": "Get rewards in Lublin cafés",
+        "body": "Trade tokens for a coffee or a discount at our partners."
+      }
+    }
+  },
+  "auth": {
+    "captchaLabel": "Checking that you're not a bot",
+    "captchaFailed": "We couldn't check that you're not a bot.",
+    "continueWithGoogle": "Continue with Google",
+    "devBypass": "Skip sign-in (development mode)",
+    "fields": {
+      "email": "E-mail",
+      "password": "Password",
+      "newPassword": "Password",
+      "passwordHint": "At least 10 characters.",
+      "code": "Code from the e-mail"
+    },
+    "signIn": {
+      "title": "Sign in",
+      "lead": "Your stamps and tokens are waiting.",
+      "forgot": "I forgot my password",
+      "submit": "Sign in",
+      "noAccount": "New to CultureQuest?",
+      "createAccount": "Create an account"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "lead": "E-mail and password, then just your name.",
+      "age": "I am 16 or older",
+      "submit": "Next",
+      "haveAccount": "I already have an account"
+    },
+    "verify": {
+      "title": "Check your inbox",
+      "lead": "We sent a 6-digit code to {{email}}. Enter it here.",
+      "submit": "Confirm",
+      "resend": "Send the code again",
+      "resent": "We sent a new code."
+    },
+    "forgot": {
+      "title": "New password",
+      "lead": "Enter your account's e-mail. We'll send a code to set a new password.",
+      "submit": "Send code"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "lead": "If the account {{email}} exists, the code is already in the inbox.",
+      "submit": "Save password"
+    },
+    "errors": {
+      "invalidCredentials": "Wrong e-mail or password.",
+      "emailNotConfirmed": "Confirm your e-mail with the code first.",
+      "userExists": "An account with this e-mail already exists. Sign in.",
+      "weakPassword": "This password is too weak. Choose a longer one.",
+      "captcha": "The check didn't pass. Try again.",
+      "rateLimited": "Too many tries. Wait a moment.",
+      "codeInvalid": "The code is wrong or has expired.",
+      "samePassword": "The new password must differ from the old one.",
+      "network": "No connection. Check your internet.",
+      "notConfigured": "The app isn't connected to a server (missing configuration).",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "onboarding": {
+    "next": "Next",
+    "age": {
+      "title": "One more thing",
+      "lead": "CultureQuest is for people aged 16 and over."
+    },
+    "name": {
+      "title": "What's your name?",
+      "lead": "That's how we'll greet you.",
+      "label": "First name"
+    },
+    "location": {
+      "title": "Location",
+      "lead": "We only need it at check-in, to see that you're there. We'll ask then, not now."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "lead": "We'll tell you when something starts nearby or a reward is waiting. No spam.",
+      "enable": "Turn on notifications",
+      "later": "Not now"
+    }
+  },
+  "university": {
+    "title": "Where do you study?",
+    "lead": "Your points count towards your university's ranking.",
+    "search": "Search universities",
+    "noResults": "No university matches “{{query}}”.",
+    "noneInCity": "We don't have universities from your city yet.",
+    "notStudying": "I'm not a student",
+    "recognisedTitle": "We found your university",
+    "recognised": "{{name}} – we recognised it from your e-mail address.",
+    "studentEmail": {
+      "title": "Student e-mail",
+      "lead": "We'll send a code to it, so your points count in your university's ranking.",
+      "label": "University e-mail",
+      "hint": "For example jan.kowalski@umcs.pl",
+      "send": "Send code",
+      "skip": "Skip, I'll add it later"
+    },
+    "code": {
+      "title": "Check your university inbox",
+      "lead": "We sent the code to {{email}}. It's valid for 15 minutes.",
+      "submit": "Confirm",
+      "resend": "Send a new code",
+      "resent": "We sent a new code."
+    },
+    "errors": {
+      "emailDomainMismatch": "This address doesn't belong to the chosen university.",
+      "emailTaken": "Someone else has already confirmed this address.",
+      "alreadyVerified": "This address is already confirmed.",
+      "noUniversity": "Choose a university first.",
+      "rateLimited": "We've already sent 3 codes this hour. Try later.",
+      "invalidCode": "The code is wrong.",
+      "invalidCodeLeft_one": "The code is wrong. {{count}} try left.",
+      "invalidCodeLeft_other": "The code is wrong. {{count}} tries left.",
+      "codeExpired": "The code has expired. Send a new one.",
+      "tooManyAttempts": "Too many wrong tries. Send a new code.",
+      "noPendingCode": "This code no longer works. Send a new one.",
+      "universityChanged": "Your university changed. Send a new code.",
+      "mailFailed": "We couldn't send the e-mail. Try again in a moment.",
+      "network": "No connection. Check your internet.",
+      "generic": "Something went wrong. Try again."
+    }
   }
 }
