@@ -1,6 +1,6 @@
 // Deep imports keep the bundle to the icons we use (the package root pulls in ~1500 icons).
 import { CompassIcon } from 'phosphor-react-native/src/icons/Compass';
-import { FlagBannerIcon } from 'phosphor-react-native/src/icons/FlagBanner';
+import { FlagIcon } from 'phosphor-react-native/src/icons/Flag';
 import { HouseIcon } from 'phosphor-react-native/src/icons/House';
 import { UserIcon } from 'phosphor-react-native/src/icons/User';
 
@@ -11,7 +11,7 @@ export type TabName = 'home' | 'discover' | 'quests' | 'profile';
 const ICONS = {
   home: HouseIcon,
   discover: CompassIcon,
-  quests: FlagBannerIcon,
+  quests: FlagIcon,
   profile: UserIcon,
 } as const;
 

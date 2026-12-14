@@ -10,12 +10,14 @@ jest.mock('expo-router', () => ({ router: { navigate: jest.fn(), push: jest.fn()
 beforeEach(() => useMockApi.setState({ mode: 'data', latencyMs: 0 }));
 
 describe('DiscoverScreen', () => {
-  it('lists events grouped by day, live ones marked "Trwa"', async () => {
+  it('lists events grouped by day, live ones as "Trwa do 15:15 · place"', async () => {
     await renderWithProviders(<DiscoverScreen />);
     // "Dziś" is also a filter chip, so look for the day heading by its role.
     expect(await screen.findByText('Koncert muzyki klezmerskiej')).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Dziś' })).toBeOnTheScreen();
-    expect(screen.getAllByText('Trwa')).toHaveLength(2);
+    expect(screen.getAllByText(/^Trwa do \d{1,2}:\d{2} · \S/)).toHaveLength(2);
+    // Upcoming rows keep the same "[time] · [place]" shape.
+    expect(screen.getAllByText(/^\d{1,2}:\d{2} · \S/).length).toBeGreaterThan(0);
     expect(screen.getAllByText('Za darmo · +40 XP').length).toBeGreaterThan(0);
   });
 

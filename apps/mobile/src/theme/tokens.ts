@@ -60,7 +60,7 @@ export const colors: Record<ColorScheme, Palette> = {
     textMuted: '#7F8A90',
     primary: '#9DB4BF',
     onPrimary: '#17171C',
-    accent: '#E07A88',
+    accent: '#D46A79',
     onAccent: '#17171C',
     success: '#6FB8B5',
     gold: '#E4C36D',
@@ -149,6 +149,9 @@ export const sizes = {
   /** Square photo in list rows (Discover, Home). */
   thumbnail: 72,
   avatar: 64,
+  /** Passport stamp circle and its outline. */
+  stamp: 84,
+  stampBorder: 1.5,
   progressHeight: 4,
   /** Accent dot next to "Trwa" / "Live". */
   liveDot: 8,

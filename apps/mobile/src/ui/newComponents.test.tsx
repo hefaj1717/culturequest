@@ -3,7 +3,7 @@ import { BellIcon } from 'phosphor-react-native/src/icons/Bell';
 
 import { colors, sizes } from '@/theme/tokens';
 
-import { initials } from './Avatar';
+import { Avatar, initials } from './Avatar';
 import { Chip } from './Chip';
 import { IconButton } from './IconButton';
 import { LiveIndicator } from './LiveIndicator';
@@ -17,6 +17,19 @@ describe('initials', () => {
     expect(initials('Tomek Wiśniewski')).toBe('TW');
     expect(initials('  łucja  ')).toBe('Ł');
     expect(initials('Anna Maria Nowak')).toBe('AM');
+  });
+});
+
+describe('Avatar', () => {
+  it('is a 64 pt circle with a 1 px outline, so it reads on the light background', async () => {
+    await render(<Avatar name="Tomek Wiśniewski" />);
+    expect(screen.getByTestId('avatar', { includeHiddenElements: true })).toHaveStyle({
+      width: 64,
+      height: 64,
+      borderWidth: sizes.hairline,
+      borderColor: colors.light.border,
+    });
+    expect(screen.getByText('TW', { includeHiddenElements: true })).toBeTruthy();
   });
 });
 

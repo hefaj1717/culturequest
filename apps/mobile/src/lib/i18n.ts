@@ -1,6 +1,7 @@
 import {
   defaultLanguage,
   defaultNamespace,
+  installPluralRules,
   isSupportedLanguage,
   resources,
   type Language,
@@ -14,6 +15,9 @@ export function detectLanguage(): Language {
   const code = getLocales()[0]?.languageCode;
   return isSupportedLanguage(code) ? code : defaultLanguage;
 }
+
+// Hermes (Expo Go) has no Intl.PluralRules; without it "35 żetonów" becomes "35 żetonu".
+installPluralRules();
 
 void i18n.use(initReactI18next).init({
   resources,

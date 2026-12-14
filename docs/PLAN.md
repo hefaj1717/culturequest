@@ -118,7 +118,7 @@ Barwy zostają, zmieniają się odcienie. Szaroniebieski i morski są przyciemni
 | Tekst główny | #1E1E24 | 15,4:1 | #F4EEE6 | 15,5:1 | bez zmian |
 | Tekst drugorzędny | #5B6670 | 5,5:1 | #A9B4BA | 8,4:1 | #6B818C (3,9:1) |
 | Podstawowy (przyciski, linki) | #4F6874, biały tekst 5,9:1 | 5,5:1 | #9DB4BF, ciemny tekst 8,3:1 | 8,3:1 | #6B818C |
-| Akcent: na żywo, główna akcja | #A63446, biały tekst 6,6:1 | 6,2:1 | #E07A88 | 6,2:1 | bez zmian |
+| Akcent: na żywo, główna akcja | #A63446, biały tekst 6,6:1 | 6,2:1 | #D46A79, ciemny tekst 5,2:1 | 5,2:1 (na karcie 4,7:1) | bez zmian |
 | Sukces: zaliczone, odebrane | #2F7373 | 5,1:1 | #6FB8B5 | 7,8:1 | #3E8989 (3,9:1) |
 | Złoto (1. miejsce) | #8A6A2B | 4,7:1 | #E4C36D | — | #B8872E |
 | Brąz (3. miejsce) | #8C5A3A | 5,4:1 | #D4A47D | — | #A76E45 |

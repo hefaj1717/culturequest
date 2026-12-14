@@ -18,3 +18,10 @@ export const resources = {
 export function isSupportedLanguage(code: string | null | undefined): code is Language {
   return supportedLanguages.some((language) => language === code);
 }
+
+export {
+  installPluralRules,
+  pluralCategory,
+  SimplePluralRules,
+  type PluralCategory,
+} from './plural';

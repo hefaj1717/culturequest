@@ -143,6 +143,7 @@
       "later": "{{date}}, {{time}}"
     },
     "place": "{{when}} · {{place}}",
+    "liveUntil": "Trwa do {{time}}",
     "free": "Za darmo",
     "price": "{{price}} zł",
     "reward": "+{{xp}} XP",

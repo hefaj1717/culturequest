@@ -17,7 +17,7 @@ export interface ImageProps {
   /** Describes the photo for screen readers. Defaults to the place name. */
   accessibilityLabel?: string;
   aspectRatio?: number;
-  /** Small thumbnails: the fallback plate uses caption text and tighter padding. */
+  /** Small thumbnails (72 px rows): the fallback is a bare `surfaceAlt` tile, no text. */
   compact?: boolean;
   /** Applied to the frame (size, radius, margins). */
   style?: StyleProp<ViewStyle>;
@@ -62,15 +62,10 @@ export function Image({
           onError={() => setFailed(true)}
           style={StyleSheet.absoluteFill}
         />
-      ) : (
+      ) : compact ? null : (
         // Calm plate with the place name – never a repeated stock photo.
-        <View style={[styles.plate, { padding: compact ? spacing.xxs : spacing.md }]}>
-          <Text
-            variant={compact ? 'caption' : 'itemTitle'}
-            color="textSecondary"
-            align="center"
-            numberOfLines={3}
-          >
+        <View style={[styles.plate, { padding: spacing.md }]}>
+          <Text variant="itemTitle" color="textSecondary" align="center" numberOfLines={3}>
             {placeName}
           </Text>
         </View>
