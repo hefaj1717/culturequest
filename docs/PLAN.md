@@ -462,14 +462,15 @@ Odbiór: aplikacja instaluje się na iPhonie i Androidzie przez EAS. Zakładki d
 
 ### Etap 2. Backend od czysta (tydzień 3–4)
 
-- [ ] Nowy projekt Supabase (osobno: dev i produkcja)
-- [ ] Przejrzeć 61 starych migracji i złożyć jedną `0001_baseline.sql` z końcowym stanem tabel, polityk i funkcji
-- [ ] Każda funkcja SECURITY DEFINER: `search_path = ''`, sprawdzenie użytkownika i roli, `REVOKE` od anon
-- [ ] Nowy check-in z rotującym QR (HMAC, okna 30 s), limitem prób i zapisem odległości zamiast współrzędnych
-- [ ] Nowy odbiór nagrody z blokadą żetonów i kodem na 5 minut
-- [ ] Edge Function `places-search` jako pośrednik do Google Places
-- [ ] Testy pgTAP: każda tabela i rola, check-in (za daleko, za wcześnie, dwa razy, stary kod), nagroda (brak żetonów, dwa odbiory naraz)
-- [ ] Seed: 10 realnych miejsc w Lublinie, 15 wydarzeń z różnymi zdjęciami, 3 questy, 5 nagród, 5 uczelni z polskimi nazwami
+- [ ] Nowy projekt Supabase (osobno: dev i produkcja) – zakłada właściciel projektu, na razie tylko dev
+- [x] Przejrzeć 61 starych migracji i złożyć jedną `0001_baseline.sql` z końcowym stanem tabel, polityk i funkcji
+- [x] Każda funkcja SECURITY DEFINER: `search_path = ''`, sprawdzenie użytkownika i roli, `REVOKE` od anon
+- [x] Nowy check-in z rotującym QR (HMAC, okna 30 s), limitem prób i zapisem odległości zamiast współrzędnych
+- [x] Check-in w miejscu bez wydarzenia (`check_in_venue`) zaliczający punkty questów
+- [x] Nowy odbiór nagrody z blokadą żetonów i kodem na 5 minut
+- [x] Edge Function `places-search` jako pośrednik do Google Places
+- [x] Testy pgTAP: każda tabela i rola, check-in (za daleko, za wcześnie, dwa razy, stary kod), nagroda (brak żetonów, dwa odbiory naraz)
+- [x] Seed (zakres zmniejszony): 10 realnych miejsc w Lublinie, 8 wydarzeń, 1 quest, 2 nagrody, 3 uczelnie, konta testowe w każdej roli. Zdjęć jeszcze brak (plansze `surfaceAlt`), współrzędne przybliżone – sprawdzić przed testem w terenie
 
 Odbiór: `supabase db reset` buduje bazę od zera bez błędów. Wszystkie testy pgTAP przechodzą. Próba przyznania sobie XP z poziomu zwykłego użytkownika jest odrzucana.
 
@@ -515,6 +516,7 @@ Odbiór: przejście całego questu z 3 punktami w terenie. Postęp widoczny na g
 
 ### Etap 7. Nagrody, profil, ranking (tydzień 9)
 
+- [ ] Profil uczelni: ukryć sekcję „historia podium” – od etapu 2 baza nie ma sezonów rankingu, więc nie ma dla niej danych
 - [ ] Lista i szczegóły nagród, odbiór z kodem QR i odliczaniem
 - [ ] Profil z blokiem postępu, paszportem, historią
 - [ ] Ranking uczelni (miesiąc / rok) i profil uczelni

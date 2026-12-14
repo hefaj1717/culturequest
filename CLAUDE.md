@@ -170,6 +170,9 @@ pnpm --filter mobile exec expo install <pakiet>   # dodawanie zależności zgodn
 supabase start                      # lokalny Supabase (Docker)
 supabase db reset                   # migracje + seed od zera
 supabase test db                    # testy pgTAP
+supabase gen types typescript --local > packages/db-types/src/database.ts   # po każdej migracji
+supabase functions serve places-search   # Edge Function lokalnie (sekrety: supabase/functions/.env)
+docker run --rm -v "$PWD/supabase/functions":/fns -w /fns denoland/deno:2.1.4 deno test places-search   # testy Deno
 ```
 
 Uwagi:
