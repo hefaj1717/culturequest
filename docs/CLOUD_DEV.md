@@ -69,6 +69,13 @@ dotyczą wyłączonych logowań Apple i Google – na razie je pomiń. Przenosi 
 hasło min. 10 znaków, szablony maili z kodem (`supabase/templates/`), CAPTCHA Turnstile, limity,
 wystawione schematy API.
 
+**Plan darmowy bez własnego SMTP:** Supabase odrzuca całą sekcję Auth błędem
+`entitlement_required` / `auth.email_templates` (zmiana szablonów maili wymaga własnego SMTP).
+Do czasu podłączenia SMTP (etap 3) na czas `config push` wykomentuj w `supabase/config.toml`
+sekcje `[auth.email.template.confirmation]` i `[auth.email.template.recovery]`, a po wysłaniu
+je przywróć (lokalny Supabase ich potrzebuje). Maile z chmury mają wtedy domyślną treść z linkiem
+zamiast kodu – na dev to nie przeszkadza, bo testujemy na gotowych kontach z kroku 7.
+
 Potem sprawdź w panelu:
 
 1. **Project Settings → Data API → Exposed schemas:** tylko `public` i `graphql_public`.
@@ -95,6 +102,14 @@ supabase secrets set GOOGLE_PLACES_API_KEY=<klucz>
 supabase secrets list
 ```
 
+`supabase secrets set` wysyła razem z kluczem także `MAILPIT_URL` z `[edge_runtime.secrets]` w
+`config.toml` (adres lokalnego Mailpita, w chmurze nieosiągalny). Usuń go po każdym `secrets set`,
+inaczej `student-email-code` zgłasza błąd wysyłki zamiast `mail_not_configured`:
+
+```
+supabase secrets unset MAILPIT_URL
+```
+
 Poczta: `student-email-code` w chmurze odpowiada `mail_not_configured`, dopóki nie wybierzemy
 dostawcy (etap 3). Wbudowany SMTP Supabase wysyła maile (np. kod przy rejestracji) **tylko do
 członków Twojej organizacji w Supabase** i ma niski limit na godzinę. Dlatego do testów służą
@@ -103,21 +118,27 @@ gotowe, potwierdzone konta z kroku 7.
 ## 7. Dane testowe (uczelnie, miejsca, 3 konta)
 
 Adres bazy weź z panelu: **Connect → Connection string → Session pooler** (port 5432, działa po
-IPv4). Wpisz go do zmiennej w terminalu, **bez zapisywania w pliku**:
+IPv4), **bez hasła** – hasło podajemy osobno w `PGPASSWORD`, więc znaki specjalne nie przeszkadzają.
+Wartości bierzemy ze schowka (`pbpaste`): nie trafiają do historii terminala ani do pliku.
 
 ```
-read -s CQ_DEV_DB_URL        # wklej: postgresql://postgres.<ref>:<hasło>@aws-…pooler.supabase.com:5432/postgres
-export CQ_DEV_DB_URL
-read -s CQ_TEST_PASSWORD     # hasło dla kont testowych: min. 10 znaków, inne niż lokalne
-export CQ_TEST_PASSWORD
+# skopiuj hasło do bazy (krok 1), potem:
+export PGPASSWORD="$(pbpaste)"
+# skopiuj hasło dla kont testowych (min. 10 znaków, inne niż lokalne), potem:
+export CQ_TEST_PASSWORD="$(pbpaste)"
+export CQ_DEV_DB_URL="postgresql://postgres.<ref>@aws-…pooler.supabase.com:5432/postgres"
+echo ${#PGPASSWORD} ${#CQ_TEST_PASSWORD}   # dwie liczby > 0, wartości się nie wyświetlają
 ```
 
 Uruchom skrypt (psql z kontenera, nie trzeba instalować):
 
 ```
-docker run --rm -i -e CQ_DEV_DB_URL -e CQ_TEST_PASSWORD postgres:17-alpine \
+docker run --rm -i -e CQ_DEV_DB_URL -e CQ_TEST_PASSWORD -e PGPASSWORD postgres:17-alpine \
   sh -c 'psql "$CQ_DEV_DB_URL"' < supabase/seeds/cloud_dev.sql
 ```
+
+`password authentication failed` = złe hasło do bazy. Nowe: **Project Settings → Database → Reset
+database password** (link i migracje zostają).
 
 Tworzy (i przy kolejnym uruchomieniu poprawia, niczego nie dubluje):
 
@@ -136,7 +157,7 @@ Hasło wszystkich trzech: to z `CQ_TEST_PASSWORD`. Zapisz je w menedżerze hase�
 Tym samym kontenerem, np. CSK na 3 godziny:
 
 ```
-docker run --rm -i -e CQ_DEV_DB_URL postgres:17-alpine \
+docker run --rm -i -e CQ_DEV_DB_URL -e PGPASSWORD postgres:17-alpine \
   sh -c 'psql "$CQ_DEV_DB_URL" -v venue=CSK -v hours=3' \
   < supabase/seeds/field_test_event.sql
 ```
@@ -146,13 +167,14 @@ wydarzenia i przypomni, żeby na ekranie z kodem wybrać **wydarzenie**, nie mie
 
 ## 9. Aplikacja na telefonie przeciw chmurze
 
-1. W panelu: **Project Settings → API Keys** – skopiuj URL projektu i klucz **anon**
-   (publiczny z założenia).
+1. W panelu: **Project Settings → API Keys** – skopiuj klucz **Publishable** (`sb_publishable_…`,
+   nowa nazwa klucza anon, publiczny z założenia). Nigdy **Secret** (`sb_secret_…`, odpowiednik
+   `service_role`). Stary klucz anon (JWT) jest w zakładce „Legacy API Keys” – też zadziała.
 2. Utwórz `apps/mobile/.env.cloud` (ignorowany przez git):
 
    ```
    EXPO_PUBLIC_SUPABASE_URL=https://<ref>.supabase.co
-   EXPO_PUBLIC_SUPABASE_ANON_KEY=<anon>
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=<sb_publishable_…>
    EXPO_PUBLIC_SENTRY_DSN=
    # Pusty = testowy klucz Turnstile (pasuje do testowego sekretu z kroku 5).
    EXPO_PUBLIC_TURNSTILE_SITE_KEY=
@@ -183,8 +205,12 @@ wydarzenia i przypomni, żeby na ekranie z kodem wybrać **wydarzenie**, nie mie
 
 1. Testy bazy na projekcie dev (każdy plik w transakcji wycofywanej na końcu, nic nie zostaje):
 
+   Jako `postgres` (jak lokalnie), nie `--linked`: przy `--linked` CLI loguje się rolą
+   `cli_login_postgres` bez dostępu do schematu `extensions` (pgTAP) i każdy plik kończy się
+   `function plan(integer) does not exist`. Hasło z `PGPASSWORD` (krok 7), zakodowane do adresu:
+
    ```
-   supabase test db --linked
+   supabase test db --db-url "postgresql://postgres.<ref>:$(python3 -c 'import os,urllib.parse;print(urllib.parse.quote(os.environ["PGPASSWORD"],safe=""))')@aws-…pooler.supabase.com:5432/postgres"
    ```
 
 2. Na telefonie (Expo Go, `env:cloud`): logowanie `student@culturequest.test` → Odkrywaj pokazuje
