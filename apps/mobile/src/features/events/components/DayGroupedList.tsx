@@ -1,6 +1,6 @@
 import { FlashList } from '@shopify/flash-list';
 import type { ReactElement } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useTheme } from '@/theme';
 import { Text } from '@/ui';
@@ -32,11 +32,26 @@ interface DayGroupedListProps {
   onOpen: (event: EventListItem) => void;
   /** Shown instead of rows when there are none (empty or filtered-out state). */
   emptyComponent: ReactElement;
+  /** Next page: called near the end of the list. */
+  onEndReached?: () => void;
+  /** Skeleton rows while the next page loads, or a retry after it failed. */
+  footer?: ReactElement | null;
+  refreshing?: boolean;
+  onRefresh?: () => void;
 }
 
 /** "Dziś", "Jutro", "Sobota 12 grudnia" – each followed by its events. */
-export function DayGroupedList({ sections, now, onOpen, emptyComponent }: DayGroupedListProps) {
-  const { spacing } = useTheme();
+export function DayGroupedList({
+  sections,
+  now,
+  onOpen,
+  emptyComponent,
+  onEndReached,
+  footer,
+  refreshing = false,
+  onRefresh,
+}: DayGroupedListProps) {
+  const { spacing, colors } = useTheme();
   const labels = useEventLabels();
   const rows = toRows(sections, (date) => labels.dayHeading(date, now));
 
@@ -47,6 +62,18 @@ export function DayGroupedList({ sections, now, onOpen, emptyComponent }: DayGro
       getItemType={(row) => row.type}
       keyboardDismissMode="on-drag"
       ListEmptyComponent={emptyComponent}
+      ListFooterComponent={footer ?? null}
+      onEndReached={onEndReached}
+      onEndReachedThreshold={0.5}
+      refreshControl={
+        onRefresh ? (
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.textSecondary}
+          />
+        ) : undefined
+      }
       contentContainerStyle={{ paddingHorizontal: spacing.screen, paddingBottom: spacing.xxl }}
       renderItem={({ item }) =>
         item.type === 'day' ? (
@@ -59,7 +86,7 @@ export function DayGroupedList({ sections, now, onOpen, emptyComponent }: DayGro
             now={now}
             variant="discover"
             divider={!item.last}
-            onPress={() => onOpen(item.event)}
+            onPress={onOpen}
           />
         )
       }

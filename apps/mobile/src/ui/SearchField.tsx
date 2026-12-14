@@ -3,7 +3,9 @@ import { XIcon } from 'phosphor-react-native/src/icons/X';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { maxFontSizeMultiplier, useTheme } from '@/theme';
+import { fieldMaxFontSizeMultiplier, useTheme } from '@/theme';
+
+import { fieldTextStyle, textFieldKinds } from './textFieldKinds';
 
 export interface SearchFieldProps {
   value: string;
@@ -20,7 +22,7 @@ export function SearchField({ value, onChangeText, placeholder }: SearchFieldPro
       style={[
         styles.row,
         {
-          minHeight: sizes.buttonHeight,
+          minHeight: sizes.fieldHeight,
           borderRadius: radius.field,
           borderWidth: sizes.hairline,
           borderColor: colors.border,
@@ -37,11 +39,14 @@ export function SearchField({ value, onChangeText, placeholder }: SearchFieldPro
         placeholder={placeholder}
         placeholderTextColor={colors.textMuted}
         accessibilityLabel={placeholder}
-        returnKeyType="search"
-        autoCorrect={false}
+        {...textFieldKinds.search}
         clearButtonMode="never"
-        maxFontSizeMultiplier={maxFontSizeMultiplier}
-        style={[styles.input, typography.body, { color: colors.text, paddingVertical: spacing.xs }]}
+        maxFontSizeMultiplier={fieldMaxFontSizeMultiplier}
+        style={[
+          styles.input,
+          fieldTextStyle(typography.body),
+          { color: colors.text, paddingVertical: spacing.sm },
+        ]}
       />
       {value ? (
         <Pressable
@@ -59,6 +64,7 @@ export function SearchField({ value, onChangeText, placeholder }: SearchFieldPro
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  input: { flex: 1 },
+  /** Fills the field's height; iOS and Android then centre the text natively. */
+  input: { flex: 1, alignSelf: 'stretch' },
   clear: { alignItems: 'center', justifyContent: 'center' },
 });

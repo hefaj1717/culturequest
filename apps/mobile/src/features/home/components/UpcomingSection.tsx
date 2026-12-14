@@ -39,7 +39,7 @@ export function UpcomingSection({ events, now, onOpen, onSeeAll }: UpcomingSecti
             event={event}
             now={now}
             variant="home"
-            onPress={() => onOpen(event)}
+            onPress={onOpen}
             divider={index < events.length - 1}
           />
         ))

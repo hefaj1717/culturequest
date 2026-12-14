@@ -23,7 +23,8 @@ export type ColorToken =
   | 'silver'
   | 'bronze'
   | 'danger'
-  | 'overlay';
+  | 'overlay'
+  | 'scrim';
 
 export type Palette = Record<ColorToken, string>;
 
@@ -49,6 +50,8 @@ export const colors: Record<ColorScheme, Palette> = {
     danger: '#B42318',
     /** Backdrop behind the bottom sheet and modals. */
     overlay: 'rgba(30, 30, 36, 0.4)',
+    /** Behind icon buttons that sit on a photo (back, share on event details). */
+    scrim: 'rgba(250, 246, 240, 0.88)',
   },
   dark: {
     background: '#17171C',
@@ -68,6 +71,7 @@ export const colors: Record<ColorScheme, Palette> = {
     bronze: '#D4A47D',
     danger: '#F97066',
     overlay: 'rgba(0, 0, 0, 0.6)',
+    scrim: 'rgba(23, 23, 28, 0.72)',
   },
 };
 
@@ -136,6 +140,8 @@ export const radius = {
 
 export const sizes = {
   buttonHeight: 48,
+  /** Text field: a little taller than a button, so descenders (ą, ę, g, j, y) never touch the edge. */
+  fieldHeight: 52,
   hitTarget: 44,
   iconTab: 22,
   iconButton: 20,
@@ -158,12 +164,16 @@ export const sizes = {
   checkbox: 24,
   checkboxBorder: 1.5,
   checkboxIcon: 16,
+  /** Event details photo: share of the screen height. */
+  heroFraction: 0.4,
   /** Cloudflare Turnstile shows a 300×65 box when it needs a click. */
   captchaHeight: 72,
 } as const;
 
 /** Maximum text scale we design for; larger system settings are capped to keep layouts intact. */
 export const maxFontSizeMultiplier = 1.3;
+/** Text fields may grow a bit further: what you type must stay readable. The field grows with it. */
+export const fieldMaxFontSizeMultiplier = 1.4;
 
 export const motion = {
   durationFast: 200,

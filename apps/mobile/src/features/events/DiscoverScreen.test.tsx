@@ -60,4 +60,15 @@ describe('DiscoverScreen', () => {
     await renderWithProviders(<DiscoverScreen />);
     expect(await screen.findByRole('button', { name: 'Spróbuj ponownie' })).toBeOnTheScreen();
   });
+
+  it('switches to the map: pins per venue, a venue opens its events', async () => {
+    await renderWithProviders(<DiscoverScreen />);
+    await screen.findByText('Studencki stand-up');
+    await fireEvent.press(screen.getByRole('tab', { name: 'Mapa' }));
+
+    expect(await screen.findByLabelText('Mapa wydarzeń w Lublinie')).toBeOnTheScreen();
+    const csk = await screen.findByRole('button', { name: 'Centrum Spotkań Kultur, 2 wydarzenia' });
+    await fireEvent.press(csk);
+    expect(await screen.findByText('Warsztaty sitodruku')).toBeOnTheScreen();
+  });
 });

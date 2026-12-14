@@ -10,18 +10,22 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAppGate } from '@/features/auth/useAppGate';
+import { OfflineBanner } from '@/features/shell/components/OfflineBanner';
+import { startNetworkSync, useIsOnline } from '@/lib/network';
 import { persistOptions, queryClient } from '@/lib/queryClient';
 import { initSentry, withSentry } from '@/lib/sentry';
 import { toNavigationTheme, useAppFonts, useTheme } from '@/theme';
-import { ErrorState, Screen } from '@/ui';
+import { ErrorState, Screen, ScreenBannerContext } from '@/ui';
 
 initSentry();
+startNetworkSync();
 void SplashScreen.preventAutoHideAsync();
 
 function RootLayout() {
   const theme = useTheme();
   const [fontsLoaded, fontError] = useAppFonts();
   const fontsReady = fontsLoaded || fontError !== null;
+  const online = useIsOnline();
 
   useEffect(() => {
     // Root view colour shows behind screens during transitions and keyboard animations.
@@ -36,7 +40,9 @@ function RootLayout() {
       <SafeAreaProvider>
         <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
           <ThemeProvider value={toNavigationTheme(theme)}>
-            <GatedStack />
+            <ScreenBannerContext.Provider value={online ? null : <OfflineBanner />}>
+              <GatedStack />
+            </ScreenBannerContext.Provider>
           </ThemeProvider>
         </PersistQueryClientProvider>
       </SafeAreaProvider>
@@ -80,6 +86,7 @@ function GatedStack() {
       </Stack.Protected>
       <Stack.Protected guard={area === 'app'}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="event/[id]" />
         <Stack.Screen name="dev/ui" />
       </Stack.Protected>
       <Stack.Screen name="auth/callback" />

@@ -3,6 +3,7 @@ import { Screen } from '@/ui';
 import { ButtonSamples } from './components/ButtonSamples';
 import { CardSamples } from './components/CardSamples';
 import { ChipSamples } from './components/ChipSamples';
+import { FieldKindSamples } from './components/FieldKindSamples';
 import { FormSamples } from './components/FormSamples';
 import { ImageSamples } from './components/ImageSamples';
 import { MockModeSwitcher } from './components/MockModeSwitcher';
@@ -18,6 +19,7 @@ export function ComponentGallery() {
     <Screen scroll edges={['bottom']}>
       <ThemeSwitcher />
       <MockModeSwitcher />
+      <FieldKindSamples />
       <TextSamples />
       <ButtonSamples />
       <ChipSamples />

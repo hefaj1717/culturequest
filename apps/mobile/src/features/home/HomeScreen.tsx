@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { EventRowSkeleton } from '@/features/events/components/EventRowSkeleton';
-import { useEvents } from '@/features/events/hooks';
-import { selectHomeEvents } from '@/features/events/logic';
+import { flattenPages, useEventList } from '@/features/events/hooks';
+import { homeSearchParams, selectHomeEvents } from '@/features/events/logic';
+import { useOpenEvent } from '@/features/events/useOpenEvent';
 import { useUnreadNotificationsCount } from '@/features/notifications/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { notBuiltYet } from '@/features/shell/notBuiltYet';
+import { useMockData } from '@/lib/mockApi';
 import { useNow } from '@/lib/useNow';
 import { useTheme } from '@/theme';
 import { ErrorState, Screen, Skeleton } from '@/ui';
@@ -23,10 +25,13 @@ export function HomeScreen() {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const now = useNow();
-  const events = useEvents();
+  const open = useOpenEvent();
+  const events = useEventList(homeSearchParams(now));
   const profile = useMyProfile();
   const unread = useUnreadNotificationsCount();
-  const { live, upcoming } = selectHomeEvents(events.data ?? [], now);
+  // Quests (stage 6) and the ranking (stage 7) are mocks so far: dev bypass only.
+  const showMockSections = useMockData();
+  const { live, upcoming } = selectHomeEvents(flattenPages(events.data), now);
   const firstName = profile.isPending ? undefined : (profile.data?.firstName ?? null);
   const seeAll = () => router.navigate('/discover');
 
@@ -49,17 +54,22 @@ export function HomeScreen() {
               <EventRowSkeleton lines={1} />
             </View>
           </View>
-        ) : events.isError ? (
+        ) : events.isError && !events.data ? (
           <ErrorState onRetry={() => void events.refetch()} retrying={events.isFetching} />
         ) : (
           <>
-            <LiveNowSection events={live} onOpen={notBuiltYet} onCheckIn={notBuiltYet} />
-            <UpcomingSection events={upcoming} now={now} onOpen={notBuiltYet} onSeeAll={seeAll} />
+            {/* The scanner arrives in stage 5. */}
+            <LiveNowSection events={live} onOpen={open} onCheckIn={notBuiltYet} />
+            <UpcomingSection events={upcoming} now={now} onOpen={open} onSeeAll={seeAll} />
           </>
         )}
 
-        <QuestSection onOpen={notBuiltYet} />
-        <RankingSection onSeeAll={notBuiltYet} />
+        {showMockSections ? (
+          <>
+            <QuestSection onOpen={notBuiltYet} />
+            <RankingSection onSeeAll={notBuiltYet} />
+          </>
+        ) : null}
       </View>
     </Screen>
   );

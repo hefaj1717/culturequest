@@ -19,21 +19,21 @@ export function FormSamples() {
         label={t('auth.fields.email')}
         value={email}
         onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
+        kind="email"
       />
       <TextField
         label={t('auth.fields.newPassword')}
         hint={t('auth.fields.passwordHint')}
         value={password}
         onChangeText={setPassword}
-        password
+        kind="newPassword"
       />
-      <TextField label={t('auth.fields.code')} value={code} onChangeText={setCode} code />
+      <TextField label={t('auth.fields.code')} value={code} onChangeText={setCode} kind="otp" />
       <TextField
         label={t('auth.fields.email')}
         value="ola@"
         onChangeText={() => undefined}
+        kind="email"
         error={t('validation.emailInvalid')}
       />
       <Checkbox label={t('auth.signUp.age')} checked={checked} onChange={setChecked} />

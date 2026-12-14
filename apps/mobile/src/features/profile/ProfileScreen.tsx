@@ -7,6 +7,7 @@ import { PassportGrid } from '@/features/passport/components/PassportGrid';
 import { VisitHistory } from '@/features/passport/components/VisitHistory';
 import { RewardsSection } from '@/features/rewards/components/RewardsSection';
 import { notBuiltYet } from '@/features/shell/notBuiltYet';
+import { useMockData } from '@/lib/mockApi';
 import { useTheme } from '@/theme';
 import { Button, ErrorState, Screen, Skeleton } from '@/ui';
 
@@ -32,6 +33,8 @@ export function ProfileScreen() {
   const signOut = useSignOut();
   const { spacing } = useTheme();
   const profile = useMyProfile();
+  // Rewards come from Supabase in stage 7; until then only the dev bypass shows the mock.
+  const showRewards = useMockData();
 
   return (
     <Screen scroll contentContainerStyle={{ paddingTop: spacing.md }}>
@@ -46,7 +49,9 @@ export function ProfileScreen() {
             <ProgressBlock profile={profile.data} />
           </View>
           <PassportGrid />
-          <RewardsSection tokens={profile.data.tokens} onOpen={notBuiltYet} />
+          {showRewards ? (
+            <RewardsSection tokens={profile.data.tokensAvailable} onOpen={notBuiltYet} />
+          ) : null}
           <VisitHistory />
         </View>
       )}

@@ -1376,6 +1376,35 @@ export type Database = {
       complete_onboarding: { Args: never; Returns: Json }
       confirm_age: { Args: never; Returns: Json }
       consume_places_search_quota: { Args: never; Returns: boolean }
+      get_event: {
+        Args: { p_event_id: string }
+        Returns: {
+          category: Database["public"]["Enums"]["event_category"]
+          description: string
+          ends_at: string
+          going_count: number
+          has_checked_in: boolean
+          id: string
+          image_blurhash: string
+          image_url: string
+          is_free: boolean
+          is_going: boolean
+          languages: string[]
+          organization_id: string
+          organization_name: string
+          price_pln: number
+          starts_at: string
+          title: string
+          token_reward: number
+          venue_address: string
+          venue_id: string
+          venue_latitude: number
+          venue_longitude: number
+          venue_name: string
+          venue_short_name: string
+          xp_reward: number
+        }[]
+      }
       get_event_qr_payload: { Args: { p_event_id: string }; Returns: Json }
       get_my_profile: {
         Args: never
@@ -1427,6 +1456,43 @@ export type Database = {
       }
       redeem_reward_confirm: { Args: { p_code: string }; Returns: Json }
       redeem_reward_start: { Args: { p_reward_id: string }; Returns: Json }
+      search_events: {
+        Args: {
+          p_after_id?: string
+          p_after_starts_at?: string
+          p_categories?: Database["public"]["Enums"]["event_category"][]
+          p_free_only?: boolean
+          p_from?: string
+          p_language?: string
+          p_limit?: number
+          p_query?: string
+          p_to?: string
+        }
+        Returns: {
+          category: Database["public"]["Enums"]["event_category"]
+          ends_at: string
+          going_count: number
+          id: string
+          image_blurhash: string
+          image_url: string
+          is_free: boolean
+          is_going: boolean
+          languages: string[]
+          organization_id: string
+          organization_name: string
+          price_pln: number
+          starts_at: string
+          title: string
+          token_reward: number
+          venue_address: string
+          venue_id: string
+          venue_latitude: number
+          venue_longitude: number
+          venue_name: string
+          venue_short_name: string
+          xp_reward: number
+        }[]
+      }
       set_my_university: { Args: { p_university_id: string }; Returns: Json }
       university_ranking: {
         Args: { p_period: string }

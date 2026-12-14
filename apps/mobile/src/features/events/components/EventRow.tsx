@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ListItem, LiveDot } from '@/ui';
@@ -10,13 +11,20 @@ import { EventThumbnail } from './EventThumbnail';
 interface EventRowProps {
   event: EventListItem;
   now: Date;
-  onPress: () => void;
+  onPress: (event: EventListItem) => void;
   /** Discover shows the price and XP line and the time only; Home shows the relative day. */
   variant: 'discover' | 'home';
   divider?: boolean;
 }
 
-export function EventRow({ event, now, onPress, variant, divider = true }: EventRowProps) {
+/** Memoized: list rows re-render only when their event, the minute or the handler changes. */
+export const EventRow = memo(function EventRow({
+  event,
+  now,
+  onPress,
+  variant,
+  divider = true,
+}: EventRowProps) {
   const { t } = useTranslation();
   const labels = useEventLabels();
   const live = isLive(event, now);
@@ -37,8 +45,8 @@ export function EventRow({ event, now, onPress, variant, divider = true }: Event
       meta={meta}
       accessibilityLabel={[event.title, subtitle, meta].filter(Boolean).join(', ')}
       leading={<EventThumbnail event={event} />}
-      onPress={onPress}
+      onPress={() => onPress(event)}
       divider={divider}
     />
   );
-}
+});

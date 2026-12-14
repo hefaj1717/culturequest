@@ -47,22 +47,12 @@ export function SignInScreen() {
 
   return (
     <AuthLayout title={t('auth.signIn.title')} lead={t('auth.signIn.lead')}>
-      <FormTextField
-        control={control}
-        name="email"
-        label={t('auth.fields.email')}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        autoComplete="email"
-        textContentType="emailAddress"
-      />
+      <FormTextField control={control} name="email" label={t('auth.fields.email')} kind="email" />
       <FormTextField
         control={control}
         name="password"
-        password
+        kind="password"
         label={t('auth.fields.password')}
-        autoComplete="current-password"
-        textContentType="password"
         onSubmitEditing={submit}
       />
       <Button

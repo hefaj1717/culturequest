@@ -11,7 +11,8 @@
     "clearSearch": "Wyczyść wyszukiwanie",
     "notBuiltTitle": "Jeszcze nie gotowe",
     "notBuiltBody": "Ten ekran powstanie w jednym z kolejnych etapów.",
-    "ok": "OK"
+    "ok": "OK",
+    "offline": "Brak połączenia. Widzisz ostatnio pobrane dane."
   },
   "tabs": {
     "home": "Główna",
@@ -73,10 +74,16 @@
     "filterCategories": "Kategorie",
     "filterCategoriesCount": "Kategorie: {{count}}",
     "categoriesTitle": "Kategorie",
-    "showResults_one": "Pokaż {{count}} wydarzenie",
-    "showResults_few": "Pokaż {{count}} wydarzenia",
-    "showResults_many": "Pokaż {{count}} wydarzeń",
-    "showResults_other": "Pokaż {{count}} wydarzenia"
+    "showResults": "Pokaż wydarzenia",
+    "mapLabel": "Mapa wydarzeń w Lublinie",
+    "pinLabel_one": "{{place}}, {{count}} wydarzenie",
+    "pinLabel_few": "{{place}}, {{count}} wydarzenia",
+    "pinLabel_many": "{{place}}, {{count}} wydarzeń",
+    "pinLabel_other": "{{place}}, {{count}} wydarzenia",
+    "clusterLabel_one": "{{count}} miejsce. Dotknij, żeby przybliżyć",
+    "clusterLabel_few": "{{count}} miejsca blisko siebie. Dotknij, żeby przybliżyć",
+    "clusterLabel_many": "{{count}} miejsc blisko siebie. Dotknij, żeby przybliżyć",
+    "clusterLabel_other": "{{count}} miejsca blisko siebie. Dotknij, żeby przybliżyć"
   },
   "quests": {
     "title": "Questy",
@@ -160,6 +167,38 @@
       "film": "Film",
       "walk": "Spacery",
       "workshop": "Warsztaty"
+    },
+    "details": {
+      "share": "Udostępnij",
+      "shareMessage": "{{title}} – {{when}}, {{place}}. Znalezione w CultureQuest.",
+      "organizerLabel": "Organizator: {{name}}",
+      "dateSameDay": "{{day}}, {{start}}–{{end}}",
+      "dateMultiDay": "{{startDay}}, {{start}} – {{endDay}}, {{end}}",
+      "directionsLabel": "{{place}}. Otwiera nawigację",
+      "free": "Wstęp wolny",
+      "price": "Bilety: {{price}} zł",
+      "languages": "Po {{list}}",
+      "listAnd": "{{items}} i {{last}}",
+      "languageNames": {
+        "pl": "polsku",
+        "en": "angielsku",
+        "uk": "ukraińsku",
+        "de": "niemiecku",
+        "fr": "francusku",
+        "es": "hiszpańsku"
+      },
+      "reward": "{{xp}} XP i pieczątka do paszportu",
+      "showMore": "Pokaż więcej",
+      "showLess": "Zwiń",
+      "nobodyYet": "Jeszcze nikt się nie zapisał. Możesz być pierwszą osobą.",
+      "going": "Wybieram się",
+      "goingOn": "Wybierasz się",
+      "goingOnHint": "Dotknij, żeby odwołać",
+      "goingFailed": "Nie udało się zapisać. Spróbuj jeszcze raz.",
+      "checkIn": "Zrób check-in",
+      "checkedIn": "Byliście tu · +{{xp}} XP",
+      "ended": "To wydarzenie już się skończyło",
+      "notFound": "Tego wydarzenia już nie ma. Mogło zostać odwołane."
     }
   },
   "dev": {
@@ -211,7 +250,14 @@
     "mockSlow": "Wolne ładowanie",
     "sectionNavigation": "Nagłówki, wyszukiwarka, postęp",
     "sampleName": "Tomek Wiśniewski",
-    "sectionForms": "Formularze"
+    "sectionForms": "Formularze",
+    "sectionFieldKinds": "Pola tekstowe: wszystkie rodzaje",
+    "fieldText": "Zwykły tekst",
+    "fieldSampleText": "Zażółć gęślą jaźń, gąbka, Jagoda",
+    "fieldSampleEmail": "jagoda.gesla@umcs.edu.pl",
+    "fieldSamplePassword": "Gęślą jaźń, gąbka 2026",
+    "fieldSampleName": "Jagoda",
+    "fieldSampleSearch": "gąbka, jazz, Józefów"
   },
   "levels": {
     "1": "Nowicjusz",

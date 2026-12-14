@@ -40,7 +40,7 @@ export function ProgressBlock({ profile }: { profile: MyProfile }) {
                 })}
           </Text>
           <Text variant="secondary" align="right" style={styles.cell}>
-            {t('profile.tokens', { count: profile.tokens })}
+            {t('profile.tokens', { count: profile.tokensAvailable })}
           </Text>
         </View>
       </View>

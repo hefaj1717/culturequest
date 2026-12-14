@@ -40,10 +40,7 @@ export function ForgotPasswordScreen({ initialEmail }: { initialEmail: string })
         control={control}
         name="email"
         label={t('auth.fields.email')}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        autoComplete="email"
-        textContentType="emailAddress"
+        kind="email"
         onSubmitEditing={submit}
       />
       <Captcha resetKey={captcha.resetKey} onToken={captcha.onToken} />

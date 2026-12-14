@@ -3,13 +3,16 @@
  *   jest.mock('@/lib/supabase', () => require('../../../test/supabaseMock').supabaseModule);
  * then set results on `mockSupabase.*` (all jest.fn) per test.
  */
-type Result = { data: unknown; error: unknown };
+type Result = { data: unknown; error: unknown; count?: number | null };
 
 interface TableQuery extends PromiseLike<Result> {
   select: () => TableQuery;
   order: () => TableQuery;
   eq: () => TableQuery;
   is: () => TableQuery;
+  limit: () => TableQuery;
+  insert: () => TableQuery;
+  delete: () => TableQuery;
   update: () => TableQuery;
   single: () => TableQuery;
 }
@@ -20,6 +23,9 @@ function tableQuery(result: () => Result): TableQuery {
     order: () => query,
     eq: () => query,
     is: () => query,
+    limit: () => query,
+    insert: () => query,
+    delete: () => query,
     update: () => query,
     single: () => query,
     then: (resolve, reject) => Promise.resolve(result()).then(resolve, reject),

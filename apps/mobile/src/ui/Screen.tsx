@@ -5,6 +5,8 @@ import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/theme';
 
+import { useScreenBanner } from './ScreenBanner';
+
 export interface ScreenProps {
   children: ReactNode;
   /** Wrap content in a ScrollView. Lists should pass `false` and use FlashList instead. */
@@ -25,11 +27,14 @@ export function Screen({
 }: ScreenProps) {
   const { colors, spacing, scheme } = useTheme();
   const padding: ViewStyle = padded ? { paddingHorizontal: spacing.screen } : {};
+  const banner = useScreenBanner();
 
   return (
     <SafeAreaView edges={edges} style={[styles.fill, { backgroundColor: colors.background }]}>
       {/* Dark icons on the light background, light icons on the dark one. */}
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      {/* Full-bleed screens (photo under the status bar) place the banner themselves. */}
+      {edges.includes('top') ? banner : null}
       {scroll ? (
         <ScrollView
           style={styles.fill}

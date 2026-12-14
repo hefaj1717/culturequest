@@ -37,23 +37,13 @@ export function SignUpScreen() {
 
   return (
     <AuthLayout title={t('auth.signUp.title')} lead={t('auth.signUp.lead')}>
-      <FormTextField
-        control={control}
-        name="email"
-        label={t('auth.fields.email')}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        autoComplete="email"
-        textContentType="emailAddress"
-      />
+      <FormTextField control={control} name="email" label={t('auth.fields.email')} kind="email" />
       <FormTextField
         control={control}
         name="password"
-        password
+        kind="newPassword"
         label={t('auth.fields.newPassword')}
         hint={t('auth.fields.passwordHint')}
-        autoComplete="new-password"
-        textContentType="newPassword"
       />
       <Controller
         control={control}
