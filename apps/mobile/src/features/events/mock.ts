@@ -1,16 +1,72 @@
-import type { EventRow } from './api';
-import type { Organizer, Venue } from './types';
+import type { EventDetailsRow } from './api';
 
 const HOUR = 60 * 60 * 1000;
 
+interface MockVenue {
+  id: string;
+  name: string;
+  short_name: string;
+  address: string | null;
+  /** Approximate, good enough for the map in development. */
+  latitude: number;
+  longitude: number;
+}
+
+interface MockOrganizer {
+  id: string;
+  name: string;
+}
+
 const venues = {
-  csk: { id: 'venue-csk', name: 'Centrum Spotkań Kultur', address: 'Plac Teatralny 1' },
-  teatrNN: { id: 'venue-teatr-nn', name: 'Teatr NN', address: 'ul. Grodzka 21' },
-  zamek: { id: 'venue-zamek', name: 'Zamek Lubelski', address: 'ul. Zamkowa 9' },
-  labirynt: { id: 'venue-labirynt', name: 'Galeria Labirynt', address: 'ul. Popiełuszki 5' },
-  chatka: { id: 'venue-chatka', name: 'Chatka Żaka', address: 'ul. Radziszewskiego 16' },
-  graffiti: { id: 'venue-graffiti', name: 'Klub Studencki Graffiti', address: null },
-} satisfies Record<string, Venue>;
+  csk: {
+    id: 'venue-csk',
+    name: 'Centrum Spotkań Kultur',
+    short_name: 'CSK',
+    address: 'Plac Teatralny 1',
+    latitude: 51.2468,
+    longitude: 22.5525,
+  },
+  teatrNN: {
+    id: 'venue-teatr-nn',
+    name: 'Teatr NN',
+    short_name: 'Teatr NN',
+    address: 'ul. Grodzka 21',
+    latitude: 51.2497,
+    longitude: 22.5704,
+  },
+  zamek: {
+    id: 'venue-zamek',
+    name: 'Zamek Lubelski',
+    short_name: 'Zamek',
+    address: 'ul. Zamkowa 9',
+    latitude: 51.2508,
+    longitude: 22.5726,
+  },
+  labirynt: {
+    id: 'venue-labirynt',
+    name: 'Galeria Labirynt',
+    short_name: 'Labirynt',
+    address: 'ul. Popiełuszki 5',
+    latitude: 51.2381,
+    longitude: 22.5458,
+  },
+  chatka: {
+    id: 'venue-chatka',
+    name: 'Chatka Żaka',
+    short_name: 'Chatka Żaka',
+    address: 'ul. Radziszewskiego 16',
+    latitude: 51.2459,
+    longitude: 22.542,
+  },
+  graffiti: {
+    id: 'venue-graffiti',
+    name: 'Klub Studencki Graffiti',
+    short_name: 'Graffiti',
+    address: null,
+    latitude: 51.2443,
+    longitude: 22.541,
+  },
+} satisfies Record<string, MockVenue>;
 
 const organizers = {
   csk: { id: 'org-csk', name: 'Centrum Spotkań Kultur' },
@@ -19,7 +75,7 @@ const organizers = {
   labirynt: { id: 'org-labirynt', name: 'Galeria Labirynt' },
   chatka: { id: 'org-chatka', name: 'ACK UMCS Chatka Żaka' },
   graffiti: { id: 'org-graffiti', name: 'Klub Studencki Graffiti' },
-} satisfies Record<string, Organizer>;
+} satisfies Record<string, MockOrganizer>;
 
 /** Round to a quarter hour so mock times read like real ones (19:00, 19:15). */
 function at(now: Date, hoursFromNow: number): string {
@@ -29,16 +85,30 @@ function at(now: Date, hoursFromNow: number): string {
   ).toISOString();
 }
 
-type Draft = Omit<EventRow, 'starts_at' | 'ends_at' | 'image_url' | 'image_blurhash'> & {
+interface Draft {
+  id: string;
+  title: string;
+  category: EventDetailsRow['category'];
   startsIn: number;
   durationHours: number;
-};
+  is_free: boolean;
+  price_pln: number | null;
+  languages: string[];
+  xp_reward: number;
+  going_count: number;
+  venue: MockVenue;
+  organizer: MockOrganizer;
+  description?: string;
+}
 
 const drafts: Draft[] = [
   {
     id: 'event-klezmer-csk',
     title: 'Koncert muzyki klezmerskiej',
     category: 'music',
+    description:
+      'Zespół z Lublina gra melodie, które przez wieki brzmiały na ulicach Starego Miasta. ' +
+      'Po koncercie krótka rozmowa o historii muzyki klezmerskiej w regionie.',
     startsIn: -1,
     durationHours: 2.5,
     is_free: false,
@@ -67,6 +137,9 @@ const drafts: Draft[] = [
     id: 'event-spacer-teatr-nn',
     title: 'Spacer: Lublin wielu kultur',
     category: 'walk',
+    description:
+      'Półtorej godziny pieszo od Bramy Grodzkiej przez Podzamcze. Przewodnik opowiada o ' +
+      'żydowskim, polskim i ruskim Lublinie. Zbiórka przy wejściu do Teatru NN.',
     startsIn: 2,
     durationHours: 1.5,
     is_free: true,
@@ -167,13 +240,25 @@ const drafts: Draft[] = [
  * Rows relative to `now`, so "Teraz" (two live events) and "Dziś" always have something
  * during development. Snake_case like the database; `api.ts` maps them to domain types.
  */
-export function buildMockEventRows(now: Date): EventRow[] {
-  return drafts.map(({ startsIn, durationHours, ...event }) => ({
+export function buildMockEventRows(now: Date): EventDetailsRow[] {
+  return drafts.map(({ startsIn, durationHours, venue, organizer, description, ...event }) => ({
     ...event,
+    description: description ?? null,
     starts_at: at(now, startsIn),
     ends_at: at(now, startsIn + durationHours),
+    token_reward: 5,
     // No photos yet – the UI shows the calm plate with the venue name.
     image_url: null,
     image_blurhash: null,
+    venue_id: venue.id,
+    venue_name: venue.name,
+    venue_short_name: venue.short_name,
+    venue_address: venue.address,
+    venue_latitude: venue.latitude,
+    venue_longitude: venue.longitude,
+    organization_id: organizer.id,
+    organization_name: organizer.name,
+    is_going: false,
+    has_checked_in: false,
   }));
 }

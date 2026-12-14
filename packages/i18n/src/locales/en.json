@@ -11,7 +11,8 @@
     "clearSearch": "Clear search",
     "notBuiltTitle": "Not ready yet",
     "notBuiltBody": "This screen is coming in a later stage.",
-    "ok": "OK"
+    "ok": "OK",
+    "offline": "No connection. You are seeing the last data we downloaded."
   },
   "tabs": {
     "home": "Home",
@@ -71,8 +72,12 @@
     "filterCategories": "Categories",
     "filterCategoriesCount": "Categories: {{count}}",
     "categoriesTitle": "Categories",
-    "showResults_one": "Show {{count}} event",
-    "showResults_other": "Show {{count}} events"
+    "showResults": "Show events",
+    "mapLabel": "Map of events in Lublin",
+    "pinLabel_one": "{{place}}, {{count}} event",
+    "pinLabel_other": "{{place}}, {{count}} events",
+    "clusterLabel_one": "{{count}} place. Tap to zoom in",
+    "clusterLabel_other": "{{count}} places close together. Tap to zoom in"
   },
   "quests": {
     "title": "Quests",
@@ -142,6 +147,38 @@
       "film": "Film",
       "walk": "Walks",
       "workshop": "Workshops"
+    },
+    "details": {
+      "share": "Share",
+      "shareMessage": "{{title}} – {{when}}, {{place}}. Found on CultureQuest.",
+      "organizerLabel": "Organiser: {{name}}",
+      "dateSameDay": "{{day}}, {{start}}–{{end}}",
+      "dateMultiDay": "{{startDay}}, {{start}} – {{endDay}}, {{end}}",
+      "directionsLabel": "{{place}}. Opens directions",
+      "free": "Free entry",
+      "price": "Tickets: PLN {{price}}",
+      "languages": "In {{list}}",
+      "listAnd": "{{items}} and {{last}}",
+      "languageNames": {
+        "pl": "Polish",
+        "en": "English",
+        "uk": "Ukrainian",
+        "de": "German",
+        "fr": "French",
+        "es": "Spanish"
+      },
+      "reward": "{{xp}} XP and a passport stamp",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "nobodyYet": "Nobody has signed up yet. You could be the first.",
+      "going": "I'm going",
+      "goingOn": "You're going",
+      "goingOnHint": "Tap to cancel",
+      "goingFailed": "Couldn't save that. Please try again.",
+      "checkIn": "Check in",
+      "checkedIn": "You were here · +{{xp}} XP",
+      "ended": "This event has ended",
+      "notFound": "This event is gone. It may have been cancelled."
     }
   },
   "dev": {

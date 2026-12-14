@@ -10,19 +10,11 @@ import { EVENT_CATEGORIES, type EventCategory } from '../types';
 interface CategorySheetProps {
   visible: boolean;
   selected: EventCategory[];
-  /** How many events the draft selection would show – updates the button as you tap. */
-  countFor: (categories: EventCategory[]) => number;
   onApply: (categories: EventCategory[]) => void;
   onClose: () => void;
 }
 
-export function CategorySheet({
-  visible,
-  selected,
-  countFor,
-  onApply,
-  onClose,
-}: CategorySheetProps) {
+export function CategorySheet({ visible, selected, onApply, onClose }: CategorySheetProps) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const [draft, setDraft] = useState<EventCategory[]>(selected);
@@ -58,7 +50,7 @@ export function CategorySheet({
         <Button
           variant="primary"
           fullWidth
-          label={t('discover.showResults', { count: countFor(draft) })}
+          label={t('discover.showResults')}
           onPress={() => onApply(draft)}
         />
       </View>

@@ -2,15 +2,19 @@ import { toEventListItem } from './api';
 import { buildMockEventRows } from './mock';
 import {
   activeFilterCount,
-  applyFilters,
+  filterEvents,
   groupByDay,
   HOME_UPCOMING_LIMIT,
+  homeSearchParams,
   isLive,
   matchesQuery,
   NO_FILTERS,
   normalizeForSearch,
   selectHomeEvents,
-  weekendDays,
+  toSearchParams,
+  todayRange,
+  weekendRange,
+  type EventFilters,
 } from './logic';
 import type { EventListItem } from './types';
 
@@ -117,15 +121,74 @@ describe('search', () => {
   });
 });
 
-describe('filters', () => {
+describe('toSearchParams', () => {
+  const local = (d: number, h = 0) => new Date(2026, 11, d, h).toISOString();
+
+  it('sends nothing to narrow by with no filters', () => {
+    expect(toSearchParams(NO_FILTERS, '  ', now)).toEqual({
+      query: '',
+      categories: [],
+      freeOnly: false,
+      language: null,
+      from: null,
+      to: null,
+      limit: 20,
+    });
+  });
+
+  it('"Dziś" is midnight to midnight, so the params stay the same all day', () => {
+    expect(todayRange(now)).toEqual({ from: new Date(2026, 11, 8), to: new Date(2026, 11, 9) });
+    const later = new Date(2026, 11, 8, 23, 59);
+    const today: EventFilters = { ...NO_FILTERS, when: 'today' };
+    expect(toSearchParams(today, '', later)).toEqual(toSearchParams(today, '', now));
+  });
+
+  it('"Ten weekend" is the coming Saturday and Sunday, or what is left of it', () => {
+    expect(weekendRange(now)).toEqual({ from: new Date(2026, 11, 12), to: new Date(2026, 11, 14) });
+    expect(weekendRange(new Date(2026, 11, 12, 9))).toEqual({
+      from: new Date(2026, 11, 12),
+      to: new Date(2026, 11, 14),
+    });
+    expect(weekendRange(new Date(2026, 11, 13, 9))).toEqual({
+      from: new Date(2026, 11, 13),
+      to: new Date(2026, 11, 14),
+    });
+  });
+
+  it('maps chips to server params; categories sorted so the cache key is stable', () => {
+    const filters: EventFilters = {
+      when: 'weekend',
+      free: true,
+      english: true,
+      categories: ['walk', 'film'],
+    };
+    expect(toSearchParams(filters, ' kino ', now)).toEqual({
+      query: 'kino',
+      categories: ['film', 'walk'],
+      freeOnly: true,
+      language: 'en',
+      from: local(12),
+      to: local(14),
+      limit: 20,
+    });
+  });
+
+  it('Home asks for today and tomorrow', () => {
+    expect(homeSearchParams(now).to).toBe(local(10));
+  });
+});
+
+describe('filterEvents (mock data only; real accounts filter on the server)', () => {
   const ids = (list: EventListItem[]) => list.map((item) => item.id);
+  const params = (filters: Partial<EventFilters>, query = '') =>
+    toSearchParams({ ...NO_FILTERS, ...filters }, query, now);
 
   it('returns everything with no filters', () => {
-    expect(applyFilters(events, NO_FILTERS, '', now)).toHaveLength(events.length);
+    expect(filterEvents(events, params({}), now)).toHaveLength(events.length);
   });
 
   it('"Dziś" keeps live and later-today events', () => {
-    expect(ids(applyFilters(events, { ...NO_FILTERS, when: 'today' }, '', now))).toEqual([
+    expect(ids(filterEvents(events, params({ when: 'today' }), now))).toEqual([
       'event-klezmer-csk',
       'event-fotografie-zamek',
       'event-spacer-teatr-nn',
@@ -133,27 +196,24 @@ describe('filters', () => {
     ]);
   });
 
-  it('"Ten weekend" is the coming Saturday and Sunday', () => {
-    expect(weekendDays(now)).toEqual(['2026-12-12', '2026-12-13']);
-    expect(weekendDays(new Date(2026, 11, 12, 9))).toEqual(['2026-12-12', '2026-12-13']);
-    expect(weekendDays(new Date(2026, 11, 13, 9))).toEqual(['2026-12-13']);
-    expect(ids(applyFilters(events, { ...NO_FILTERS, when: 'weekend' }, '', now))).toEqual([
+  it('"Ten weekend" keeps the weekend events', () => {
+    expect(ids(filterEvents(events, params({ when: 'weekend' }), now))).toEqual([
       'event-czytanie-teatr-nn',
     ]);
   });
 
   it('combines free, English and categories with the search query', () => {
-    const free = applyFilters(events, { ...NO_FILTERS, free: true }, '', now);
+    const free = filterEvents(events, params({ free: true }), now);
     expect(free.every((item) => item.isFree)).toBe(true);
 
-    const english = applyFilters(events, { ...NO_FILTERS, english: true }, '', now);
+    const english = filterEvents(events, params({ english: true }), now);
     expect(english.every((item) => item.languages.includes('en'))).toBe(true);
 
-    const filters = { ...NO_FILTERS, free: true, categories: ['exhibition' as const] };
-    expect(ids(applyFilters(events, filters, 'zamek', now))).toEqual([
+    const filters = { free: true, categories: ['exhibition' as const] };
+    expect(ids(filterEvents(events, params(filters, 'zamek'), now))).toEqual([
       'event-fotografie-zamek',
       'event-noc-zamek',
     ]);
-    expect(activeFilterCount(filters)).toBe(2);
+    expect(activeFilterCount({ ...NO_FILTERS, ...filters })).toBe(2);
   });
 });

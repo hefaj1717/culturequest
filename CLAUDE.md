@@ -28,6 +28,7 @@ używamy wyłącznie jako źródła logiki SQL i wiedzy o domenie. **Nie kopiuje
 - Dane z serwera: TanStack Query (z zapisem cache na dysku). Stan lokalny: Zustand (tylko UI).
 - Listy: `@shopify/flash-list`. Obrazy: `expo-image` + blurhash. Animacje: Reanimated. Wibracje: `expo-haptics`.
 - Formularze: react-hook-form + zod (schematy w `packages/validation`).
+- Mapa: `react-native-maps` (Apple Maps na iOS, Google na Androidzie) + `supercluster`. Sieć: `@react-native-community/netinfo` (→ `onlineManager`).
 - Tłumaczenia: i18next + expo-localization (pliki w `packages/i18n`).
 - Backend: Supabase (Auth, Postgres z RLS, Edge Functions w Deno, Storage, Realtime).
 - Monitoring: Sentry. Buildy: EAS Build, poprawki JS: EAS Update.
@@ -141,11 +142,16 @@ Kontrast tekstu min. 4,5:1 (WCAG AA). Teksty skalują się do 130% bez łamania 
   `EXPO_PUBLIC_TURNSTILE_SITE_KEY` (klucz witryny CAPTCHA; sekret Turnstile tylko w Supabase) oraz flagi
   `EXPO_PUBLIC_AUTH_APPLE` / `EXPO_PUBLIC_AUTH_GOOGLE`. Token do wysyłania sourcemap (`SENTRY_AUTH_TOKEN`)
   tylko w sekretach EAS.
+  Wyjątek: klucz Google Maps SDK dla Androida (`GOOGLE_MAPS_ANDROID_API_KEY`, zmienna EAS czytana przez
+  `app.config.ts`) trafia do APK z założenia – Google czyta go z manifestu. Musi być ograniczony w Google Cloud
+  do pakietu `pl.culturequest.app` i SHA-1 klucza podpisu, tylko do Maps SDK for Android.
 - Sesja w aplikacji: `apps/mobile/src/lib/secureStorage.ts` (LargeSecureStore). Klient Supabase tylko przez
   `getSupabase()` z `lib/supabase.ts` i tylko w `features/*/api.ts`.
 - Kody 6-cyfrowe (potwierdzenie e-maila, reset hasła, e-mail studencki) zamiast linków – linki do Expo Go
   psują się przy zmianie IP. Kod na e-mail studencki wydaje wyłącznie `service_role` (Edge Function
   `student-email-code`); aplikacja nigdy go nie widzi.
+- Dane z mocków (`features/*/mock.ts`) tylko w trybie „Pomiń logowanie” (`usesMockData()` w `lib/mockApi.ts`).
+  Zalogowany użytkownik nigdy nie widzi zmyślonych danych: sekcja bez backendu jest dla niego ukryta albo pusta.
 - Cache zapytań na dysku tylko dla kluczy z listy dozwolonych (`PERSISTED_QUERY_ROOTS` w
   `apps/mobile/src/lib/queryPersistence.ts`: events, quests, passport, profile, leaderboard).
   Nigdy kody odbioru nagród ani nic związanego z check-inem (blokuje to też filtr segmentów klucza).
@@ -178,6 +184,7 @@ supabase start                      # lokalny Supabase (Docker)
 supabase db reset                   # migracje + seed od zera
 supabase test db                    # testy pgTAP
 supabase gen types typescript --local > packages/db-types/src/database.ts   # po każdej migracji
+docker exec -i supabase_db_culturequest psql -U postgres -d postgres < supabase/seeds/scroll_test_events.sql   # +120 wydarzeń (test płynności)
 supabase functions serve places-search   # Edge Function lokalnie (sekrety: supabase/functions/.env)
 docker run --rm -v "$PWD/supabase/functions":/fns -w /fns denoland/deno:2.1.4 deno test places-search student-email-code   # testy Deno
 open http://127.0.0.1:54324              # Mailpit: kody z maili (rejestracja, reset hasła, e-mail studencki)

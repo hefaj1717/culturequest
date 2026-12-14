@@ -10,6 +10,8 @@ export interface IconButtonProps {
   onPress: () => void;
   /** Small dot, e.g. unread notifications. Primary colour – the accent means "happening now". */
   badge?: boolean;
+  /** On a photo: a round, semi-transparent plate keeps the icon readable. */
+  onImage?: boolean;
 }
 
 /** Icon-only button for back, search, close, notifications, share and settings. 44×44 target. */
@@ -18,6 +20,7 @@ export function IconButton({
   accessibilityLabel,
   onPress,
   badge = false,
+  onImage = false,
 }: IconButtonProps) {
   const { colors, sizes, radius, motion } = useTheme();
 
@@ -31,6 +34,8 @@ export function IconButton({
         {
           width: sizes.hitTarget,
           height: sizes.hitTarget,
+          borderRadius: radius.pill,
+          backgroundColor: onImage ? colors.scrim : undefined,
           opacity: pressed ? motion.pressedOpacity : 1,
         },
       ]}

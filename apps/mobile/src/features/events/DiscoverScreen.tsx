@@ -2,23 +2,17 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { notBuiltYet } from '@/features/shell/notBuiltYet';
 import { useNow } from '@/lib/useNow';
 import { useTheme } from '@/theme';
-import { EmptyState, ErrorState, Screen, SearchField, SegmentedControl, Text } from '@/ui';
+import { Screen, SearchField, SegmentedControl, Text } from '@/ui';
 
 import { CategorySheet } from './components/CategorySheet';
-import { DayGroupedList } from './components/DayGroupedList';
-import { EventRowSkeleton } from './components/EventRowSkeleton';
+import { DiscoverList } from './components/DiscoverList';
+import { DiscoverMap } from './components/DiscoverMap';
 import { FilterBar } from './components/FilterBar';
-import { useEvents } from './hooks';
-import {
-  activeFilterCount,
-  applyFilters,
-  groupByDay,
-  NO_FILTERS,
-  type EventFilters,
-} from './logic';
+import { MAP_PAGE_SIZE } from './logic';
+import { useDiscoverSearch } from './useDiscoverSearch';
+import { useOpenEvent } from './useOpenEvent';
 
 type DiscoverView = 'list' | 'map';
 
@@ -26,20 +20,10 @@ export function DiscoverScreen() {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const now = useNow();
-  const events = useEvents();
-  const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState<EventFilters>(NO_FILTERS);
+  const search = useDiscoverSearch(now);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
-
-  const all = events.data ?? [];
-  const visible = applyFilters(all, filters, query, now);
-  const sections = groupByDay(visible, now);
-  const narrowed = activeFilterCount(filters) > 0 || query.trim() !== '';
-
-  const onViewChange = (next: DiscoverView) => {
-    // The map comes in a later stage of stage 4; the list stays selected until then.
-    if (next === 'map') notBuiltYet();
-  };
+  const [view, setView] = useState<DiscoverView>('list');
+  const open = useOpenEvent();
 
   return (
     <Screen padded={false}>
@@ -50,8 +34,8 @@ export function DiscoverScreen() {
           </Text>
           <SegmentedControl<DiscoverView>
             accessibilityLabel={t('discover.view')}
-            value="list"
-            onChange={onViewChange}
+            value={view}
+            onChange={setView}
             options={[
               { value: 'list', label: t('discover.viewList') },
               { value: 'map', label: t('discover.viewMap') },
@@ -59,63 +43,39 @@ export function DiscoverScreen() {
           />
         </View>
         <SearchField
-          value={query}
-          onChangeText={setQuery}
+          value={search.query}
+          onChangeText={search.setQuery}
           placeholder={t('discover.searchPlaceholder')}
         />
         <FilterBar
-          filters={filters}
-          onChange={setFilters}
+          filters={search.filters}
+          onChange={search.setFilters}
           onOpenCategories={() => setCategoriesOpen(true)}
         />
       </View>
 
-      {events.isPending ? (
-        <View
-          accessible
-          accessibilityLabel={t('common.loading')}
-          style={{ paddingHorizontal: spacing.screen, paddingTop: spacing.xl }}
-        >
-          {[0, 1, 2, 3, 4].map((key) => (
-            <EventRowSkeleton key={key} />
-          ))}
-        </View>
-      ) : events.isError ? (
-        <View style={{ paddingHorizontal: spacing.screen }}>
-          <ErrorState onRetry={() => void events.refetch()} retrying={events.isFetching} />
-        </View>
+      {view === 'list' ? (
+        <DiscoverList
+          params={search.params}
+          now={now}
+          narrowed={search.narrowed}
+          onClear={search.clear}
+        />
       ) : (
-        <View style={styles.fill}>
-          <DayGroupedList
-            sections={sections}
-            now={now}
-            onOpen={notBuiltYet}
-            emptyComponent={
-              narrowed ? (
-                <EmptyState
-                  message={t('discover.empty')}
-                  action={{
-                    label: t('discover.clearFilters'),
-                    onPress: () => {
-                      setFilters(NO_FILTERS);
-                      setQuery('');
-                    },
-                  }}
-                />
-              ) : (
-                <EmptyState message={t('discover.emptyNoEvents')} />
-              )
-            }
-          />
-        </View>
+        <DiscoverMap
+          params={{ ...search.params, limit: MAP_PAGE_SIZE }}
+          now={now}
+          narrowed={search.narrowed}
+          onClear={search.clear}
+          onOpen={open}
+        />
       )}
 
       <CategorySheet
         visible={categoriesOpen}
-        selected={filters.categories}
-        countFor={(categories) => applyFilters(all, { ...filters, categories }, query, now).length}
+        selected={search.filters.categories}
         onApply={(categories) => {
-          setFilters({ ...filters, categories });
+          search.setFilters({ ...search.filters, categories });
           setCategoriesOpen(false);
         }}
         onClose={() => setCategoriesOpen(false)}
@@ -127,5 +87,4 @@ export function DiscoverScreen() {
 const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { flexShrink: 1 },
-  fill: { flex: 1 },
 });

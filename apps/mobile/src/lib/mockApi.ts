@@ -1,13 +1,19 @@
 import { create } from 'zustand';
 
+import { isSupabaseConfigured } from './supabase';
+
 /**
- * Until stage 2 the features read test data from `features/*\/mock.ts`. Each `api.ts` goes
- * through `mockResponse`, so the gallery (Profil → Komponenty) can switch every screen to its
- * empty, error or slow-loading state. Replacing a mock with Supabase touches only `api.ts`.
+ * Mock data (`features/*\/mock.ts`) is only for "Pomiń logowanie" (dev bypass) and a checkout
+ * without `.env`. A signed-in user never sees made-up data: each `api.ts` asks `usesMockData()`
+ * and goes to Supabase otherwise, and sections without a backend yet hide for them
+ * (`useMockData()`). In mock mode the gallery (Profil → Komponenty) can switch every screen to
+ * its empty, error or slow-loading state.
  */
 export type MockMode = 'data' | 'empty' | 'error' | 'slow';
 
 interface MockApiState {
+  /** True in the dev bypass and without Supabase configured. */
+  enabled: boolean;
   mode: MockMode;
   latencyMs: number;
   setMode: (mode: MockMode) => void;
@@ -17,10 +23,25 @@ const DEFAULT_LATENCY_MS = 400;
 const SLOW_LATENCY_MS = 4000;
 
 export const useMockApi = create<MockApiState>((set) => ({
+  enabled: !isSupabaseConfigured,
   mode: 'data',
   latencyMs: DEFAULT_LATENCY_MS,
   setMode: (mode) => set({ mode }),
 }));
+
+/** For `api.ts`: read mocks instead of Supabase. */
+export function usesMockData(): boolean {
+  return useMockApi.getState().enabled;
+}
+
+/** For screens: show sections that exist only as mocks so far (hidden for real accounts). */
+export function useMockData(): boolean {
+  return useMockApi((state) => state.enabled);
+}
+
+export function setMockDataEnabled(enabled: boolean): void {
+  useMockApi.setState({ enabled: enabled || !isSupabaseConfigured });
+}
 
 export class MockApiError extends Error {
   constructor() {

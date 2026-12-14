@@ -31,7 +31,7 @@ export function VisitHistory() {
         items.map((item, index) => (
           <ListItem
             key={item.id}
-            title={item.eventTitle}
+            title={item.eventTitle ?? item.venueName}
             subtitle={t('profile.historyLine', {
               date: formatDayMonth(new Date(item.createdAt), i18n.language),
               place: item.venueName,

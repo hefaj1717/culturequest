@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { setMockDataEnabled } from '@/lib/mockApi';
 import { clearUserData } from '@/lib/queryClient';
 
 import { fetchSessionUser, signOutOnServer, subscribeToAuthChanges } from './api';
@@ -39,6 +40,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   },
   enterDevBypass: () => {
     if (!__DEV__) return;
+    setMockDataEnabled(true);
     set({ status: 'devBypass', user: null });
   },
 }));
@@ -72,6 +74,7 @@ export async function signOut(): Promise<void> {
     await signOutOnServer();
   } finally {
     await clearUserData();
+    setMockDataEnabled(false);
     useSessionStore.setState({ status: 'signedOut', user: null, held: false, heldUser: undefined });
   }
 }

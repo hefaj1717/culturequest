@@ -492,12 +492,16 @@ Odbiór: nowy użytkownik przechodzi od instalacji do ekranu głównego w mniej 
 
 ### Etap 4. Wydarzenia (tydzień 5–6)
 
-- [ ] Ekran Odkrywaj: lista pogrupowana po dniach, filtry, wyszukiwarka
-- [ ] Widok mapy z grupowaniem pinezek i arkuszem karty
-- [ ] Szczegóły wydarzenia z przejściem zdjęcia z listy
-- [ ] „Wybieram się” z optymistyczną aktualizacją
-- [ ] Ekran Główna: Teraz, Dziś i jutro
-- [ ] Szkielety ładowania, puste stany, obsługa braku sieci
+- [x] Ekran Odkrywaj: lista pogrupowana po dniach, filtry, wyszukiwarka (szukanie i filtry w Postgresie – `search_events`, migracja 0003; strony po 20, horyzont 30 dni, debounce 300 ms)
+- [ ] Wyniki wyszukiwania pogrupowane na Wydarzenia / Miejsca / Organizatorzy – razem z profilem organizatora (etap 7); na razie szukanie po miejscu i organizatorze zwraca ich wydarzenia
+- [x] Widok mapy z grupowaniem pinezek i arkuszem karty (`react-native-maps` + `supercluster`, pinezka = miejsce)
+- [x] Szczegóły wydarzenia: start z danymi z listy i zdjęciem z cache, prefetch przy dotknięciu
+- [ ] Przejście współdzielonego zdjęcia z listy do szczegółów – sprawdzić w etapie 8 (w Reanimated 4 nadal eksperymentalne)
+- [x] „Wybieram się” z optymistyczną aktualizacją
+- [x] Ekran Główna: Teraz, Dziś i jutro
+- [x] Szkielety ładowania, puste stany, obsługa braku sieci (NetInfo → `onlineManager`, pasek „Brak połączenia”)
+- [x] Profil, paszport i historia z bazy (`get_my_profile`, `my_passport`, `check_ins`); sekcje bez backendu (nagrody, quest i ranking na Głównej) zalogowany użytkownik widzi dopiero w swoich etapach – mocki tylko w „Pomiń logowanie”
+- [ ] Test płynności na średnim Androidzie (build preview): 120 wydarzeń z `supabase/seeds/scroll_test_events.sql`
 
 Odbiór: przewijanie 100 wydarzeń bez gubienia klatek na średnim Androidzie. Powrót na listę pokazuje dane od razu. Cele z sekcji „Płynność” spełnione.
 
@@ -559,6 +563,7 @@ Odbiór: osoba spoza projektu (np. znajomy z CSK) dodaje wydarzenie bez instrukc
 - [ ] Zamknięta beta: TestFlight i Google Play testy wewnętrzne, 20–30 studentów, 2–3 instytucje, 2 kawiarnie
 - [ ] Ankieta po tygodniu, poprawki
 - [ ] Przegląd bezpieczeństwa z listy z sekcji „Backend i bezpieczeństwo” punkt po punkcie
+- [ ] Klucz Google Maps SDK dla Androida: w Google Cloud ograniczony do pakietu `pl.culturequest.app` i SHA-1 klucza podpisu (EAS i Google Play App Signing), ustawiony jako zmienna środowiskowa EAS `GOOGLE_MAPS_ANDROID_API_KEY` (czyta ją `app.config.ts`). Bez niego mapa w buildzie na Androida jest pusta
 - [ ] Wysłanie do recenzji Apple i Google
 
 Odbiór: zero awarii na 100 sesji w Sentry podczas bety. Aplikacja zaakceptowana w obu sklepach.

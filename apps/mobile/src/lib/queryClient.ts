@@ -12,8 +12,9 @@ const QUERY_CACHE_KEY = 'cq.query-cache.v1';
  * Bump whenever a persisted domain type in `features/*\/types.ts` changes shape, so phones do not
  * restore data the new code cannot read (the app version alone may not change, e.g. in Expo Go).
  * 2: domain types switched from snake_case rows to camelCase.
+ * 3: profile from get_my_profile() (tokensAvailable, membershipStatus), stamps keyed by venue.
  */
-export const CACHE_SHAPE_VERSION = 2;
+export const CACHE_SHAPE_VERSION = 3;
 
 export const queryClient = new QueryClient({
   defaultOptions: {
