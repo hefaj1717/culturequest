@@ -226,22 +226,29 @@ Uwagi:
 - Odhaczaj zrobione punkty w `docs/PLAN.md` (`- [x]`).
 - Gdy coś w planie jest niejasne albo sprzeczne – zapytaj, nie zgaduj.
 
-### Git – zasady (Claude Code prowadzi całą pracę z gitem)
+### Zasady gita
 
-- Każde zadanie = nowy branch z aktualnego brancha etapu (np. `feat/etap-8`):
-  `git checkout <branch-etapu> && git pull && git checkout -b <typ>/<krótki-opis>`
-  Typy: `feat/`, `fix/`, `chore/`, `docs/`, `test/`.
-- Commity małe, w stylu Conventional Commits (`feat:`, `fix:`, `chore:`...), opis „dlaczego”.
-- Przed każdym commitem: lint, typecheck i testy muszą przejść (`pnpm lint`, `pnpm typecheck`,
-  `pnpm test`, a przy zmianach w bazie `supabase test db`).
-- Zadanie kończy się ZAWSZE: commit + push + PR (`gh pr create --base <branch-etapu>`).
-  Nigdy nie zostawiaj niezacommitowanych zmian.
-- Na koniec podaj mi: nazwę brancha, listę commitów, link do PR, wynik testów (liczba testów)
-  i co mam sprawdzić na telefonie.
-- NIGDY: push na `main`, `push --force`, `reset --hard`, `rebase` opublikowanych branchy,
-  usuwanie branchy bez pytania, `--amend` po push, commitowanie `.env`.
-- Merge PR robi Karol. Ty go nie mergujesz.
-- Jeśli `git status` pokazuje coś nieoczekiwanego, zatrzymaj się i zapytaj.
+- Claude Code sam prowadzi całego gita: branch, commity, push, PR, pilnowanie CI, merge, usuwanie
+  zmergowanego brancha i aktualizację lokalnego repo. Karol nie musi wpisywać komend gita.
+- Każde zadanie ma własny branch (`feat/`, `fix/`, `chore/`, `docs/`), zakładany z aktualnego
+  brancha etapu (np. `feat/etap-8`).
+- Commity w formacie Conventional Commits (`feat(zakres): opis`, `fix: ...`, `chore: ...`).
+- Przed commitem przechodzą lint, typecheck i testy (`pnpm lint`, `pnpm typecheck`, `pnpm test`,
+  a przy zmianach w bazie `supabase test db`). Bez `--no-verify`.
+- Każde zadanie kończy się commitem, pushem i PR.
+- Push zawsze z nazwą brancha: `git push -u origin <branch>`.
+- PR do brancha etapu Claude Code merguje sam, gdy CI przechodzi (lub lokalne testy, jeśli CI się
+  nie uruchamia – obecnie CI działa tylko dla PR do `main`).
+- PR do `main` Claude Code merguje sam dopiero, gdy CI przechodzi i Karol napisze na czacie, że test
+  na telefonie jest OK. Przed tym podaje mu listę rzeczy do sprawdzenia.
+- Na `main` nic nie trafia bezpośrednim pushem, tylko przez PR ze squash merge.
+- Zakaz `--force` (także `--force-with-lease`), `git reset --hard` oraz `--amend` po pushu.
+- Do zmiany brancha służy `git switch`. Przed odrzuceniem niezacommitowanych zmian trzeba zapytać Karola.
+- Pliki `.env*` nigdy nie trafiają do commita.
+- Przy konflikcie, którego rozwiązanie zmienia działanie aplikacji, albo przy ryzyku utraty zmian
+  Claude Code pyta Karola prostym językiem.
+- Po każdym zadaniu podaje krótko: co zrobił, link do PR, czy jest zmergowany i co Karol ma
+  sprawdzić na telefonie.
 
 ## Definicja „gotowe”
 
