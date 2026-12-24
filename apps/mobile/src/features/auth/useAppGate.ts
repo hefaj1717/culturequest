@@ -5,26 +5,20 @@ import { useOnboardingState } from '@/features/onboarding/hooks';
 import { GATE_SLOW_MS, gateView, resolveArea } from './gate';
 import { useAuthStatus, useSignOut } from './hooks';
 import { reloadSession, startSessionSync } from './sessionStore';
-import { useWelcomeStore } from './welcomeStore';
+import { useWelcomeHydrated } from './welcomeStore';
 
 /** Starts following the session and tells the root layout which routes (or gate screen) to show. */
 export function useAppGate() {
-// React Compiler psuje przekierowanie po zalogowaniu na urządzeniu (czarny ekran).
+  // React Compiler psuje przekierowanie po zalogowaniu na urządzeniu (czarny ekran).
   // Nie usuwać bez testu na telefonie. Zob. welcomeHydrated / zewnętrzne store'y.
-  "use no memo";
-  
+  'use no memo';
+
   const status = useAuthStatus();
   const onboarding = useOnboardingState();
   const signOut = useSignOut();
-  const [welcomeHydrated, setWelcomeHydrated] = useState(() =>
-    useWelcomeStore.persist.hasHydrated(),
-  );
+  const welcomeHydrated = useWelcomeHydrated();
 
   useEffect(() => startSessionSync(), []);
-  useEffect(() => {
-    if (welcomeHydrated) return;
-    return useWelcomeStore.persist.onFinishHydration(() => setWelcomeHydrated(true));
-  }, [welcomeHydrated]);
 
   const area = resolveArea({
     status,
