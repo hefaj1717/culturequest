@@ -80,6 +80,7 @@
     "clusterLabel_other": "{{count}} places close together. Tap to zoom in"
   },
   "quests": {
+    "comingSoon": "Coming soon",
     "title": "Quests",
     "empty": "The first quests around Lublin are on their way.",
     "progress_one": "{{done}} of {{count}} place",
