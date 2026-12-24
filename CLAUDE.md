@@ -226,19 +226,29 @@ Uwagi:
 - Odhaczaj zrobione punkty w `docs/PLAN.md` (`- [x]`).
 - Gdy coś w planie jest niejasne albo sprzeczne – zapytaj, nie zgaduj.
 
-### Git – wykonuje go użytkownik
+### Zasady gita
 
-- Nie wykonujesz żadnych komend zmieniających stan gita: commit, push, merge, rebase,
-  checkout, branch, reset, stash. Wolno Ci tylko: `git status`, `git diff`, `git log`.
-- Po zadaniu uruchamiasz lint, typecheck i testy (`pnpm lint`, `pnpm typecheck`, `pnpm test`,
-  a przy zmianach w bazie `supabase test db`) i naprawiasz błędy.
-- Na końcu każdego zadania podajesz:
-  - 2–3 zdania, co zrobiłeś i jak to sprawdzić na telefonie,
-  - wynik testów lokalnie (liczba testów),
-  - listę zmienionych plików,
-  - proponowaną nazwę gałęzi (np. `feat/home-live-cards`),
-  - proponowany opis commita po angielsku w formacie `feat(zakres): opis`.
-- Po pushu użytkownika możesz sprawdzić CI przez `gh run list` i `gh pr checks`, jeśli o to poprosi.
+- Claude Code sam prowadzi całego gita: branch, commity, push, PR, pilnowanie CI, merge, usuwanie
+  zmergowanego brancha i aktualizację lokalnego repo. Karol nie musi wpisywać komend gita.
+- Każde zadanie ma własny branch (`feat/`, `fix/`, `chore/`, `docs/`), zakładany z aktualnego
+  brancha etapu (np. `feat/etap-8`).
+- Commity w formacie Conventional Commits (`feat(zakres): opis`, `fix: ...`, `chore: ...`).
+- Przed commitem przechodzą lint, typecheck i testy (`pnpm lint`, `pnpm typecheck`, `pnpm test`,
+  a przy zmianach w bazie `supabase test db`). Bez `--no-verify`.
+- Każde zadanie kończy się commitem, pushem i PR.
+- Push zawsze z nazwą brancha: `git push -u origin <branch>`.
+- PR do brancha etapu Claude Code merguje sam, gdy CI przechodzi (lub lokalne testy, jeśli CI się
+  nie uruchamia – obecnie CI działa tylko dla PR do `main`).
+- PR do `main` Claude Code merguje sam dopiero, gdy CI przechodzi i Karol napisze na czacie, że test
+  na telefonie jest OK. Przed tym podaje mu listę rzeczy do sprawdzenia.
+- Na `main` nic nie trafia bezpośrednim pushem, tylko przez PR ze squash merge.
+- Zakaz `--force` (także `--force-with-lease`), `git reset --hard` oraz `--amend` po pushu.
+- Do zmiany brancha służy `git switch`. Przed odrzuceniem niezacommitowanych zmian trzeba zapytać Karola.
+- Pliki `.env*` nigdy nie trafiają do commita.
+- Przy konflikcie, którego rozwiązanie zmienia działanie aplikacji, albo przy ryzyku utraty zmian
+  Claude Code pyta Karola prostym językiem.
+- Po każdym zadaniu podaje krótko: co zrobił, link do PR, czy jest zmergowany i co Karol ma
+  sprawdzić na telefonie.
 
 ## Definicja „gotowe”
 

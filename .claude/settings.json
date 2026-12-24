@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch *)",
+      "Bash(git switch *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git pull --ff-only *)",
+      "Bash(git push -u origin *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr merge *)"
+    ],
+    "deny": [
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(git push *--mirror*)",
+      "Bash(git push * main)",
+      "Bash(git push * main *)",
+      "Bash(git push *:main*)",
+      "Bash(git push *refs/heads/main*)",
+      "Bash(git reset *--hard*)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(gh pr merge *--admin*)",
+      "Bash(gh api */merge*)"
+    ],
+    "ask": [
+      "Bash(git commit *--amend*)",
+      "Bash(git checkout *)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear *)",
+      "Bash(git branch -D *)",
+      "Bash(rm -r*)",
+      "Bash(rm -fr*)",
+      "Bash(supabase db reset *)",
+      "Bash(supabase db push *)",
+      "Bash(pnpm supabase db reset *)",
+      "Bash(pnpm supabase db push *)",
+      "Bash(npx supabase db reset *)",
+      "Bash(npx supabase db push *)"
+    ]
+  }
+}
