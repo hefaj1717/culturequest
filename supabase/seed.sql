@@ -87,13 +87,14 @@ join auth.users u on u.id = ('20000000-0000-4000-8000-0000000000' || lpad(n::tex
 -- Organizations and venues
 -- ------------------------------------------------------------------------------------------
 
-insert into public.organizations (id, kind, city_id, name, description, website_url) values
+insert into public.organizations (id, kind, city_id, name, description, website_url, address) values
   ('30000000-0000-4000-8000-000000000001', 'institution', 'lublin', 'Centrum Spotkania Kultur w Lublinie',
-   'Teatr, koncerty, kino i wystawy przy placu Teatralnym.', 'https://spotkaniakultur.com'),
+   'Teatr, koncerty, kino i wystawy przy placu Teatralnym.', 'https://spotkaniakultur.com', null),
   ('30000000-0000-4000-8000-000000000002', 'institution', 'lublin', 'Ośrodek „Brama Grodzka – Teatr NN”',
-   'Pamięć miejsca, spacery po Starym Mieście i historia Lublina wielu kultur.', 'https://teatrnn.pl'),
+   'Pamięć miejsca, spacery po Starym Mieście i historia Lublina wielu kultur.', 'https://teatrnn.pl', null),
+  -- Made-up café: the address is deliberately not a real one.
   ('30000000-0000-4000-8000-000000000003', 'partner', 'lublin', 'Kawiarnia Ratuszowa',
-   'Kawiarnia partnerska (dane testowe).', null);
+   'Kawiarnia partnerska (dane testowe).', null, 'ul. Przykładowa 1 (adres testowy)');
 
 insert into public.organization_members (organization_id, user_id) values
   ('30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003'),

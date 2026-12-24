@@ -533,7 +533,6 @@ Odbiór: przejście całego questu z 3 punktami w terenie. Postęp widoczny na g
 - [ ] Lista i szczegóły nagród, odbiór z kodem QR i odliczaniem
 - [ ] Profil z blokiem postępu, paszportem, historią
 - [ ] Ranking uczelni (miesiąc / rok) i profil uczelni
-- [ ] Profil organizatora z obserwowaniem
 - [ ] Ustawienia: język, motyw, zgody, eksport danych, usunięcie konta
 - [ ] Ustawienia: e-mail studencki (ekrany `StudentEmailScreen` / `StudentEmailCodeScreen` z `features/university`), zmiana uczelni, wyloguj (tymczasowo na dole Profilu)
 
@@ -542,6 +541,7 @@ Odbiór: pełna ścieżka od check-inu do odebrania kawy w kawiarni partnerskiej
 ### Etap 8. Szlif (tydzień 10)
 
 - [ ] Powiadomienia push (Expo Push przez Edge Function) z limitem dziennym
+- [ ] Profil organizatora z obserwowaniem (przeniesione z etapu 7, razem z push: obserwowanie ma sens, gdy przychodzą powiadomienia o nowych wydarzeniach)
 - [ ] Pełne tłumaczenie PL/EN sprawdzone przez człowieka
 - [ ] Dostępność: VoiceOver i TalkBack na każdym ekranie, powiększony tekst 130%, kontrast
 - [ ] Tryb offline dla profilu, paszportu i ostatnich wydarzeń
@@ -554,7 +554,7 @@ Odbiór: każdy ekran da się obsłużyć czytnikiem ekranu. Brak tekstów po an
 
 - [ ] Next.js, logowanie z MFA, role
 - [ ] Organizator: wydarzenia, ekran wejścia z QR, kreator questu, statystyki frekwencji
-- [ ] Partner: nagrody, potwierdzanie odbioru
+- [ ] Partner: nagrody, potwierdzanie odbioru. Od migracji 0005 kolumn `rewards.rejection_reason`, `reviewed_by`, `created_by` nie czyta przez API nikt (także partner i admin) – panel potrzebuje do nich własnego RPC
 - [ ] Admin: kolejka akceptacji, użytkownicy, dziennik zdarzeń
 - [ ] Statystyki zbiorcze z progiem min. 10 osób
 
@@ -563,6 +563,7 @@ Odbiór: osoba spoza projektu (np. znajomy z CSK) dodaje wydarzenie bez instrukc
 ### Etap 10. Beta i wydanie (tydzień 13–14)
 
 - [ ] Polityka prywatności, regulamin, karty w App Store i Google Play, zrzuty ekranu
+- [ ] Ustawienia: zmiana hasła dla zalogowanego (odłożona z etapu 7)
 - [ ] Zamknięta beta: TestFlight i Google Play testy wewnętrzne, 20–30 studentów, 2–3 instytucje, 2 kawiarnie
 - [ ] Ankieta po tygodniu, poprawki
 - [ ] Przegląd bezpieczeństwa z listy z sekcji „Backend i bezpieczeństwo” punkt po punkcie

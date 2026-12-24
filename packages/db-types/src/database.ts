@@ -430,6 +430,7 @@ export type Database = {
       }
       organizations: {
         Row: {
+          address: string | null
           city_id: string
           created_at: string
           description: string | null
@@ -441,6 +442,7 @@ export type Database = {
           website_url: string | null
         }
         Insert: {
+          address?: string | null
           city_id: string
           created_at?: string
           description?: string | null
@@ -452,6 +454,7 @@ export type Database = {
           website_url?: string | null
         }
         Update: {
+          address?: string | null
           city_id?: string
           created_at?: string
           description?: string | null
@@ -1454,6 +1457,45 @@ export type Database = {
           xp_reward: number
         }[]
       }
+      my_redemption: {
+        Args: { p_redemption_id: string }
+        Returns: {
+          confirmed_at: string
+          expires_at: string
+          id: string
+          reward_id: string
+          reward_title: string
+          server_now: string
+          status: Database["public"]["Enums"]["redemption_status"]
+          token_cost: number
+        }[]
+      }
+      my_rewards: {
+        Args: never
+        Returns: {
+          active_expires_at: string
+          active_redemption_id: string
+          available_days: number[]
+          available_end_time: string
+          available_from: string
+          available_start_time: string
+          available_until: string
+          cooldown_until: string
+          description: string
+          id: string
+          image_blurhash: string
+          image_url: string
+          open_now: boolean
+          partner_address: string
+          partner_id: string
+          partner_name: string
+          redeem_cooldown_days: number
+          stock_left: number
+          title: string
+          token_cost: number
+        }[]
+      }
+      redeem_reward_cancel: { Args: { p_redemption_id: string }; Returns: Json }
       redeem_reward_confirm: { Args: { p_code: string }; Returns: Json }
       redeem_reward_start: { Args: { p_reward_id: string }; Returns: Json }
       search_events: {
