@@ -1,7 +1,7 @@
 import '@/lib/i18n';
 
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
-import { Stack, ThemeProvider } from 'expo-router';
+import { Stack, ThemeProvider, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
@@ -12,6 +12,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GateScreen } from '@/features/auth/components/GateScreen';
 import { useAppGate } from '@/features/auth/useAppGate';
 import { OfflineBanner } from '@/features/shell/components/OfflineBanner';
+import { trace } from '@/lib/debugTrace';
 import { startNetworkSync, useIsOnline } from '@/lib/network';
 import { hydratePreferences, usePreferences } from '@/lib/preferences';
 import { persistOptions, queryClient } from '@/lib/queryClient';
@@ -64,6 +65,14 @@ function GatedStack() {
   const theme = useTheme();
   const gate = useAppGate();
   const { area, view } = gate;
+  const segments = useSegments();
+
+  // TEMPORARY trace: what the root receives and renders, and where the router thinks we are.
+  const renders = view !== 'stack' ? `GateScreen(${view})` : `Stack(guard=${area})`;
+  trace('layout:render', { area, view, renders, segments: segments.join('/') });
+  useEffect(() => {
+    trace('layout:commit', { area, view, renders, segments: segments.join('/') });
+  });
 
   useEffect(() => {
     // The splash covers the quiet waiting screen; anything with a message must be visible.

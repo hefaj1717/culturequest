@@ -5,14 +5,12 @@ import { useOnboardingState } from '@/features/onboarding/hooks';
 import { GATE_SLOW_MS, gateView, resolveArea } from './gate';
 import { useAuthStatus, useSignOut } from './hooks';
 import { reloadSession, startSessionSync } from './sessionStore';
+import { trace } from '@/lib/debugTrace';
+
 import { useWelcomeHydrated } from './welcomeStore';
 
 /** Starts following the session and tells the root layout which routes (or gate screen) to show. */
 export function useAppGate() {
-  // React Compiler psuje przekierowanie po zalogowaniu na urządzeniu (czarny ekran).
-  // Nie usuwać bez testu na telefonie. Zob. welcomeHydrated / zewnętrzne store'y.
-  'use no memo';
-
   const status = useAuthStatus();
   const onboarding = useOnboardingState();
   const signOut = useSignOut();
@@ -40,14 +38,29 @@ export function useAppGate() {
     };
   }, [waiting, attempt]);
 
+  // Signed in, no cached onboarding state, and TanStack holds the request until we are online.
+  const view = gateView({
+    area,
+    slow: slowSince !== null,
+    paused: status === 'signedIn' && onboarding.fetchStatus === 'paused',
+  });
+
+  // TEMPORARY trace: render = what this render computed, commit = what React actually applied.
+  trace('gate:render', {
+    status,
+    welcomeHydrated,
+    area,
+    view,
+    fetchStatus: onboarding.fetchStatus,
+    hasOnboardingData: onboarding.data !== undefined,
+  });
+  useEffect(() => {
+    trace('gate:commit', { status, area, view });
+  });
+
   return {
     area,
-    // Signed in, no cached onboarding state, and TanStack holds the request until we are online.
-    view: gateView({
-      area,
-      slow: slowSince !== null,
-      paused: status === 'signedIn' && onboarding.fetchStatus === 'paused',
-    }),
+    view,
     retry: () => {
       setAttempt((n) => n + 1);
       if (status === 'loading') reloadSession();

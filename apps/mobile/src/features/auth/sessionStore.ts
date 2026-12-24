@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { trace } from '@/lib/debugTrace';
 import { setMockDataEnabled } from '@/lib/mockApi';
 import { clearUserData } from '@/lib/queryClient';
 
@@ -74,7 +75,15 @@ export function reloadSession(): void {
 
 /** Loads the saved session and follows later changes. Returns the unsubscribe function. */
 export function startSessionSync(): () => void {
-  const unsubscribe = subscribeToAuthChanges((user) => useSessionStore.getState().setUser(user));
+  const unsubscribe = subscribeToAuthChanges((user, event) => {
+    // TEMPORARY trace: Supabase events can arrive during sign-out and set the status again.
+    trace('auth:event', {
+      event,
+      hasUser: user !== null,
+      status: useSessionStore.getState().status,
+    });
+    useSessionStore.getState().setUser(user);
+  });
   reloadSession();
   return unsubscribe;
 }
@@ -104,14 +113,19 @@ function waitAtMost(task: Promise<void>, ms: number): Promise<void> {
  * cached data is wiped (memory and disk).
  */
 export async function signOut(): Promise<void> {
+  trace('signOut:start', { status: useSessionStore.getState().status });
   try {
-    await waitAtMost(signOutOnServer(), SIGN_OUT_SERVER_WAIT_MS).catch(() =>
-      forgetSessionOnPhone(),
-    );
+    await waitAtMost(signOutOnServer(), SIGN_OUT_SERVER_WAIT_MS).catch((error: unknown) => {
+      trace('signOut:serverFailed', { error: String(error) });
+      return forgetSessionOnPhone();
+    });
+    trace('signOut:serverDone');
   } finally {
     await clearUserData();
+    trace('signOut:cacheCleared');
     setMockDataEnabled(false);
     useSessionStore.setState({ status: 'signedOut', user: null, held: false, heldUser: undefined });
+    trace('signOut:stateSet', { status: useSessionStore.getState().status });
   }
 }
 
