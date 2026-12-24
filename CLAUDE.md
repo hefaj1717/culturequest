@@ -226,19 +226,22 @@ Uwagi:
 - Odhaczaj zrobione punkty w `docs/PLAN.md` (`- [x]`).
 - Gdy coś w planie jest niejasne albo sprzeczne – zapytaj, nie zgaduj.
 
-### Git – wykonuje go użytkownik
+### Git – zasady (Claude Code prowadzi całą pracę z gitem)
 
-- Nie wykonujesz żadnych komend zmieniających stan gita: commit, push, merge, rebase,
-  checkout, branch, reset, stash. Wolno Ci tylko: `git status`, `git diff`, `git log`.
-- Po zadaniu uruchamiasz lint, typecheck i testy (`pnpm lint`, `pnpm typecheck`, `pnpm test`,
-  a przy zmianach w bazie `supabase test db`) i naprawiasz błędy.
-- Na końcu każdego zadania podajesz:
-  - 2–3 zdania, co zrobiłeś i jak to sprawdzić na telefonie,
-  - wynik testów lokalnie (liczba testów),
-  - listę zmienionych plików,
-  - proponowaną nazwę gałęzi (np. `feat/home-live-cards`),
-  - proponowany opis commita po angielsku w formacie `feat(zakres): opis`.
-- Po pushu użytkownika możesz sprawdzić CI przez `gh run list` i `gh pr checks`, jeśli o to poprosi.
+- Każde zadanie = nowy branch z aktualnego brancha etapu (np. `feat/etap-8`):
+  `git checkout <branch-etapu> && git pull && git checkout -b <typ>/<krótki-opis>`
+  Typy: `feat/`, `fix/`, `chore/`, `docs/`, `test/`.
+- Commity małe, w stylu Conventional Commits (`feat:`, `fix:`, `chore:`...), opis „dlaczego”.
+- Przed każdym commitem: lint, typecheck i testy muszą przejść (`pnpm lint`, `pnpm typecheck`,
+  `pnpm test`, a przy zmianach w bazie `supabase test db`).
+- Zadanie kończy się ZAWSZE: commit + push + PR (`gh pr create --base <branch-etapu>`).
+  Nigdy nie zostawiaj niezacommitowanych zmian.
+- Na koniec podaj mi: nazwę brancha, listę commitów, link do PR, wynik testów (liczba testów)
+  i co mam sprawdzić na telefonie.
+- NIGDY: push na `main`, `push --force`, `reset --hard`, `rebase` opublikowanych branchy,
+  usuwanie branchy bez pytania, `--amend` po push, commitowanie `.env`.
+- Merge PR robi Karol. Ty go nie mergujesz.
+- Jeśli `git status` pokazuje coś nieoczekiwanego, zatrzymaj się i zapytaj.
 
 ## Definicja „gotowe”
 
