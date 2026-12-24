@@ -86,6 +86,7 @@
     "clusterLabel_other": "{{count}} miejsca blisko siebie. Dotknij, żeby przybliżyć"
   },
   "quests": {
+    "comingSoon": "Wkrótce",
     "title": "Questy",
     "empty": "Pierwsze questy po Lublinie są w przygotowaniu.",
     "progress_one": "{{done}} z {{count}} miejsca",

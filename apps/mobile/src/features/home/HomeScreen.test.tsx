@@ -11,7 +11,7 @@ jest.mock('expo-router', () => ({ router: { navigate: jest.fn(), push: jest.fn()
 beforeEach(() => useMockApi.setState({ mode: 'data', latencyMs: 0 }));
 
 describe('HomeScreen', () => {
-  it('shows the greeting, what is on now, the active quest and the ranking', async () => {
+  it('shows the greeting, what is on now and the ranking, but no quests yet', async () => {
     await renderWithProviders(<HomeScreen />);
 
     expect(await screen.findByText(/, Tomek$/)).toBeOnTheScreen();
@@ -22,11 +22,12 @@ describe('HomeScreen', () => {
         name: 'Trwa też: Wystawa „Lublin nocą” – fotografie, Zamek Lubelski',
       }),
     ).toBeOnTheScreen();
-    expect(await screen.findByText('Lublin czterech kultur')).toBeOnTheScreen();
-    expect(screen.getByText('2 z 4 miejsc')).toBeOnTheScreen();
     expect(await screen.findByText('UMCS')).toBeOnTheScreen();
     expect(screen.getByText('Twoja uczelnia')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Powiadomienia, 2 nowe' })).toBeOnTheScreen();
+    // Quests ship in stage 6: hidden even in the dev bypass.
+    expect(screen.queryByText('Twój aktywny quest')).toBeNull();
+    expect(screen.queryByText('Lublin czterech kultur')).toBeNull();
   });
 
   it('"Wszystkie" opens the Discover tab', async () => {

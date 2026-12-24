@@ -17,7 +17,6 @@ import { ErrorState, Screen, Skeleton } from '@/ui';
 
 import { HomeHeader } from './components/HomeHeader';
 import { LiveNowSection } from './components/LiveNowSection';
-import { QuestSection } from './components/QuestSection';
 import { RankingSection } from './components/RankingSection';
 import { UpcomingSection } from './components/UpcomingSection';
 
@@ -30,8 +29,9 @@ export function HomeScreen() {
   const events = useEventList(homeSearchParams(now));
   const profile = useMyProfile();
   const unread = useUnreadNotificationsCount();
-  // Quests (stage 6) and the ranking (stage 7) are mocks so far: dev bypass only.
-  const showMockSections = useMockData();
+  // The ranking (stage 7) is a mock so far: dev bypass only. Quests (stage 6) are hidden
+  // everywhere until they ship; QuestSection stays in features/home/components for stage 6.
+  const showMockRanking = useMockData();
   const { live, upcoming } = selectHomeEvents(flattenPages(events.data), now);
   const firstName = profile.isPending ? undefined : (profile.data?.firstName ?? null);
   const seeAll = () => router.navigate('/discover');
@@ -68,12 +68,7 @@ export function HomeScreen() {
           </>
         )}
 
-        {showMockSections ? (
-          <>
-            <QuestSection onOpen={notBuiltYet} />
-            <RankingSection onSeeAll={notBuiltYet} />
-          </>
-        ) : null}
+        {showMockRanking ? <RankingSection onSeeAll={notBuiltYet} /> : null}
       </View>
     </Screen>
   );
