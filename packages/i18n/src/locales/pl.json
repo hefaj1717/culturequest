@@ -126,7 +126,8 @@
     "historyEmpty": "Tu zobaczysz wydarzenia, na których zrobisz check-in.",
     "xpUnit": "XP",
     "signOut": "Wyloguj się",
-    "devQr": "Kod QR do testów"
+    "devQr": "Kod QR do testów",
+    "partnerConfirm": "Potwierdzanie odbiorów"
   },
   "sheet": {
     "dismissHint": "Przesuń w dół albo stuknij poza arkuszem, żeby zamknąć"
@@ -507,7 +508,8 @@
       "notAllowed": "To konto nie może robić check-inów.",
       "offline": "Brak połączenia. Check-in potrzebuje internetu – spróbuj, gdy wróci zasięg.",
       "generic": "Coś poszło nie tak. Zeskanuj kod jeszcze raz."
-    }
+    },
+    "rewardCode": "To kod odbioru nagrody. Pokazujesz go przy kasie, nie skanujesz."
   },
   "rewards": {
     "cost_one": "{{count}} żeton",
@@ -566,6 +568,158 @@
       "fri": "pt.",
       "sat": "sob.",
       "sun": "niedz."
+    },
+    "redeem": {
+      "preparing": "Przygotowujemy kod…",
+      "qrLabel": "Kod QR odbioru nagrody",
+      "codeLabel": "Kod odbioru: {{digits}}",
+      "validFor": "Kod ważny jeszcze {{time}}",
+      "showAtCounter": "Pokaż ten ekran przy kasie. Obsługa wpisze 6 cyfr.",
+      "cancel": "Anuluj kod",
+      "cancelFailed": "Nie udało się anulować. Sprawdź internet i spróbuj ponownie.",
+      "checking": "Sprawdzamy kod…",
+      "checkFailed": "Nie możemy sprawdzić kodu. Sprawdź internet.",
+      "pollTrouble": "Brak połączenia. Kod nadal działa, status sprawdzimy, gdy wróci internet.",
+      "confirmed": "Odebrane ✓",
+      "confirmedLead_one": "{{title}}. Wydano {{count}} żeton.",
+      "confirmedLead_few": "{{title}}. Wydano {{count}} żetony.",
+      "confirmedLead_many": "{{title}}. Wydano {{count}} żetonów.",
+      "confirmedLead_other": "{{title}}. Wydano {{count}} żetonu.",
+      "done": "Gotowe",
+      "expired": "Kod wygasł",
+      "expiredLead": "Żetony wróciły do Ciebie. Gdy będziesz przy kasie, wygeneruj nowy kod.",
+      "regenerate": "Wygeneruj nowy",
+      "failedTitle": "Nie udało się przygotować kodu",
+      "close": "Zamknij"
+    },
+    "redeemError": {
+      "notAuthenticated": "Sesja wygasła. Zaloguj się ponownie.",
+      "notAllowed": "Nagrody odbierają konta studentów.",
+      "rateLimited": "Za dużo prób w krótkim czasie. Odczekaj minutę i spróbuj ponownie.",
+      "unavailable": "Tej nagrody już nie ma w ofercie.",
+      "notNow": "Teraz tej nagrody nie da się odebrać. Sprawdź godziny odbioru.",
+      "cooldown": "Tę nagrodę znowu odbierzesz od {{date}}.",
+      "cooldownNoDate": "Tę nagrodę odebrano niedawno. Spróbuj później.",
+      "outOfStock": "Właśnie się skończyła. Zajrzyj później.",
+      "insufficientTokens_one": "Brakuje Ci {{count}} żetonu.",
+      "insufficientTokens_few": "Brakuje Ci {{count}} żetonów.",
+      "insufficientTokens_many": "Brakuje Ci {{count}} żetonów.",
+      "insufficientTokens_other": "Brakuje Ci {{count}} żetonu.",
+      "insufficientTokensNoCount": "Masz za mało żetonów.",
+      "tryAgain": "Nie udało się przygotować kodu. Spróbuj ponownie.",
+      "offline": "Odbiór nagrody wymaga internetu. Spróbuj, gdy wróci zasięg.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "gate": {
+    "title": "Chwileczkę",
+    "slow": "Ładowanie trwa dłużej niż zwykle. Sprawdź internet i spróbuj ponownie albo wyloguj się.",
+    "offline": "Brak połączenia. Spróbuj ponownie, gdy wróci internet, albo wyloguj się.",
+    "error": "Nie udało się wczytać Twojego konta. Spróbuj ponownie albo wyloguj się."
+  },
+  "partner": {
+    "title": "Potwierdź odbiór",
+    "lead": "Wpisz 6 cyfr z ekranu studenta. Kod działa 5 minut.",
+    "codeLabel": "Kod odbioru",
+    "confirm": "Potwierdź",
+    "confirmed": "Odbiór potwierdzony",
+    "handOver": "Wydaj nagrodę. Żetony zostały już zdjęte z konta studenta.",
+    "next": "Następny kod",
+    "notPartner": "Ten ekran jest dla kont partnerów.",
+    "error": {
+      "invalid": "Nie ma takiego kodu w Twoim lokalu. Sprawdź cyfry.",
+      "expired": "Ten kod wygasł. Poproś o wygenerowanie nowego.",
+      "ownCode": "To Twój własny kod. Nie możesz go potwierdzić.",
+      "withdrawn": "Nagroda „{{title}}” została wycofana. Kod anulowano, żetony wróciły do studenta.",
+      "outOfStock": "Nagroda „{{title}}” się skończyła. Kod anulowano, żetony wróciły do studenta.",
+      "notEnoughTokens": "Student nie ma już dość żetonów. Nie wydawaj nagrody.",
+      "rateLimited": "Za dużo prób w krótkim czasie. Odczekaj minutę.",
+      "notAllowed": "To konto nie może potwierdzać odbiorów.",
+      "offline": "Brak internetu. Potwierdzenie wymaga połączenia.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "leaderboard": {
+    "title": "Ranking uczelni",
+    "caption": "Średnia XP na aktywnego studenta. W rankingu są uczelnie, które mają co najmniej 5 aktywnych studentów.",
+    "periodLabel": "Okres rankingu",
+    "month": "Ten miesiąc",
+    "year": "Cały rok",
+    "emptyMonth": "W tym miesiącu żadna uczelnia nie ma jeszcze 5 aktywnych studentów. Ranking pojawi się, gdy ruszą check-iny.",
+    "emptyYear": "W tym roku żadna uczelnia nie ma jeszcze 5 aktywnych studentów.",
+    "openUniversity": "Otwiera profil uczelni",
+    "university": {
+      "mine": "Twoja uczelnia",
+      "rank": "{{rank}}. miejsce",
+      "avgXp": "Średnio {{xp}} XP na aktywnego studenta",
+      "active_one": "{{count}} aktywny student",
+      "active_few": "{{count}} aktywnych studentów",
+      "active_many": "{{count}} aktywnych studentów",
+      "active_other": "{{count}} aktywnego studenta",
+      "notRankedMonth": "W tym miesiącu uczelnia ma mniej niż 5 aktywnych studentów, więc nie ma jej w rankingu.",
+      "notRankedYear": "W tym roku uczelnia ma mniej niż 5 aktywnych studentów, więc nie ma jej w rankingu.",
+      "notFound": "Nie znamy takiej uczelni."
+    },
+    "note": {
+      "noUniversity": "Wybierz uczelnię, a Twoje punkty zaczną się liczyć do rankingu.",
+      "pending": "Potwierdź e-mail studencki, a Twoje punkty trafią do rankingu uczelni.",
+      "notRankedMonth": "{{name}} pojawi się w rankingu, gdy w tym miesiącu będzie miała co najmniej 5 aktywnych studentów.",
+      "notRankedYear": "{{name}} pojawi się w rankingu, gdy w tym roku będzie miała co najmniej 5 aktywnych studentów.",
+      "pickUniversity": "Wybierz uczelnię",
+      "confirmEmail": "Potwierdź e-mail studencki"
+    }
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "language": "Język",
+    "theme": "Wygląd",
+    "asPhone": "Jak w telefonie",
+    "polish": "Polski",
+    "english": "English",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "phoneOnly": "Język i wygląd zapisujemy na tym telefonie. Zostają też po wylogowaniu.",
+    "university": "Uczelnia",
+    "noUniversity": "Nie wybrano uczelni",
+    "universityVerified": "Potwierdzona e-mailem studenckim",
+    "universityPending": "Czeka na potwierdzenie e-mailem studenckim",
+    "universityNone": "Punkty nie liczą się do rankingu uczelni",
+    "changeUniversity": "Zmień uczelnię",
+    "change": "Zmień",
+    "studentEmail": "E-mail studencki",
+    "studentEmailLead": "Potwierdź go, a Twoje punkty trafią do rankingu.",
+    "add": "Dodaj",
+    "account": "Konto",
+    "developer": "Dla deweloperów",
+    "export": {
+      "action": "Pobierz moje dane",
+      "lead": "Plik JSON ze wszystkim, co o Tobie przechowujemy. Wyślesz go sobie albo zapiszesz w telefonie.",
+      "shareTitle": "CultureQuest – moje dane",
+      "offline": "Pobranie danych wymaga internetu.",
+      "failed": "Nie udało się przygotować danych. Spróbuj ponownie."
+    },
+    "delete": {
+      "action": "Usuń konto",
+      "title": "Usunąć konto?",
+      "lead": "Tego nie da się cofnąć. Konto i dane znikną od razu.",
+      "goneTitle": "Znikną:",
+      "gone": {
+        "profile": "profil, imię i nazwisko, adres e-mail",
+        "points": "XP, poziom i wszystkie żetony, także niewydane",
+        "passport": "pieczątki w paszporcie i historia check-inów",
+        "rewards": "odebrane nagrody i aktywne kody",
+        "university": "uczelnia i e-mail studencki, Twoje punkty wypadną z rankingu",
+        "rsvps": "zapisy „Wybieram się” i obserwowani organizatorzy"
+      },
+      "exportFirst": "Chcesz zachować kopię? Wróć i wybierz „Pobierz moje dane”.",
+      "confirm": "Usuń konto na zawsze",
+      "cancel": "Nie usuwaj",
+      "error": {
+        "staffAccount": "Konta organizatorów, partnerów i administratorów usuwamy ręcznie. Skontaktuj się z nami.",
+        "filesRemain": "Nie udało się usunąć Twoich zdjęć. Spróbuj ponownie.",
+        "offline": "Usunięcie konta wymaga internetu.",
+        "generic": "Nie udało się usunąć konta. Spróbuj ponownie."
+      }
     }
   }
 }

@@ -8,7 +8,9 @@ import {
   formatTime,
 } from '@/lib/format';
 
+import type { RedeemError } from './api';
 import { hasWeekdayLimit, weekdayRuns } from './logic';
+import { redeemErrorKey } from './redeemLogic';
 import type { Reward, RewardAvailability, RewardState } from './types';
 
 const WEEKDAY_KEYS = [
@@ -130,7 +132,26 @@ export function useRewardLabels() {
     }
   };
 
+  /** One sentence for anything `redeem_reward_start` refused, or a failed request. */
+  const redeemError = (error: RedeemError | null | undefined): string => {
+    const key = redeemErrorKey(error?.reason);
+    const { availableAt, tokensNeeded } = error?.details ?? {};
+    switch (key) {
+      case 'cooldown':
+        return availableAt
+          ? t('rewards.redeemError.cooldown', { date: dateTime(availableAt) })
+          : t('rewards.redeemError.cooldownNoDate');
+      case 'insufficientTokens':
+        return tokensNeeded
+          ? t('rewards.redeemError.insufficientTokens', { count: tokensNeeded })
+          : t('rewards.redeemError.insufficientTokensNoCount');
+      default:
+        return t(`rewards.redeemError.${key}`);
+    }
+  };
+
   return {
+    redeemError,
     schedule,
     cost,
     dateTime,

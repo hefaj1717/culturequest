@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
+import { leaderboardKeys } from '@/features/leaderboard/hooks';
 import { profileKeys } from '@/features/profile/hooks';
 
 import {
@@ -24,8 +25,12 @@ function useMembershipMutation<TInput, TResult>(mutationFn: (input: TInput) => P
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
-    // The profile shows the university; refresh it once the membership changed.
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: profileKeys.all }),
+    // The profile shows the university and the ranking marks it; refresh both.
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: profileKeys.all }),
+        queryClient.invalidateQueries({ queryKey: leaderboardKeys.all }),
+      ]),
   });
 }
 

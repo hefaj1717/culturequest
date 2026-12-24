@@ -149,6 +149,16 @@ describe('CheckInScreen – scanner', () => {
     expect(mockSupabase.rpc).not.toHaveBeenCalled();
   });
 
+  it('recognises a reward code and says where it belongs', async () => {
+    await renderWithProviders(<CheckInScreen openedFromEventId={null} />);
+    await screen.findByText('Zeskanuj kod przy wejściu');
+    await scan('cqr1.123456');
+    expect(
+      screen.getByText('To kod odbioru nagrody. Pokazujesz go przy kasie, nie skanujesz.'),
+    ).toBeOnTheScreen();
+    expect(mockSupabase.rpc).not.toHaveBeenCalled();
+  });
+
   it('checks in with the scanned code and the GPS reading', async () => {
     mockSupabase.rpc.mockResolvedValue(success());
     await renderWithProviders(<CheckInScreen openedFromEventId={EVENT_ID} />);

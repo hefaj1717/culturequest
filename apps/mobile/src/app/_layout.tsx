@@ -9,22 +9,26 @@ import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { GateScreen } from '@/features/auth/components/GateScreen';
 import { useAppGate } from '@/features/auth/useAppGate';
 import { OfflineBanner } from '@/features/shell/components/OfflineBanner';
 import { startNetworkSync, useIsOnline } from '@/lib/network';
+import { hydratePreferences, usePreferences } from '@/lib/preferences';
 import { persistOptions, queryClient } from '@/lib/queryClient';
 import { initSentry, withSentry } from '@/lib/sentry';
 import { toNavigationTheme, useAppFonts, useTheme } from '@/theme';
-import { ErrorState, Screen, ScreenBannerContext } from '@/ui';
+import { ScreenBannerContext } from '@/ui';
 
 initSentry();
 startNetworkSync();
+void hydratePreferences();
 void SplashScreen.preventAutoHideAsync();
 
 function RootLayout() {
   const theme = useTheme();
   const [fontsLoaded, fontError] = useAppFonts();
   const fontsReady = fontsLoaded || fontError !== null;
+  const preferencesReady = usePreferences((state) => state.ready);
   const online = useIsOnline();
 
   useEffect(() => {
@@ -32,8 +36,9 @@ function RootLayout() {
     void SystemUI.setBackgroundColorAsync(theme.colors.background);
   }, [theme.colors.background]);
 
-  // Keep the splash screen until fonts are in, so text never jumps between fonts.
-  if (!fontsReady) return null;
+  // Keep the splash screen until fonts and the saved theme and language are in, so text never
+  // jumps between fonts and the app never flashes in the wrong theme.
+  if (!fontsReady || !preferencesReady) return null;
 
   return (
     <GestureHandlerRootView style={styles.fill}>
@@ -53,21 +58,27 @@ function RootLayout() {
 /**
  * Signed out → (auth). Signed in without finished onboarding → onboarding/. Otherwise the app.
  * Stack.Protected moves the user when the area changes (sign-in, sign-out, onboarding done).
+ * While the area is unknown (e.g. right after sign-in) a gate screen is shown, never nothing.
  */
 function GatedStack() {
   const theme = useTheme();
-  const { area, retry, retrying } = useAppGate();
+  const gate = useAppGate();
+  const { area, view } = gate;
 
   useEffect(() => {
-    if (area !== 'loading') void SplashScreen.hideAsync();
-  }, [area]);
+    // The splash covers the quiet waiting screen; anything with a message must be visible.
+    if (view !== 'waiting') void SplashScreen.hideAsync();
+  }, [view]);
 
-  if (area === 'loading') return null;
-  if (area === 'onboardingError') {
+  if (view !== 'stack') {
     return (
-      <Screen>
-        <ErrorState onRetry={retry} retrying={retrying} />
-      </Screen>
+      <GateScreen
+        view={view}
+        onRetry={gate.retry}
+        retrying={gate.retrying}
+        onSignOut={gate.signOut}
+        signingOut={gate.signingOut}
+      />
     );
   }
 
@@ -88,6 +99,14 @@ function GatedStack() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="event/[id]" />
         <Stack.Screen name="reward/[id]" />
+        <Stack.Screen name="partner/confirm" />
+        <Stack.Screen name="leaderboard" />
+        <Stack.Screen name="settings" />
+        <Stack.Screen name="university/[id]" />
+        <Stack.Screen
+          name="reward/redeem/[id]"
+          options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }}
+        />
         <Stack.Screen
           name="check-in/scan"
           options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }}

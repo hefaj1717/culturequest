@@ -1,5 +1,5 @@
 import { toUniversityRank } from './api';
-import { selectPodiumWithMine } from './logic';
+import { myRankingNote, selectPodiumWithMine } from './logic';
 import { mockMonthlyRankingRows } from './mock';
 
 const ranking = mockMonthlyRankingRows.map(toUniversityRank);
@@ -12,6 +12,7 @@ describe('toUniversityRank', () => {
       shortName: 'UMCS',
       rank: 1,
       avgXp: 412,
+      activeStudents: 38,
       isMine: false,
     });
   });
@@ -31,5 +32,17 @@ describe('selectPodiumWithMine', () => {
 
   it('handles an empty ranking', () => {
     expect(selectPodiumWithMine([])).toEqual({ podium: [], mine: null });
+  });
+});
+
+describe('myRankingNote', () => {
+  it('says why the own university is missing, or nothing', () => {
+    expect(myRankingNote({ universityId: null, status: null }, ranking)).toBe('noUniversity');
+    expect(myRankingNote({ universityId: 'uni-umcs', status: 'pending' }, ranking)).toBe('pending');
+    expect(myRankingNote({ universityId: 'uni-umcs', status: 'rejected' }, ranking)).toBe(
+      'pending',
+    );
+    expect(myRankingNote({ universityId: 'uni-umcs', status: 'verified' }, ranking)).toBeNull();
+    expect(myRankingNote({ universityId: 'uni-x', status: 'verified' }, ranking)).toBe('notRanked');
   });
 });

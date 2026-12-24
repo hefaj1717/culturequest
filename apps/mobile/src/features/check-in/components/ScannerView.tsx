@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { isRewardQrPayload } from '@/features/rewards/logic';
 import { useTheme } from '@/theme';
 import { Text } from '@/ui';
 
@@ -31,7 +32,8 @@ export function ScannerView({ active, busyLabel, onCode, onClose }: ScannerViewP
   const { width } = useWindowDimensions();
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
-  const [hint, setHint] = useState(false);
+  // A code that is not a check-in: a foreign one (menu, ticket) or a reward code from our app.
+  const [hint, setHint] = useState<'foreign' | 'reward' | null>(null);
   const lastForeign = useRef<string | null>(null);
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export function ScannerView({ active, busyLabel, onCode, onClose }: ScannerViewP
 
   useEffect(() => {
     if (!hint) return;
-    const timer = setTimeout(() => setHint(false), HINT_MS);
+    const timer = setTimeout(() => setHint(null), HINT_MS);
     return () => clearTimeout(timer);
   }, [hint]);
 
@@ -82,7 +84,7 @@ export function ScannerView({ active, busyLabel, onCode, onClose }: ScannerViewP
                 } else if (lastForeign.current !== data) {
                   // A menu link or a ticket: say it once, keep scanning.
                   lastForeign.current = data;
-                  setHint(true);
+                  setHint(isRewardQrPayload(data) ? 'reward' : 'foreign');
                 }
               }
             : undefined
@@ -119,7 +121,12 @@ export function ScannerView({ active, busyLabel, onCode, onClose }: ScannerViewP
           >
             {busyLabel ? <ActivityIndicator color={colors.onCamera} /> : null}
             <Text variant="body" align="center" style={onCamera} accessibilityLiveRegion="polite">
-              {busyLabel ?? (hint ? t('checkIn.notOurCode') : t('checkIn.caption'))}
+              {busyLabel ??
+                (hint === 'reward'
+                  ? t('checkIn.rewardCode')
+                  : hint === 'foreign'
+                    ? t('checkIn.notOurCode')
+                    : t('checkIn.caption'))}
             </Text>
           </View>
         </View>

@@ -1,6 +1,6 @@
 import { onlineManager } from '@tanstack/react-query';
-import { act, fireEvent, screen } from '@testing-library/react-native';
-import { Alert } from 'react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import { mockSupabase, resetMockSupabase } from '../../../test/supabaseMock';
 import { renderWithProviders } from '../../../test/renderWithProviders';
@@ -62,11 +62,11 @@ beforeEach(() => {
     if (name === 'my_rewards') return Promise.resolve(rewardsResult);
     return Promise.resolve({ data: null, error: new Error(`unexpected rpc ${name}`) });
   });
-  jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
 });
 
 afterEach(() => {
   onlineManager.setOnline(true);
+  (router.push as jest.Mock).mockClear();
   jest.restoreAllMocks();
 });
 
@@ -96,16 +96,60 @@ describe('RewardDetailsScreen', () => {
     expect(screen.queryByText('ul. Przykładowa 1 (adres testowy)')).toBeNull();
   });
 
-  it('"Odbierz" does not start a redemption yet (stage 7 task 3)', async () => {
+  it('"Odbierz" asks for the code once, even on a double tap, then opens the code screen', async () => {
+    let answer: (value: unknown) => void = () => undefined;
+    mockSupabase.rpc.mockImplementation((name: string) => {
+      if (name === 'get_my_profile') return Promise.resolve({ data: [profileRow], error: null });
+      if (name === 'my_rewards') return Promise.resolve(rewardsResult);
+      if (name === 'redeem_reward_start') {
+        return new Promise((resolve) => {
+          answer = resolve;
+        });
+      }
+      return Promise.resolve({ data: [], error: null });
+    });
+    await renderWithProviders(<RewardDetailsScreen rewardId="coffee" />);
+    const button = await screen.findByRole('button', { name: 'Odbierz' });
+    await fireEvent.press(button);
+    await fireEvent.press(button);
+
+    expect(calledRpcs().filter((name) => name === 'redeem_reward_start')).toHaveLength(1);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Odbierz' })).toBeBusy());
+
+    await act(async () =>
+      answer({
+        data: {
+          success: true,
+          redemption_id: 'h1',
+          code: '048213',
+          expires_at: new Date(Date.now() + 300_000).toISOString(),
+          server_now: new Date().toISOString(),
+          token_cost: 20,
+          reward_title: 'Kawa filtrowana',
+        },
+        error: null,
+      }),
+    );
+    expect(router.push).toHaveBeenCalledWith('/reward/redeem/coffee');
+  });
+
+  it('a refused start says why under the button and refreshes the reward', async () => {
+    mockSupabase.rpc.mockImplementation((name: string) => {
+      if (name === 'get_my_profile') return Promise.resolve({ data: [profileRow], error: null });
+      if (name === 'my_rewards') return Promise.resolve(rewardsResult);
+      if (name === 'redeem_reward_start') {
+        return Promise.resolve({ data: { success: false, error: 'rate_limited' }, error: null });
+      }
+      return Promise.resolve({ data: [], error: null });
+    });
     await renderWithProviders(<RewardDetailsScreen rewardId="coffee" />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Odbierz' }));
 
-    expect(Alert.alert).toHaveBeenCalledWith(
-      'Jeszcze nie gotowe',
-      expect.any(String),
-      expect.any(Array),
-    );
-    expect(calledRpcs()).not.toContain('redeem_reward_start');
+    expect(
+      await screen.findByText('Za dużo prób w krótkim czasie. Odczekaj minutę i spróbuj ponownie.'),
+    ).toBeOnTheScreen();
+    expect(calledRpcs().filter((name) => name === 'my_rewards').length).toBeGreaterThanOrEqual(2);
+    expect(router.push).not.toHaveBeenCalled();
   });
 
   it('an active code wins over every other state and offers "Pokaż kod"', async () => {
@@ -114,7 +158,7 @@ describe('RewardDetailsScreen', () => {
         {
           ...coffee,
           active_redemption_id: 'h1',
-          active_expires_at: '2026-12-24T12:05:00Z',
+          active_expires_at: new Date(Date.now() + 120_000).toISOString(),
           stock_left: 0,
           cooldown_until: '2026-12-30T10:00:00Z',
           token_cost: 500,
@@ -126,9 +170,24 @@ describe('RewardDetailsScreen', () => {
     await renderWithProviders(<RewardDetailsScreen rewardId="coffee" />);
 
     expect(await screen.findByText('Masz aktywny kod. Pokaż go przy kasie.')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Pokaż kod' }));
+    expect(screen.getByRole('button', { name: 'Pokaż kod' })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Odbierz' })).toBeNull();
-    expect(calledRpcs()).not.toContain('redeem_reward_start');
+  });
+
+  it('an active code that has run out is no longer shown', async () => {
+    rewardsResult = {
+      data: [
+        {
+          ...coffee,
+          active_redemption_id: 'h1',
+          active_expires_at: new Date(Date.now() - 1000).toISOString(),
+        },
+      ],
+      error: null,
+    };
+    await renderWithProviders(<RewardDetailsScreen rewardId="coffee" />);
+    expect(await screen.findByRole('button', { name: 'Odbierz' })).toBeOnTheScreen();
+    expect(screen.queryByText('Masz aktywny kod. Pokaż go przy kasie.')).toBeNull();
   });
 
   it.each([

@@ -1,4 +1,4 @@
-import { resolveArea, type GateInput } from './gate';
+import { gateView, resolveArea, type GateInput } from './gate';
 
 const base: GateInput = {
   status: 'signedIn',
@@ -35,5 +35,23 @@ describe('resolveArea', () => {
 
   it('shows an error only when there is nothing to go on', () => {
     expect(resolveArea({ ...base, onboardingFailed: true })).toBe('onboardingError');
+  });
+});
+
+describe('gateView', () => {
+  it('shows the routes once the area is known', () => {
+    for (const area of ['auth', 'onboarding', 'app'] as const) {
+      expect(gateView({ area, slow: true, paused: true })).toBe('stack');
+    }
+  });
+
+  it('never leaves a blank screen while the area is unknown', () => {
+    expect(gateView({ area: 'loading', slow: false, paused: false })).toBe('waiting');
+    expect(gateView({ area: 'loading', slow: true, paused: false })).toBe('slow');
+    expect(gateView({ area: 'loading', slow: false, paused: true })).toBe('offline');
+  });
+
+  it('offers a way out when the onboarding check failed', () => {
+    expect(gateView({ area: 'onboardingError', slow: false, paused: false })).toBe('error');
   });
 });

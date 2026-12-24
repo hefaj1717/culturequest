@@ -1,3 +1,4 @@
+import { RequestTimeoutError } from '@/lib/fetchWithTimeout';
 import { buildCaptchaHtml, parseCaptchaMessage } from './captchaHtml';
 import { TURNSTILE_TEST_SITE_KEY, turnstileSiteKey, visibleSocialProviders } from './config';
 import { AuthFlowError, toAuthFlowError } from './errors';
@@ -60,6 +61,8 @@ describe('toAuthFlowError', () => {
   it('recognises network failures', () => {
     expect(toAuthFlowError({ name: 'AuthRetryableFetchError', status: 0 }).key).toBe('network');
     expect(toAuthFlowError(new TypeError('Network request failed')).key).toBe('network');
+    // The request timeout (lib/fetchWithTimeout.ts): signing in against a silent server.
+    expect(toAuthFlowError(new RequestTimeoutError()).key).toBe('network');
   });
 
   it('explains a missing Supabase configuration', () => {

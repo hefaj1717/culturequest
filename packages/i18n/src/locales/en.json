@@ -112,7 +112,8 @@
     "historyEmpty": "Events you check in at will show up here.",
     "xpUnit": "XP",
     "signOut": "Sign out",
-    "devQr": "Test QR code"
+    "devQr": "Test QR code",
+    "partnerConfirm": "Confirm pick-ups"
   },
   "sheet": {
     "dismissHint": "Swipe down or tap outside the sheet to close"
@@ -487,7 +488,8 @@
       "notAllowed": "This account can't check in.",
       "offline": "No connection. Check-in needs the internet – try again when you have signal.",
       "generic": "Something went wrong. Scan the code again."
-    }
+    },
+    "rewardCode": "This is a reward code. You show it at the counter, you don't scan it."
   },
   "rewards": {
     "cost_one": "{{count}} token",
@@ -538,6 +540,152 @@
       "fri": "Fri",
       "sat": "Sat",
       "sun": "Sun"
+    },
+    "redeem": {
+      "preparing": "Preparing your code…",
+      "qrLabel": "Reward pick-up QR code",
+      "codeLabel": "Pick-up code: {{digits}}",
+      "validFor": "Code valid for {{time}}",
+      "showAtCounter": "Show this screen at the counter. Staff will type in the 6 digits.",
+      "cancel": "Cancel code",
+      "cancelFailed": "Couldn't cancel. Check your connection and try again.",
+      "checking": "Checking the code…",
+      "checkFailed": "We can't check the code. Check your connection.",
+      "pollTrouble": "No connection. The code still works; we'll check its status when you're back online.",
+      "confirmed": "Claimed ✓",
+      "confirmedLead_one": "{{title}}. {{count}} token spent.",
+      "confirmedLead_other": "{{title}}. {{count}} tokens spent.",
+      "done": "Done",
+      "expired": "Code expired",
+      "expiredLead": "Your tokens are back. Make a new code when you're at the counter.",
+      "regenerate": "Make a new code",
+      "failedTitle": "Couldn't prepare the code",
+      "close": "Close"
+    },
+    "redeemError": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "notAllowed": "Rewards are for student accounts.",
+      "rateLimited": "Too many tries in a short time. Wait a minute and try again.",
+      "unavailable": "This reward is no longer on offer.",
+      "notNow": "This reward can't be claimed right now. Check the pick-up hours.",
+      "cooldown": "You can claim this reward again from {{date}}.",
+      "cooldownNoDate": "This reward was claimed recently. Try again later.",
+      "outOfStock": "It has just run out. Check back later.",
+      "insufficientTokens_one": "You need {{count}} more token.",
+      "insufficientTokens_other": "You need {{count}} more tokens.",
+      "insufficientTokensNoCount": "You don't have enough tokens.",
+      "tryAgain": "Couldn't prepare the code. Please try again.",
+      "offline": "Claiming a reward needs an internet connection. Try again when you're back online.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "gate": {
+    "title": "One moment",
+    "slow": "This is taking longer than usual. Check your connection and try again, or sign out.",
+    "offline": "No connection. Try again when you are back online, or sign out.",
+    "error": "We couldn't load your account. Try again or sign out."
+  },
+  "partner": {
+    "title": "Confirm pick-up",
+    "lead": "Type the 6 digits from the student's screen. A code works for 5 minutes.",
+    "codeLabel": "Pick-up code",
+    "confirm": "Confirm",
+    "confirmed": "Pick-up confirmed",
+    "handOver": "Hand over the reward. The tokens have already been taken from the student's account.",
+    "next": "Next code",
+    "notPartner": "This screen is for partner accounts.",
+    "error": {
+      "invalid": "No such code at your venue. Check the digits.",
+      "expired": "This code has expired. Ask the student for a new one.",
+      "ownCode": "This is your own code. You can't confirm it.",
+      "withdrawn": "“{{title}}” has been withdrawn. The code was cancelled and the tokens went back to the student.",
+      "outOfStock": "“{{title}}” has run out. The code was cancelled and the tokens went back to the student.",
+      "notEnoughTokens": "The student no longer has enough tokens. Don't hand over the reward.",
+      "rateLimited": "Too many tries in a short time. Wait a minute.",
+      "notAllowed": "This account can't confirm pick-ups.",
+      "offline": "No internet. Confirming needs a connection.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "leaderboard": {
+    "title": "University ranking",
+    "caption": "Average XP per active student. Universities with at least 5 active students are ranked.",
+    "periodLabel": "Ranking period",
+    "month": "This month",
+    "year": "Whole year",
+    "emptyMonth": "No university has 5 active students yet this month. The ranking appears once check-ins start.",
+    "emptyYear": "No university has 5 active students yet this year.",
+    "openUniversity": "Opens the university profile",
+    "university": {
+      "mine": "Your university",
+      "rank": "Place {{rank}}",
+      "avgXp": "{{xp}} XP on average per active student",
+      "active_one": "{{count}} active student",
+      "active_other": "{{count}} active students",
+      "notRankedMonth": "This month the university has fewer than 5 active students, so it is not ranked.",
+      "notRankedYear": "This year the university has fewer than 5 active students, so it is not ranked.",
+      "notFound": "We don't know this university."
+    },
+    "note": {
+      "noUniversity": "Choose your university and your points start counting in the ranking.",
+      "pending": "Confirm your student e-mail and your points count in the university ranking.",
+      "notRankedMonth": "{{name}} will appear in the ranking once it has at least 5 active students this month.",
+      "notRankedYear": "{{name}} will appear in the ranking once it has at least 5 active students this year.",
+      "pickUniversity": "Choose university",
+      "confirmEmail": "Confirm student e-mail"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Appearance",
+    "asPhone": "Same as phone",
+    "polish": "Polski",
+    "english": "English",
+    "light": "Light",
+    "dark": "Dark",
+    "phoneOnly": "Language and appearance are saved on this phone. They stay after you sign out.",
+    "university": "University",
+    "noUniversity": "No university chosen",
+    "universityVerified": "Confirmed with your student e-mail",
+    "universityPending": "Waiting for your student e-mail",
+    "universityNone": "Your points don't count towards a university ranking",
+    "changeUniversity": "Change university",
+    "change": "Change",
+    "studentEmail": "Student e-mail",
+    "studentEmailLead": "Confirm it and your points count in the ranking.",
+    "add": "Add",
+    "account": "Account",
+    "developer": "For developers",
+    "export": {
+      "action": "Download my data",
+      "lead": "A JSON file with everything we store about you. Send it to yourself or save it on your phone.",
+      "shareTitle": "CultureQuest – my data",
+      "offline": "Downloading your data needs an internet connection.",
+      "failed": "Couldn't prepare your data. Please try again."
+    },
+    "delete": {
+      "action": "Delete account",
+      "title": "Delete your account?",
+      "lead": "This can't be undone. Your account and data disappear right away.",
+      "goneTitle": "What disappears:",
+      "gone": {
+        "profile": "your profile, name and e-mail address",
+        "points": "XP, level and all tokens, including unspent ones",
+        "passport": "passport stamps and check-in history",
+        "rewards": "claimed rewards and active codes",
+        "university": "your university and student e-mail; your points leave the ranking",
+        "rsvps": "“I'm going” sign-ups and followed organisers"
+      },
+      "exportFirst": "Want a copy first? Go back and choose “Download my data”.",
+      "confirm": "Delete my account for good",
+      "cancel": "Keep my account",
+      "error": {
+        "staffAccount": "Organiser, partner and admin accounts are deleted by hand. Please contact us.",
+        "filesRemain": "Couldn't delete your photos. Please try again.",
+        "offline": "Deleting your account needs an internet connection.",
+        "generic": "Couldn't delete your account. Please try again."
+      }
     }
   }
 }

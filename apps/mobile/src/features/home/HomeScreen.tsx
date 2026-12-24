@@ -10,7 +10,6 @@ import { useUnreadNotificationsCount } from '@/features/notifications/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { openCheckIn } from '@/features/check-in/openCheckIn';
 import { notBuiltYet } from '@/features/shell/notBuiltYet';
-import { useMockData } from '@/lib/mockApi';
 import { useNow } from '@/lib/useNow';
 import { useTheme } from '@/theme';
 import { ErrorState, Screen, Skeleton } from '@/ui';
@@ -29,9 +28,8 @@ export function HomeScreen() {
   const events = useEventList(homeSearchParams(now));
   const profile = useMyProfile();
   const unread = useUnreadNotificationsCount();
-  // The ranking (stage 7) is a mock so far: dev bypass only. Quests (stage 6) are hidden
-  // everywhere until they ship; QuestSection stays in features/home/components for stage 6.
-  const showMockRanking = useMockData();
+  // Quests (stage 6) are hidden everywhere until they ship; QuestSection stays in
+  // features/home/components for stage 6. The ranking is real data (mock only in dev bypass).
   const { live, upcoming } = selectHomeEvents(flattenPages(events.data), now);
   const firstName = profile.isPending ? undefined : (profile.data?.firstName ?? null);
   const seeAll = () => router.navigate('/discover');
@@ -68,7 +66,10 @@ export function HomeScreen() {
           </>
         )}
 
-        {showMockRanking ? <RankingSection onSeeAll={notBuiltYet} /> : null}
+        <RankingSection
+          onSeeAll={() => router.push('/leaderboard')}
+          onOpen={(id) => router.push(`/university/${id}`)}
+        />
       </View>
     </Screen>
   );

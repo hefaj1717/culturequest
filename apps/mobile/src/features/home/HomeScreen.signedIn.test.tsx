@@ -16,6 +16,22 @@ beforeEach(() => {
     if (name === 'get_my_profile') {
       return Promise.resolve({ data: [{ ...mockProfileRow, first_name: 'Ola' }], error: null });
     }
+    if (name === 'university_ranking') {
+      return Promise.resolve({
+        data: [
+          {
+            university_id: 'kul',
+            name: 'Katolicki Uniwersytet Lubelski Jana Pawła II',
+            short_name: 'KUL',
+            rank: 1,
+            avg_xp: 171,
+            active_students: 12,
+            is_mine: true,
+          },
+        ],
+        error: null,
+      });
+    }
     if (name === 'search_events') {
       return Promise.resolve({ data: buildMockEventRows(new Date()), error: null });
     }
@@ -25,15 +41,22 @@ beforeEach(() => {
 });
 
 describe('HomeScreen for a signed-in account', () => {
-  it('greets with the real name and hides sections that are still mocks', async () => {
+  it('greets with the real name, shows the real ranking and hides the quests', async () => {
     await renderWithProviders(<HomeScreen />);
 
     expect(await screen.findByText(/, Ola$/)).toBeOnTheScreen();
     expect(await screen.findByText('Koncert muzyki klezmerskiej')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Powiadomienia' })).toBeOnTheScreen();
-    // Quests (stage 6) and the ranking (stage 7) are not on the server yet.
+    // Quests (stage 6) are not on the server yet; the ranking comes from university_ranking.
     expect(screen.queryByText('Twój aktywny quest')).toBeNull();
-    expect(screen.queryByText('Uczelnie w tym miesiącu')).toBeNull();
+    expect(screen.getByText('Uczelnie w tym miesiącu')).toBeOnTheScreen();
+    expect(
+      await screen.findByLabelText(
+        '1. miejsce: Katolicki Uniwersytet Lubelski Jana Pawła II, 171 XP, Twoja uczelnia',
+      ),
+    ).toBeOnTheScreen();
+    // Never the made-up universities of the dev bypass.
+    expect(screen.queryByText('Uniwersytet Medyczny')).toBeNull();
     expect(screen.queryByText(/Tomek/)).toBeNull();
   });
 });

@@ -1,53 +1,18 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useMonthlyRanking } from '@/features/leaderboard/hooks';
 import { selectPodiumWithMine } from '@/features/leaderboard/logic';
-import type { UniversityRank } from '@/features/leaderboard/types';
-import { formatNumber } from '@/lib/format';
-import { useTheme, type ColorToken } from '@/theme';
+import { RankRow } from '@/features/leaderboard/components/RankRow';
+import { useTheme } from '@/theme';
 import { EmptyState, ErrorState, SectionHeader, Skeleton, Text } from '@/ui';
 
-const RANK_COLORS: Record<number, ColorToken> = { 1: 'gold', 2: 'silver', 3: 'bronze' };
-
-function RankLine({ row }: { row: UniversityRank }) {
-  const { t, i18n } = useTranslation();
-  const { spacing, typography } = useTheme();
-  const xp = formatNumber(row.avgXp, i18n.language);
-  const tabular = { fontVariant: typography.number.fontVariant };
-
-  return (
-    <View
-      accessible
-      accessibilityLabel={[
-        t('home.rankingRow', { rank: row.rank, name: row.name, xp }),
-        row.isMine ? t('home.rankingMine') : null,
-      ]
-        .filter(Boolean)
-        .join(', ')}
-      style={[styles.line, { gap: spacing.sm, paddingVertical: spacing.xs }]}
-    >
-      <Text
-        variant="itemTitle"
-        color={RANK_COLORS[row.rank] ?? 'text'}
-        style={[tabular, { minWidth: spacing.lg }]}
-      >
-        {row.rank}
-      </Text>
-      <View style={styles.name}>
-        <Text variant="body" numberOfLines={1}>
-          {row.shortName}
-        </Text>
-        {row.isMine ? <Text variant="caption">{t('home.rankingMine')}</Text> : null}
-      </View>
-      <Text variant="body" style={tabular}>
-        {t('profile.xp', { xp })}
-      </Text>
-    </View>
-  );
+interface RankingSectionProps {
+  onSeeAll: () => void;
+  onOpen: (universityId: string) => void;
 }
 
-export function RankingSection({ onSeeAll }: { onSeeAll: () => void }) {
+export function RankingSection({ onSeeAll, onOpen }: RankingSectionProps) {
   const { t } = useTranslation();
   const { spacing, typography } = useTheme();
   const ranking = useMonthlyRanking();
@@ -77,16 +42,11 @@ export function RankingSection({ onSeeAll }: { onSeeAll: () => void }) {
       ) : (
         <View>
           {podium.map((row) => (
-            <RankLine key={row.universityId} row={row} />
+            <RankRow key={row.universityId} row={row} onPress={() => onOpen(row.universityId)} />
           ))}
-          {mine ? <RankLine row={mine} /> : null}
+          {mine ? <RankRow row={mine} onPress={() => onOpen(mine.universityId)} /> : null}
         </View>
       )}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  line: { flexDirection: 'row', alignItems: 'center' },
-  name: { flex: 1 },
-});

@@ -18,9 +18,10 @@ interface TableQuery extends PromiseLike<Result> {
   delete: () => TableQuery;
   update: () => TableQuery;
   single: () => TableQuery;
+  maybeSingle: () => TableQuery;
 }
 
-function tableQuery(result: () => Result): TableQuery {
+function tableQuery(result: () => Result | Promise<Result>): TableQuery {
   const query: TableQuery = {
     select: () => query,
     order: () => query,
@@ -34,6 +35,7 @@ function tableQuery(result: () => Result): TableQuery {
     delete: () => query,
     update: () => query,
     single: () => query,
+    maybeSingle: () => query,
     then: (resolve, reject) => Promise.resolve(result()).then(resolve, reject),
   };
   return query;
@@ -54,11 +56,16 @@ const auth = {
   onAuthStateChange: jest.fn(),
 };
 
-/** Rows returned by `from(table)` queries, per table. */
-const tables: Record<string, Result> = {};
+/** Rows returned by `from(table)` queries, per table. A promise that never settles = a hanging request. */
+const tables: Record<string, Result | Promise<Result>> = {};
+
+/** `storage.from(bucket)` – one shared fake bucket; set results per test. */
+const bucket = { list: jest.fn(), remove: jest.fn(), upload: jest.fn() };
 
 export const mockSupabase = {
   auth,
+  bucket,
+  storage: { from: jest.fn(() => bucket) },
   rpc: jest.fn(),
   functions: { invoke: jest.fn() },
   tables,
@@ -71,6 +78,9 @@ export function resetMockSupabase(): void {
     data: { subscription: { unsubscribe: jest.fn() } },
   }));
   mockSupabase.rpc.mockReset();
+  for (const fn of Object.values(bucket)) fn.mockReset();
+  bucket.list.mockResolvedValue({ data: [], error: null });
+  bucket.remove.mockResolvedValue({ data: [], error: null });
   mockSupabase.functions.invoke.mockReset();
   for (const key of Object.keys(tables)) delete tables[key];
 }

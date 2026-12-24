@@ -2,12 +2,11 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { useSignOut } from '@/features/auth/hooks';
+import { useIsPartner } from '@/features/partner/hooks';
 import { PassportGrid } from '@/features/passport/components/PassportGrid';
 import { VisitHistory } from '@/features/passport/components/VisitHistory';
 import { RewardsSection } from '@/features/rewards/components/RewardsSection';
 import { useRewards } from '@/features/rewards/hooks';
-import { notBuiltYet } from '@/features/shell/notBuiltYet';
 import { useRefreshOnFocus } from '@/lib/useRefreshOnFocus';
 import { useTheme } from '@/theme';
 import { Button, ErrorState, Screen, Skeleton } from '@/ui';
@@ -31,10 +30,10 @@ function ProfileSkeleton() {
 
 export function ProfileScreen() {
   const { t } = useTranslation();
-  const signOut = useSignOut();
   const { spacing } = useTheme();
   const profile = useMyProfile();
   const rewards = useRewards();
+  const partner = useIsPartner();
   useRefreshOnFocus([profile.refetch, rewards.refetch]);
 
   return (
@@ -46,7 +45,7 @@ export function ProfileScreen() {
       ) : (
         <View style={{ gap: spacing.xxl }}>
           <View style={{ gap: spacing.xl }}>
-            <ProfileHeader profile={profile.data} onSettings={notBuiltYet} />
+            <ProfileHeader profile={profile.data} onSettings={() => router.push('/settings')} />
             <ProgressBlock profile={profile.data} />
           </View>
           <PassportGrid />
@@ -57,29 +56,15 @@ export function ProfileScreen() {
           <VisitHistory />
         </View>
       )}
-      {/* Until settings exist (stage 7), sign-out lives at the bottom of the profile. */}
-      <View style={{ paddingTop: spacing.xl }}>
-        <Button
-          variant="text"
-          label={t('profile.signOut')}
-          loading={signOut.isPending}
-          onPress={() => signOut.mutate()}
-        />
-        {__DEV__ ? (
-          <>
-            <Button
-              variant="text"
-              label={t('profile.devComponents')}
-              onPress={() => router.push('/dev/ui')}
-            />
-            <Button
-              variant="text"
-              label={t('profile.devQr')}
-              onPress={() => router.push('/dev/qr')}
-            />
-          </>
-        ) : null}
-      </View>
+      {partner.data ? (
+        <View style={{ paddingTop: spacing.xl }}>
+          <Button
+            variant="outline"
+            label={t('profile.partnerConfirm')}
+            onPress={() => router.push('/partner/confirm')}
+          />
+        </View>
+      ) : null}
     </Screen>
   );
 }

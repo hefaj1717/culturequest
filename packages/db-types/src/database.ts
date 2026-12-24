@@ -1379,6 +1379,8 @@ export type Database = {
       complete_onboarding: { Args: never; Returns: Json }
       confirm_age: { Args: never; Returns: Json }
       consume_places_search_quota: { Args: never; Returns: boolean }
+      delete_my_account: { Args: never; Returns: Json }
+      export_my_data: { Args: never; Returns: Json }
       get_event: {
         Args: { p_event_id: string }
         Returns: {

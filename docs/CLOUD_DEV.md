@@ -216,7 +216,37 @@ wydarzenia i przypomni, żeby na ekranie z kodem wybrać **wydarzenie**, nie mie
 2. Na telefonie (Expo Go, `env:cloud`): logowanie `student@culturequest.test` → Odkrywaj pokazuje
    wydarzenie z kroku 8 → „Zrób check-in” → kod z `qr:test` (organizer) → pieczątka i
    „+50 XP · +5 żetonów”.
-3. Profil → Kod QR do testów → dziennik prób: jeden wpis na skan.
+3. Profil → Ustawienia → Dla deweloperów → Kod QR do testów → dziennik prób: jeden wpis na skan.
+
+## 11. Nagrody i ranking (etap 7)
+
+Po `cloud_dev.sql`, tym samym kontenerem. Kawiarnia testowa, barista `partner@culturequest.test`
+(hasło z `CQ_TEST_PASSWORD`, potrzebne tylko przy pierwszym uruchomieniu), 5 nagród i doładowanie
+`student@` do 120 żetonów (bez XP):
+
+```
+docker run --rm -i -e CQ_DEV_DB_URL -e CQ_TEST_PASSWORD -e PGPASSWORD postgres:17-alpine \
+  sh -c 'psql "$CQ_DEV_DB_URL"' < supabase/seeds/reward_test.sql
+# kolejny odbiór tej samej nagrody od razu: dopisz -v reset_cooldown=1 po psql "$CQ_DEV_DB_URL"
+```
+
+Ranking (21 kont `ranking-test-NN@culturequest.test` bez hasła; UMCS 7, KUL 6, Politechnika 5,
+Uniwersytet Przyrodniczy 3 – poniżej progu, ukryty). XP raz na miesiąc, ponowne uruchomienie nic nie dubluje:
+
+```
+docker run --rm -i -e CQ_DEV_DB_URL -e PGPASSWORD postgres:17-alpine \
+  sh -c 'psql "$CQ_DEV_DB_URL"' < supabase/seeds/ranking_test.sql
+# usunięcie: sh -c 'psql "$CQ_DEV_DB_URL" -v remove=1' < supabase/seeds/ranking_test.sql
+```
+
+Test odbioru: telefon 1 – `student@` → Profil → Nagrody → „Kawa filtrowana” → „Odbierz”;
+telefon 2 (albo ten sam po wylogowaniu) – `partner@` → Profil → „Potwierdzanie odbiorów” → 6 cyfr.
+Telefon 1 w ciągu ~3 s pokazuje „Odebrane ✓”.
+
+**Bez poczty w chmurze** (dostawca nieskonfigurowany): e-mail studencki z Ustawień nie przyjdzie
+(`student-email-code` → `not_configured`), kody rejestracji i resetu hasła przychodzą tylko na adresy
+członków zespołu projektu. Język, motyw, eksport i usunięcie konta działają bez poczty.
+Usuwanie konta testuj na nowym koncie, nie na `student@` (konta pracowników baza i tak odrzuci).
 
 ## Co dalej (nie teraz)
 

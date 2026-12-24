@@ -4,7 +4,8 @@ import * as Crypto from 'expo-crypto';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 
-import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+import { largeSecureStore } from '@/lib/secureStorage';
+import { AUTH_STORAGE_KEY, getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 
 import { AuthFlowError, toAuthFlowError } from './errors';
 import type { AuthUser } from './types';
@@ -46,6 +47,22 @@ export async function signOutOnServer(): Promise<void> {
   const auth = getSupabase().auth;
   const global = await auth.signOut({ scope: 'global' }).catch((error: unknown) => ({ error }));
   if (global.error) await auth.signOut({ scope: 'local' });
+}
+
+/** Ends the session on this phone only (the account is gone, so there is no server session). */
+export async function signOutOnPhone(): Promise<void> {
+  if (!isSupabaseConfigured) return;
+  await getSupabase()
+    .auth.signOut({ scope: 'local' })
+    .catch(() => undefined);
+}
+
+/**
+ * Last resort when the server sign-out does not finish: deletes the encrypted session saved on
+ * the phone, so the next launch starts signed out. Never throws.
+ */
+export async function forgetSessionOnPhone(): Promise<void> {
+  await largeSecureStore.removeItem(AUTH_STORAGE_KEY).catch(() => undefined);
 }
 
 /**

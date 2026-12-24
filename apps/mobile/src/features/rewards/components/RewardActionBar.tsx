@@ -12,6 +12,10 @@ interface RewardActionBarProps {
   /** The sentence for states without a button (from `useRewardLabels().detailsState`). */
   sentence: string | null;
   online: boolean;
+  /** The code is being prepared: the button shows it and ignores taps. */
+  busy: boolean;
+  /** Why the last "Odbierz" / "Pokaż kod" failed, if it did. */
+  error: string | null;
   onRedeem: () => void;
   onShowCode: () => void;
 }
@@ -24,6 +28,8 @@ export function RewardActionBar({
   state,
   sentence,
   online,
+  busy,
+  error,
   onRedeem,
   onShowCode,
 }: RewardActionBarProps) {
@@ -44,6 +50,11 @@ export function RewardActionBar({
         backgroundColor: colors.background,
       }}
     >
+      {error && actionable && online ? (
+        <Text variant="secondary" color="danger" align="center" accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
       {actionable && !online ? (
         <View style={{ minHeight: sizes.buttonHeight, justifyContent: 'center' }}>
           <Text
@@ -62,6 +73,7 @@ export function RewardActionBar({
             haptic
             variant="primary"
             label={t('rewards.details.redeem')}
+            loading={busy}
             onPress={onRedeem}
           />
           <Text variant="secondary" align="center">
@@ -80,6 +92,7 @@ export function RewardActionBar({
             haptic
             variant="primary"
             label={t('rewards.details.showCode')}
+            loading={busy}
             onPress={onShowCode}
           />
         </>

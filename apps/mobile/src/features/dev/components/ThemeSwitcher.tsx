@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { setThemePreference } from '@/lib/preferences';
 import { useTheme, useThemePreference, type ThemePreference } from '@/theme';
 import { Chip, Text } from '@/ui';
 
@@ -16,7 +17,7 @@ const OPTIONS: {
 export function ThemeSwitcher() {
   const { t } = useTranslation();
   const { spacing } = useTheme();
-  const { preference, setPreference } = useThemePreference();
+  const preference = useThemePreference((state) => state.preference);
 
   return (
     <View style={{ gap: spacing.xs }}>
@@ -27,7 +28,7 @@ export function ThemeSwitcher() {
             key={option.value}
             label={t(option.labelKey)}
             selected={preference === option.value}
-            onPress={() => setPreference(option.value)}
+            onPress={() => void setThemePreference(option.value)}
           />
         ))}
       </View>

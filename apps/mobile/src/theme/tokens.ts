@@ -182,6 +182,8 @@ export const sizes = {
   checkbox: 24,
   checkboxBorder: 1.5,
   checkboxIcon: 16,
+  /** Reward pick-up QR code (largest; smaller on narrow screens). */
+  rewardQr: 240,
   /** Event details photo: share of the screen height. */
   heroFraction: 0.4,
   /** QR frame on the scanner: share of the screen width, and its outline. */

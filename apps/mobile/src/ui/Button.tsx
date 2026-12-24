@@ -6,11 +6,14 @@ import { useTheme, type ColorToken } from '@/theme';
 
 import { Text } from './Text';
 
-export type ButtonVariant = 'primary' | 'accent' | 'outline' | 'text';
+export type ButtonVariant = 'primary' | 'accent' | 'outline' | 'text' | 'danger' | 'dangerText';
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
-  /** Only one filled button (primary or accent) per screen. `accent` = the main action. */
+  /**
+   * Only one filled button (primary, accent or danger) per screen. `accent` = the main action;
+   * `danger` / `dangerText` only for what cannot be undone (deleting the account).
+   */
   variant?: ButtonVariant;
   loading?: boolean;
   icon?: Icon;
@@ -27,6 +30,8 @@ const VARIANT_COLORS: Record<
   accent: { bg: 'accent', fg: 'onAccent', border: null },
   outline: { bg: null, fg: 'primary', border: 'primary' },
   text: { bg: null, fg: 'primary', border: null },
+  danger: { bg: 'danger', fg: 'onAccent', border: null },
+  dangerText: { bg: null, fg: 'danger', border: null },
 };
 
 export function Button({
@@ -60,7 +65,8 @@ export function Button({
         {
           minHeight: sizes.buttonHeight,
           borderRadius: radius.button,
-          paddingHorizontal: variant === 'text' ? spacing.xs : spacing.lg,
+          paddingHorizontal:
+            variant === 'text' || variant === 'dangerText' ? spacing.xs : spacing.lg,
           backgroundColor: scheme.bg ? colors[scheme.bg] : 'transparent',
           borderColor: scheme.border ? colors[scheme.border] : 'transparent',
           borderWidth: scheme.border ? sizes.hairline : 0,

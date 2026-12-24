@@ -5,6 +5,7 @@ import type { Database } from '@culturequest/db-types';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
+import { withTimeout } from './fetchWithTimeout';
 import { largeSecureStore } from './secureStorage';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
@@ -42,6 +43,8 @@ export function getSupabase(): SupabaseClient<Database> {
         detectSessionInUrl: false,
         flowType: 'pkce',
       },
+      // Every request (auth, REST, RPC, functions) gives up after REQUEST_TIMEOUT_MS.
+      global: { fetch: withTimeout((...args) => fetch(...args)) },
     });
     watchAppState(client);
   }

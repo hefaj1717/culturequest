@@ -1,4 +1,5 @@
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import { mockSupabase, resetMockSupabase } from '../../../test/supabaseMock';
 import { renderWithProviders } from '../../../test/renderWithProviders';
@@ -107,5 +108,28 @@ describe('ProfileScreen for a signed-in account', () => {
     expect(screen.getByText('Brakuje 105 żetonów')).toBeOnTheScreen();
     const texts = screen.getAllByText(/^Kawa/).map((node) => node.props.children);
     expect(texts.indexOf(coffee.props.children)).toBeLessThan(texts.indexOf(big.props.children));
+  });
+
+  it('a student does not see "Potwierdzanie odbiorów"', async () => {
+    mockSupabase.auth.getSession.mockResolvedValue({ data: { session: { user: { id: 'u1' } } } });
+    mockSupabase.tables.user_roles = { data: [{ role: 'student' }], error: null };
+    await renderWithProviders(<ProfileScreen />);
+    expect(await screen.findByText('Ola Nowak')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Potwierdzanie odbiorów' })).toBeNull();
+  });
+
+  it('a partner sees "Potwierdzanie odbiorów"', async () => {
+    mockSupabase.auth.getSession.mockResolvedValue({ data: { session: { user: { id: 'u1' } } } });
+    mockSupabase.tables.user_roles = { data: [{ role: 'partner' }], error: null };
+    await renderWithProviders(<ProfileScreen />);
+    expect(await screen.findByRole('button', { name: 'Potwierdzanie odbiorów' })).toBeOnTheScreen();
+  });
+
+  it('opens the settings; sign-out has moved there', async () => {
+    await renderWithProviders(<ProfileScreen />);
+    expect(await screen.findByText('Ola Nowak')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Wyloguj się' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ustawienia' }));
+    expect(router.push).toHaveBeenCalledWith('/settings');
   });
 });

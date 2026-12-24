@@ -1,4 +1,12 @@
-import { hasWeekdayLimit, rewardState, sortRewards, weekdayRuns } from './logic';
+import {
+  hasWeekdayLimit,
+  isRewardQrPayload,
+  nextCodeExpiry,
+  rewardQrPayload,
+  rewardState,
+  sortRewards,
+  weekdayRuns,
+} from './logic';
 import type { Reward } from './types';
 
 function reward(overrides: Partial<Reward> = {}): Reward {
@@ -20,8 +28,11 @@ function reward(overrides: Partial<Reward> = {}): Reward {
   };
 }
 
+const now = new Date('2026-12-24T12:00:00Z');
+const soon = '2026-12-24T12:05:00Z';
+
 const everythingWrong: Partial<Reward> = {
-  activeRedemption: { id: 'h1', expiresAt: '2026-12-24T12:05:00Z' },
+  activeRedemption: { id: 'h1', expiresAt: soon },
   stockLeft: 0,
   cooldownUntil: '2026-12-30T10:00:00Z',
   tokenCost: 500,
@@ -30,7 +41,7 @@ const everythingWrong: Partial<Reward> = {
 
 describe('rewardState', () => {
   it('is ready when nothing stands in the way', () => {
-    expect(rewardState(reward(), 20)).toEqual({ kind: 'ready' });
+    expect(rewardState(reward(), 20, now)).toEqual({ kind: 'ready' });
   });
 
   it.each([
@@ -40,25 +51,25 @@ describe('rewardState', () => {
     ['missingTokens', { activeRedemption: null, stockLeft: null, cooldownUntil: null }],
     ['closed', { activeRedemption: null, stockLeft: 3, cooldownUntil: null, tokenCost: 10 }],
   ] as const)('picks %s first when everything after it applies too', (kind, fix) => {
-    expect(rewardState(reward({ ...everythingWrong, ...fix }), 100).kind).toBe(kind);
+    expect(rewardState(reward({ ...everythingWrong, ...fix }), 100, now).kind).toBe(kind);
   });
 
   it('counts missing tokens against the available balance', () => {
-    expect(rewardState(reward({ tokenCost: 30 }), 15)).toEqual({
+    expect(rewardState(reward({ tokenCost: 30 }), 15, now)).toEqual({
       kind: 'missingTokens',
       missing: 15,
     });
   });
 
   it('keeps the cooldown date', () => {
-    expect(rewardState(reward({ cooldownUntil: '2027-01-02T13:05:00Z' }), 50)).toEqual({
+    expect(rewardState(reward({ cooldownUntil: '2027-01-02T13:05:00Z' }), 50, now)).toEqual({
       kind: 'cooldown',
       until: '2027-01-02T13:05:00Z',
     });
   });
 
   it('unlimited stock (null) is never out of stock', () => {
-    expect(rewardState(reward({ stockLeft: null }), 50).kind).toBe('ready');
+    expect(rewardState(reward({ stockLeft: null }), 50, now).kind).toBe('ready');
   });
 });
 
@@ -69,10 +80,10 @@ describe('sortRewards', () => {
       reward({ id: 'cake', tokenCost: 30 }),
       reward({ id: 'closed', tokenCost: 25, openNow: false }),
       reward({ id: 'coffee', tokenCost: 20 }),
-      reward({ id: 'active', tokenCost: 10, activeRedemption: { id: 'h', expiresAt: 'x' } }),
+      reward({ id: 'active', tokenCost: 10, activeRedemption: { id: 'h', expiresAt: soon } }),
       reward({ id: 'gone', tokenCost: 10, stockLeft: 0 }),
     ];
-    expect(sortRewards(rewards, 40).map(({ reward: r }) => r.id)).toEqual([
+    expect(sortRewards(rewards, 40, now).map(({ reward: r }) => r.id)).toEqual([
       'active',
       'coffee',
       'cake',
@@ -96,5 +107,28 @@ describe('weekdays', () => {
     expect(hasWeekdayLimit(null)).toBe(false);
     expect(hasWeekdayLimit([1, 2, 3, 4, 5, 6, 7])).toBe(false);
     expect(hasWeekdayLimit([1, 2, 3, 4, 5])).toBe(true);
+  });
+});
+
+describe('active code over time', () => {
+  const withCode = reward({ activeRedemption: { id: 'h1', expiresAt: soon } });
+
+  it('"Masz aktywny kod" goes away by itself once the code has run out', () => {
+    expect(rewardState(withCode, 50, now).kind).toBe('activeCode');
+    expect(rewardState(withCode, 50, new Date(soon)).kind).toBe('ready');
+  });
+
+  it('knows when to refresh the list next', () => {
+    expect(nextCodeExpiry([withCode, reward({ id: 'r2' })], now)).toBe(new Date(soon).getTime());
+    expect(nextCodeExpiry([withCode], new Date(soon))).toBeNull();
+  });
+});
+
+describe('reward QR payload', () => {
+  it('uses its own prefix, not the check-in one', () => {
+    expect(rewardQrPayload('048213')).toBe('cqr1.048213');
+    expect(isRewardQrPayload('cqr1.048213')).toBe(true);
+    expect(isRewardQrPayload('cq1.e.x')).toBe(false);
+    expect(isRewardQrPayload('cqr1.12345')).toBe(false);
   });
 });

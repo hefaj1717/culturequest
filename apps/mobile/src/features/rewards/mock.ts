@@ -1,4 +1,5 @@
 import type { RewardRow } from './api';
+import type { RedemptionCode, RedemptionStatus, RedemptionStatusInfo } from './types';
 
 // Partner names are placeholders until real cafés sign up. One reward per state the screen shows.
 const kawiarnia = {
@@ -69,3 +70,48 @@ export const mockRewardRows: RewardRow[] = [
     token_cost: 80,
   },
 ];
+
+// Dev bypass only: a fake code that the "barista" never confirms. Kept in memory.
+const MOCK_HOLD_MS = 5 * 60 * 1000;
+const mockHolds = new Map<string, { code: RedemptionCode; status: RedemptionStatus }>();
+
+export function mockStart(rewardId: string): RedemptionCode {
+  const running = [...mockHolds.values()].find(
+    (hold) =>
+      hold.code.rewardId === rewardId &&
+      hold.status === 'pending' &&
+      new Date(hold.code.expiresAt).getTime() > Date.now(),
+  );
+  if (running) return { ...running.code, serverNow: new Date().toISOString() };
+  const reward = mockRewardRows.find((row) => row.id === rewardId);
+  const code: RedemptionCode = {
+    redemptionId: `mock-hold-${rewardId}-${Date.now()}`,
+    rewardId,
+    rewardTitle: reward?.title ?? '',
+    code: '482913',
+    expiresAt: new Date(Date.now() + MOCK_HOLD_MS).toISOString(),
+    serverNow: new Date().toISOString(),
+    tokenCost: reward?.token_cost ?? 0,
+  };
+  mockHolds.set(code.redemptionId, { code, status: 'pending' });
+  return code;
+}
+
+export function mockRedemptionStatus(redemptionId: string): RedemptionStatusInfo {
+  const hold = mockHolds.get(redemptionId);
+  const expired = hold ? new Date(hold.code.expiresAt).getTime() <= Date.now() : true;
+  const status = hold?.status ?? 'expired';
+  return {
+    id: redemptionId,
+    rewardTitle: hold?.code.rewardTitle ?? '',
+    status: status === 'pending' && expired ? 'expired' : status,
+    expiresAt: hold?.code.expiresAt ?? new Date().toISOString(),
+    serverNow: new Date().toISOString(),
+  };
+}
+
+export function mockCancel(redemptionId: string): RedemptionStatus {
+  const hold = mockHolds.get(redemptionId);
+  if (hold && hold.status === 'pending') hold.status = 'cancelled';
+  return hold?.status ?? 'cancelled';
+}

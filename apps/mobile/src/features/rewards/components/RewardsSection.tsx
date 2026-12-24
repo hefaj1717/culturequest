@@ -7,7 +7,7 @@ import { useNow } from '@/lib/useNow';
 import { useTheme } from '@/theme';
 import { EmptyState, ErrorState, ListItem, SectionHeader } from '@/ui';
 
-import { useRewards } from '../hooks';
+import { useRefreshAtCodeExpiry, useRewards } from '../hooks';
 import { sortRewards } from '../logic';
 import { useRewardLabels } from '../useRewardLabels';
 
@@ -21,11 +21,13 @@ interface RewardsSectionProps {
 export function RewardsSection({ tokens, onOpen }: RewardsSectionProps) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
-  const now = useNow();
+  // Every few seconds, so "Masz aktywny kod" goes away right when the code runs out.
+  const now = useNow(5000);
   const online = useIsOnline();
   const labels = useRewardLabels();
   const rewards = useRewards();
-  const items = sortRewards(rewards.data ?? [], tokens);
+  useRefreshAtCodeExpiry(rewards.data);
+  const items = sortRewards(rewards.data ?? [], tokens, now);
 
   return (
     <View style={{ gap: spacing.xxs }}>

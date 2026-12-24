@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useMyProfile } from '@/features/profile/hooks';
-import { notBuiltYet } from '@/features/shell/notBuiltYet';
 import { useIsOnline } from '@/lib/network';
 import { useNow } from '@/lib/useNow';
 import { useRefreshOnFocus } from '@/lib/useRefreshOnFocus';
@@ -13,7 +12,7 @@ import { EmptyState, ErrorState, Screen, Skeleton, Text, useScreenBanner } from 
 import { RewardActionBar } from './components/RewardActionBar';
 import { RewardFacts } from './components/RewardFacts';
 import { RewardHero } from './components/RewardHero';
-import { useReward } from './hooks';
+import { useRefreshAtCodeExpiry, useReward, useRewards, useStartRedemption } from './hooks';
 import { rewardState } from './logic';
 import { useRewardLabels } from './useRewardLabels';
 
@@ -46,13 +45,16 @@ function DetailsSkeleton() {
 export function RewardDetailsScreen({ rewardId }: RewardDetailsScreenProps) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
-  const now = useNow();
+  // Every few seconds, so "Masz aktywny kod" goes away right when the code runs out.
+  const now = useNow(5000);
   const online = useIsOnline();
   const banner = useScreenBanner();
   const labels = useRewardLabels();
   const reward = useReward(rewardId);
   const profile = useMyProfile();
+  const start = useStartRedemption(rewardId);
   useRefreshOnFocus([reward.refetch, profile.refetch]);
+  useRefreshAtCodeExpiry(useRewards().data);
 
   if (!reward.data || !profile.data) {
     const notFound = reward.data === null;
@@ -88,7 +90,10 @@ export function RewardDetailsScreen({ rewardId }: RewardDetailsScreenProps) {
 
   const data = reward.data;
   const tokens = profile.data.tokensAvailable;
-  const state = rewardState(data, tokens);
+  const state = rewardState(data, tokens, now);
+  // "Odbierz" and "Pokaż kod" both ask the server for the code (a running one comes back as it
+  // is), then open the code screen. While the request runs the button is busy: one tap, one call.
+  const openCode = () => start.start(() => router.push(`/reward/redeem/${data.id}`));
 
   return (
     <Screen padded={false} edges={[]}>
@@ -107,10 +112,10 @@ export function RewardDetailsScreen({ rewardId }: RewardDetailsScreenProps) {
         state={state}
         sentence={labels.detailsState(data, state, now)}
         online={online}
-        // The code screen arrives in stage 7 task 3. Until then both buttons only say so and
-        // never call redeem_reward_start.
-        onRedeem={notBuiltYet}
-        onShowCode={notBuiltYet}
+        busy={start.isPending}
+        error={start.isError ? labels.redeemError(start.error) : null}
+        onRedeem={openCode}
+        onShowCode={openCode}
       />
     </Screen>
   );

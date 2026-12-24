@@ -529,14 +529,16 @@ Odbiór: przejście całego questu z 3 punktami w terenie. Postęp widoczny na g
 
 ### Etap 7. Nagrody, profil, ranking (tydzień 9)
 
-- [ ] Profil uczelni: ukryć sekcję „historia podium” – od etapu 2 baza nie ma sezonów rankingu, więc nie ma dla niej danych
-- [ ] Lista i szczegóły nagród, odbiór z kodem QR i odliczaniem
-- [ ] Profil z blokiem postępu, paszportem, historią
-- [ ] Ranking uczelni (miesiąc / rok) i profil uczelni
-- [ ] Ustawienia: język, motyw, zgody, eksport danych, usunięcie konta
-- [ ] Ustawienia: e-mail studencki (ekrany `StudentEmailScreen` / `StudentEmailCodeScreen` z `features/university`), zmiana uczelni, wyloguj (tymczasowo na dole Profilu)
+- [x] Profil uczelni: ukryć sekcję „historia podium” – od etapu 2 baza nie ma sezonów rankingu, więc nie ma dla niej danych
+- [x] Lista i szczegóły nagród, odbiór z kodem QR i odliczaniem (migracja 0005: `my_rewards`, `my_redemption`, `redeem_reward_cancel`; modal `reward/redeem/[id]`)
+- [x] Tymczasowy ekran partnera „Potwierdź odbiór” (6 cyfr, `partner/confirm`) – do czasu panelu z etapu 9
+- [x] Profil z blokiem postępu, paszportem, historią
+- [x] Ranking uczelni (miesiąc / rok) i profil uczelni; liczba aktywnych studentów tylko od progu 5. Seed `supabase/seeds/ranking_test.sql`
+- [x] Ustawienia: język, motyw (zostają po wylogowaniu), eksport danych, usunięcie konta (migracja 0006). Zgody → etap 10, powiadomienia → etap 8
+- [x] Ustawienia: e-mail studencki (ekrany `StudentEmailScreen` / `StudentEmailCodeScreen` z `features/university`), zmiana uczelni, wyloguj
 
 Odbiór: pełna ścieżka od check-inu do odebrania kawy w kawiarni partnerskiej. Dwa jednoczesne odbiory tej samej nagrody są niemożliwe.
+Stan: logika i testy gotowe (pgTAP `05_rewards`, `13_rewards_app`, `14_account`); przejście na dwóch telefonach do zrobienia – lista w `docs/etap-7-raport.md`.
 
 ### Etap 8. Szlif (tydzień 10)
 
@@ -556,7 +558,7 @@ Odbiór: każdy ekran da się obsłużyć czytnikiem ekranu. Brak tekstów po an
 - [ ] Organizator: wydarzenia, ekran wejścia z QR, kreator questu, statystyki frekwencji
 - [ ] Partner: nagrody, potwierdzanie odbioru. Od migracji 0005 kolumn `rewards.rejection_reason`, `reviewed_by`, `created_by` nie czyta przez API nikt (także partner i admin) – panel potrzebuje do nich własnego RPC
 - [ ] Admin: kolejka akceptacji, użytkownicy, dziennik zdarzeń
-- [ ] Statystyki zbiorcze z progiem min. 10 osób
+- [ ] Statystyki zbiorcze z progiem min. 10 osób. Usunięcie konta (0006) kasuje jego check-iny i odbiory, więc historia statystyk partnerów spada – jeśli ma przetrwać, potrzebne liczniki zbiorcze zapisywane w chwili zdarzenia
 
 Odbiór: osoba spoza projektu (np. znajomy z CSK) dodaje wydarzenie bez instrukcji w mniej niż 10 minut.
 
@@ -564,6 +566,7 @@ Odbiór: osoba spoza projektu (np. znajomy z CSK) dodaje wydarzenie bez instrukc
 
 - [ ] Polityka prywatności, regulamin, karty w App Store i Google Play, zrzuty ekranu
 - [ ] Ustawienia: zmiana hasła dla zalogowanego (odłożona z etapu 7)
+- [ ] Ustawienia: zgody (odłożone z etapu 7) i adres kontaktowy w komunikacie o usuwaniu kont pracowników (dziś „Skontaktuj się z nami” bez adresu)
 - [ ] Zamknięta beta: TestFlight i Google Play testy wewnętrzne, 20–30 studentów, 2–3 instytucje, 2 kawiarnie
 - [ ] Ankieta po tygodniu, poprawki
 - [ ] Przegląd bezpieczeństwa z listy z sekcji „Backend i bezpieczeństwo” punkt po punkcie

@@ -3,7 +3,13 @@ import { create } from 'zustand';
 import { setMockDataEnabled } from '@/lib/mockApi';
 import { clearUserData } from '@/lib/queryClient';
 
-import { fetchSessionUser, signOutOnServer, subscribeToAuthChanges } from './api';
+import {
+  fetchSessionUser,
+  forgetSessionOnPhone,
+  signOutOnPhone,
+  signOutOnServer,
+  subscribeToAuthChanges,
+} from './api';
 import type { AuthStatus, AuthUser } from './types';
 
 interface SessionState {
@@ -57,22 +63,68 @@ export async function withSessionHeld<T>(task: () => Promise<T>): Promise<T> {
   }
 }
 
-/** Loads the saved session and follows later changes. Returns the unsubscribe function. */
-export function startSessionSync(): () => void {
+/** Reads the saved session again (the gate's "Spróbuj ponownie" while it is still unknown). */
+export function reloadSession(): void {
   const { setUser } = useSessionStore.getState();
-  const unsubscribe = subscribeToAuthChanges((user) => useSessionStore.getState().setUser(user));
   fetchSessionUser()
     .then(setUser)
     // A session we cannot read is a signed-out phone, not a crash.
     .catch(() => setUser(null));
+}
+
+/** Loads the saved session and follows later changes. Returns the unsubscribe function. */
+export function startSessionSync(): () => void {
+  const unsubscribe = subscribeToAuthChanges((user) => useSessionStore.getState().setUser(user));
+  reloadSession();
   return unsubscribe;
 }
 
-/** Signs out everywhere it can and wipes the user's cached data (memory and disk). */
+/** Server sign-out may wait on the network or on Supabase's session lock; we do not. */
+export const SIGN_OUT_SERVER_WAIT_MS = 8_000;
+
+function waitAtMost(task: Promise<void>, ms: number): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('sign-out timed out')), ms);
+    task.then(
+      () => {
+        clearTimeout(timer);
+        resolve();
+      },
+      (error: unknown) => {
+        clearTimeout(timer);
+        reject(error instanceof Error ? error : new Error(String(error)));
+      },
+    );
+  });
+}
+
+/**
+ * Signs out everywhere it can and always ends signed out on this phone: if the server does not
+ * answer (offline, hanging request), the saved session is deleted locally, then the user's
+ * cached data is wiped (memory and disk).
+ */
 export async function signOut(): Promise<void> {
   try {
-    await signOutOnServer();
+    await waitAtMost(signOutOnServer(), SIGN_OUT_SERVER_WAIT_MS).catch(() =>
+      forgetSessionOnPhone(),
+    );
   } finally {
+    await clearUserData();
+    setMockDataEnabled(false);
+    useSessionStore.setState({ status: 'signedOut', user: null, held: false, heldUser: undefined });
+  }
+}
+
+/**
+ * After `delete_my_account`: the user no longer exists, so nothing is asked of the server
+ * beyond a local sign-out. The saved session and every cached byte are removed whatever that
+ * call does (it may fail: the refresh token died with the account).
+ */
+export async function forgetDeletedAccount(): Promise<void> {
+  try {
+    await waitAtMost(signOutOnPhone(), SIGN_OUT_SERVER_WAIT_MS).catch(() => undefined);
+  } finally {
+    await forgetSessionOnPhone();
     await clearUserData();
     setMockDataEnabled(false);
     useSessionStore.setState({ status: 'signedOut', user: null, held: false, heldUser: undefined });

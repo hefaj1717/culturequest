@@ -153,6 +153,9 @@ Kontrast tekstu min. 4,5:1 (WCAG AA). Teksty skalują się do 130% bez łamania 
   `student-email-code`); aplikacja nigdy go nie widzi.
 - Dane z mocków (`features/*/mock.ts`) tylko w trybie „Pomiń logowanie” (`usesMockData()` w `lib/mockApi.ts`).
   Zalogowany użytkownik nigdy nie widzi zmyślonych danych: sekcja bez backendu jest dla niego ukryta albo pusta.
+- Język i motyw: `lib/preferences.ts` (AsyncStorage `cq.device-preferences.v1`), poza `clearUserData()` – zostają po
+  wylogowaniu. Usunięcie konta: `delete_my_account` (0006) + `forgetDeletedAccount()`; pliki ze Storage usuwa aplikacja
+  przez API Storage (baza nie może kasować `storage.objects`).
 - Cache zapytań na dysku tylko dla kluczy z listy dozwolonych (`PERSISTED_QUERY_ROOTS` w
   `apps/mobile/src/lib/queryPersistence.ts`: events, quests, passport, profile, leaderboard).
   Nigdy kody odbioru nagród ani nic związanego z check-inem (blokuje to też filtr segmentów klucza).
@@ -173,7 +176,7 @@ Kontrast tekstu min. 4,5:1 (WCAG AA). Teksty skalują się do 130% bez łamania 
 
 ```
 pnpm install
-pnpm --filter mobile start          # Expo Go: zeskanuj QR aparatem / w Expo Go (galeria: Profil → Komponenty)
+pnpm --filter mobile start          # Expo Go: zeskanuj QR aparatem / w Expo Go (galeria: Profil → Ustawienia → Dla deweloperów)
 pnpm --filter mobile start:dev-client  # dopiero gdy dojdzie moduł natywny spoza Expo Go
 pnpm --filter mobile test           # Jest (aplikacja)
 pnpm lint && pnpm typecheck         # cały monorepo
@@ -188,9 +191,10 @@ supabase gen types typescript --local > packages/db-types/src/database.ts   # po
 docker exec -i supabase_db_culturequest psql -U postgres -d postgres < supabase/seeds/scroll_test_events.sql   # +120 wydarzeń (test płynności)
 docker exec -i supabase_db_culturequest psql -U postgres -d postgres -v venue=CSK -v hours=3 < supabase/seeds/field_test_event.sql   # wydarzenie „trwa teraz” (albo -v name=... -v lat=... -v lng=...)
 docker exec -i supabase_db_culturequest psql -U postgres -d postgres < supabase/seeds/reward_test.sql   # barista partner@, 5 nagród, student@ do 120 żetonów (-v reset_cooldown=1 czyści jego odbiory)
+docker exec -i supabase_db_culturequest psql -U postgres -d postgres < supabase/seeds/ranking_test.sql   # ranking: 3 uczelnie nad progiem 5, 1 pod (-v remove=1 usuwa)
 pnpm --filter mobile env:cloud      # aplikacja przeciw culturequest-dev (.env.cloud → .env.local); env:local wraca. Potem start --clear
 # Projekt w chmurze (culturequest-dev): docs/CLOUD_DEV.md; dane i konta testowe: supabase/seeds/cloud_dev.sql
-pnpm qr:test                        # rotujący QR na laptopie (http://localhost:5174, konto organizatora); w aplikacji: Profil → Kod QR do testów
+pnpm qr:test                        # rotujący QR na laptopie (http://localhost:5174, konto organizatora); w aplikacji: Ustawienia → Dla deweloperów → Kod QR do testów
 supabase functions serve places-search   # Edge Function lokalnie (sekrety: supabase/functions/.env)
 docker run --rm -v "$PWD/supabase/functions":/fns -w /fns denoland/deno:2.1.4 deno test places-search student-email-code   # testy Deno
 open http://127.0.0.1:54324              # Mailpit: kody z maili (rejestracja, reset hasła, e-mail studencki)

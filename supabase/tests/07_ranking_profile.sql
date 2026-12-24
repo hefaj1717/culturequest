@@ -27,7 +27,7 @@ create function pg_temp.login(p_key text) returns void language sql as $$
     json_build_object('sub', (select id from fx where k = p_key), 'role', 'authenticated')::text, true);
 $$;
 
-select plan(16);
+select plan(18);
 
 -- levels: 0 / 100 / 300 / 700 / 1500
 select results_eq($$select * from private.level_for_xp(0)$$, $$values (1, 0, 100)$$, 'level 1 at 0 xp');
@@ -73,6 +73,10 @@ select throws_ok($$select * from public.university_ranking('week')$$, '22023', n
 
 select pg_temp.login('b1');
 select is((select is_mine from public.university_ranking('month')), false, 'is_mine false for another university');
+select is((select count(*)::int from public.university_ranking('month') where university_id = 'pgtap-b'), 0,
+  'a member of a university below the threshold does not see it (no student count)');
+select is((select count(*)::int from public.user_university_memberships where university_id = 'pgtap-b'), 1,
+  'memberships of a university cannot be counted: only the own row is visible');
 
 reset role;
 set local role anon;

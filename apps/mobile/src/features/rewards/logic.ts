@@ -1,11 +1,20 @@
 import type { Reward, RewardState } from './types';
 
+/** The user's code is still running at `now` (a hold past expires_at no longer counts). */
+export function hasActiveCode(reward: Reward, now: Date): boolean {
+  return (
+    reward.activeRedemption !== null &&
+    new Date(reward.activeRedemption.expiresAt).getTime() > now.getTime()
+  );
+}
+
 /**
  * The one state shown for a reward. Order when several apply: active code, out of stock,
  * cooldown, missing tokens, closed now. `tokensAvailable` already excludes tokens held by codes.
+ * An active code that has run out by `now` is ignored, so "Masz aktywny kod" goes away by itself.
  */
-export function rewardState(reward: Reward, tokensAvailable: number): RewardState {
-  if (reward.activeRedemption) return { kind: 'activeCode' };
+export function rewardState(reward: Reward, tokensAvailable: number, now: Date): RewardState {
+  if (hasActiveCode(reward, now)) return { kind: 'activeCode' };
   if (reward.stockLeft !== null && reward.stockLeft <= 0) return { kind: 'outOfStock' };
   if (reward.cooldownUntil) return { kind: 'cooldown', until: reward.cooldownUntil };
   const missing = reward.tokenCost - tokensAvailable;
@@ -29,9 +38,13 @@ function group(state: RewardState): number {
  * Profile list: an active code first, then what can be redeemed now (cheapest first), then the
  * rest by how few tokens are missing.
  */
-export function sortRewards(rewards: Reward[], tokensAvailable: number): RewardWithState[] {
+export function sortRewards(
+  rewards: Reward[],
+  tokensAvailable: number,
+  now: Date,
+): RewardWithState[] {
   return rewards
-    .map((reward) => ({ reward, state: rewardState(reward, tokensAvailable) }))
+    .map((reward) => ({ reward, state: rewardState(reward, tokensAvailable, now) }))
     .sort(
       (a, b) =>
         group(a.state) - group(b.state) ||
@@ -56,4 +69,26 @@ export function weekdayRuns(days: number[]): [number, number][] {
 /** All seven days (or no list) means no weekday limit. */
 export function hasWeekdayLimit(days: number[] | null): days is number[] {
   return days !== null && new Set(days.filter((d) => d >= 1 && d <= 7)).size < 7;
+}
+
+/**
+ * What the redemption QR encodes: `cqr1.<6 digits>`. Not `cq1.` (check-in), so the check-in
+ * scanner can tell a reward code apart and say so, and the partner panel (stage 9) can scan it.
+ */
+export const REWARD_QR_PREFIX = 'cqr1.';
+
+export function rewardQrPayload(code: string): string {
+  return `${REWARD_QR_PREFIX}${code}`;
+}
+
+export function isRewardQrPayload(raw: string): boolean {
+  return /^cqr1\.\d{6}$/.test(raw.trim());
+}
+
+/** Earliest moment one of the user's codes runs out, to refresh the list right then. */
+export function nextCodeExpiry(rewards: Reward[], now: Date): number | null {
+  const times = rewards
+    .filter((reward) => hasActiveCode(reward, now))
+    .map((reward) => new Date(reward.activeRedemption?.expiresAt ?? 0).getTime());
+  return times.length > 0 ? Math.min(...times) : null;
 }

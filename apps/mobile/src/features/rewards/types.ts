@@ -47,3 +47,29 @@ export type RewardState =
   | { kind: 'missingTokens'; missing: number }
   | { kind: 'closed' }
   | { kind: 'ready' };
+
+export type RedemptionStatus = 'pending' | 'confirmed' | 'expired' | 'cancelled';
+
+/**
+ * A running code from `redeem_reward_start`. Lives only in memory (never on disk, never logged):
+ * the query root `rewards` is not persisted, and the key carries the `redemption` segment.
+ */
+export interface RedemptionCode {
+  redemptionId: string;
+  rewardId: string;
+  rewardTitle: string;
+  code: string;
+  expiresAt: string;
+  /** Server clock when the answer was made, ISO. */
+  serverNow: string;
+  tokenCost: number;
+}
+
+/** Status of one own code from `my_redemption` (never includes the code itself). */
+export interface RedemptionStatusInfo {
+  id: string;
+  rewardTitle: string;
+  status: RedemptionStatus;
+  expiresAt: string;
+  serverNow: string;
+}

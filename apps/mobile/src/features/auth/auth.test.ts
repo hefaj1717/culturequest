@@ -1,5 +1,11 @@
 import { toAuthUser } from './api';
-import { signOut, useSessionStore, withSessionHeld } from './sessionStore';
+import {
+  forgetDeletedAccount,
+  SIGN_OUT_SERVER_WAIT_MS,
+  signOut,
+  useSessionStore,
+  withSessionHeld,
+} from './sessionStore';
 
 const mockSignOut = jest.fn();
 const mockClearUserData = jest.fn(() => Promise.resolve());
@@ -9,6 +15,10 @@ jest.mock('@/lib/supabase', () => ({
   getSupabase: () => ({ auth: { signOut: mockSignOut } }),
 }));
 jest.mock('@/lib/queryClient', () => ({ clearUserData: () => mockClearUserData() }));
+const mockRemoveItem = jest.fn((_key: string) => Promise.resolve());
+jest.mock('@/lib/secureStorage', () => ({
+  largeSecureStore: { removeItem: (key: string) => mockRemoveItem(key) },
+}));
 
 describe('toAuthUser', () => {
   it('maps the Supabase user to the domain type', () => {
@@ -77,6 +87,34 @@ describe('session store', () => {
 
     expect(mockSignOut).toHaveBeenLastCalledWith({ scope: 'local' });
     expect(useSessionStore.getState().status).toBe('signedOut');
+  });
+
+  it('ends signed out even when the server sign-out never answers', async () => {
+    jest.useFakeTimers();
+    mockSignOut.mockImplementation(() => new Promise(() => undefined));
+    useSessionStore.getState().setUser({ id: 'u1', email: null, emailConfirmedAt: null });
+
+    const done = signOut();
+    await jest.advanceTimersByTimeAsync(SIGN_OUT_SERVER_WAIT_MS);
+    await done;
+    jest.useRealTimers();
+
+    expect(mockRemoveItem).toHaveBeenCalledTimes(1);
+    expect(mockClearUserData).toHaveBeenCalledTimes(1);
+    expect(useSessionStore.getState()).toMatchObject({ status: 'signedOut', user: null });
+  });
+
+  it('after deleting the account: signed out and wiped even when the local sign-out fails', async () => {
+    mockRemoveItem.mockClear();
+    mockSignOut.mockRejectedValue(new Error('refresh token not found'));
+    useSessionStore.getState().setUser({ id: 'u1', email: null, emailConfirmedAt: null });
+
+    await forgetDeletedAccount();
+
+    expect(mockSignOut).toHaveBeenCalledWith({ scope: 'local' });
+    expect(mockRemoveItem).toHaveBeenCalledTimes(1);
+    expect(mockClearUserData).toHaveBeenCalledTimes(1);
+    expect(useSessionStore.getState()).toMatchObject({ status: 'signedOut', user: null });
   });
 
   it('parks session changes during a password reset and applies the last one after', async () => {

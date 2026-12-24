@@ -52,10 +52,16 @@ export function toAuthFlowError(error: unknown): AuthFlowError {
   if (typeof code === 'string' && code in BY_CODE) {
     return new AuthFlowError(BY_CODE[code] ?? 'generic', code);
   }
-  // supabase-js reports a failed fetch (offline, DNS, timeout) as a retryable error with status 0.
+  // supabase-js reports a failed fetch (offline, DNS, timeout) as a retryable error with status 0;
+  // our request timeout (lib/fetchWithTimeout.ts) is an AbortError.
   const name = readField(error, 'name');
   const status = readField(error, 'status');
-  if (name === 'AuthRetryableFetchError' || status === 0 || error instanceof TypeError) {
+  if (
+    name === 'AuthRetryableFetchError' ||
+    name === 'AbortError' ||
+    status === 0 ||
+    error instanceof TypeError
+  ) {
     return new AuthFlowError('network', typeof code === 'string' ? code : undefined);
   }
   if (status === 429) return new AuthFlowError('rateLimited');
