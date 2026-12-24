@@ -87,6 +87,7 @@ function GatedStack() {
       <Stack.Protected guard={area === 'app'}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="event/[id]" />
+        <Stack.Screen name="reward/[id]" />
         <Stack.Screen
           name="check-in/scan"
           options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }}

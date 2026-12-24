@@ -6,8 +6,9 @@ import { useSignOut } from '@/features/auth/hooks';
 import { PassportGrid } from '@/features/passport/components/PassportGrid';
 import { VisitHistory } from '@/features/passport/components/VisitHistory';
 import { RewardsSection } from '@/features/rewards/components/RewardsSection';
+import { useRewards } from '@/features/rewards/hooks';
 import { notBuiltYet } from '@/features/shell/notBuiltYet';
-import { useMockData } from '@/lib/mockApi';
+import { useRefreshOnFocus } from '@/lib/useRefreshOnFocus';
 import { useTheme } from '@/theme';
 import { Button, ErrorState, Screen, Skeleton } from '@/ui';
 
@@ -33,8 +34,8 @@ export function ProfileScreen() {
   const signOut = useSignOut();
   const { spacing } = useTheme();
   const profile = useMyProfile();
-  // Rewards come from Supabase in stage 7; until then only the dev bypass shows the mock.
-  const showRewards = useMockData();
+  const rewards = useRewards();
+  useRefreshOnFocus([profile.refetch, rewards.refetch]);
 
   return (
     <Screen scroll contentContainerStyle={{ paddingTop: spacing.md }}>
@@ -49,9 +50,10 @@ export function ProfileScreen() {
             <ProgressBlock profile={profile.data} />
           </View>
           <PassportGrid />
-          {showRewards ? (
-            <RewardsSection tokens={profile.data.tokensAvailable} onOpen={notBuiltYet} />
-          ) : null}
+          <RewardsSection
+            tokens={profile.data.tokensAvailable}
+            onOpen={(id) => router.push(`/reward/${id}`)}
+          />
           <VisitHistory />
         </View>
       )}

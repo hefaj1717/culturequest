@@ -27,7 +27,7 @@ create function pg_temp.login(p_key text) returns void language sql as $$
     json_build_object('sub', (select id from fx where k = p_key), 'role', 'authenticated')::text, true);
 $$;
 
-select plan(45);
+select plan(48);
 
 select pg_temp.new_user('s1', '{student}');
 select pg_temp.new_user('s2', '{student}');
@@ -123,8 +123,13 @@ select results_eq($$select tokens, tokens_available from public.get_my_profile()
 select is((select status::text from public.my_redemption((select id from holds where k = 'coffee1'))), 'cancelled', 'my_redemption: cancelled');
 select pg_temp.login('barista');
 select is(public.redeem_reward_confirm((select code from holds where k = 'coffee1')) ->> 'error', 'invalid_code', 'a cancelled code cannot be confirmed');
+select is((select cooldown_until from public.my_rewards() where id = pg_temp.id('coffee')), null, 'cancelled hold: my_rewards shows no cooldown');
 select pg_temp.login('s2');
 select is((select stock_left from public.my_rewards() where id = pg_temp.id('coffee')), 1, 'cancelled hold frees the item');
+select is(public.redeem_reward_start(pg_temp.id('cake')) ->> 'success', 'true', 'cancelled hold frees the item for others too');
+reset role;
+update public.reward_redemptions set status = 'cancelled' where user_id = pg_temp.id('s2') and reward_id = pg_temp.id('cake');
+set local role authenticated;
 select pg_temp.login('s1');
 insert into holds select 'coffee2', (r ->> 'redemption_id')::uuid, r ->> 'code'
 from public.redeem_reward_start(pg_temp.id('coffee')) r;
@@ -142,6 +147,7 @@ select results_eq($$select tokens, tokens_available from public.get_my_profile()
 select is((select status::text from public.my_redemption((select id from holds where k = 'coffee2'))), 'expired',
   'my_redemption: pending past expires_at reads expired');
 select is((select active_redemption_id from public.my_rewards() where id = pg_temp.id('coffee')), null, 'expired hold is no longer active');
+select is((select cooldown_until from public.my_rewards() where id = pg_temp.id('coffee')), null, 'expired hold: my_rewards shows no cooldown');
 select results_eq($$select r ->> 'success', r ->> 'status' from public.redeem_reward_cancel((select id from holds where k = 'coffee2')) r$$,
   $$values ('true', 'expired')$$, 'cancel on an expired hold: success, status expired');
 select pg_temp.login('s2');

@@ -1,8 +1,12 @@
 import {
   addDays,
+  APP_TIME_ZONE,
   dayKey,
   dayPart,
+  formatCalendarDate,
+  formatClockTime,
   formatDayHeading,
+  formatDayMonth,
   formatNumber,
   formatTime,
   relativeDay,
@@ -50,5 +54,24 @@ describe('dates', () => {
     expect(dayPart(new Date(2026, 11, 8, 14))).toBe('afternoon');
     expect(dayPart(new Date(2026, 11, 8, 19))).toBe('evening');
     expect(dayPart(new Date(2026, 11, 8, 2))).toBe('evening');
+  });
+});
+
+describe('Lublin clock and Postgres values', () => {
+  it('formats a time and day in Europe/Warsaw when asked, whatever the phone zone', () => {
+    const lateNewYearsEve = new Date('2026-12-31T23:30:00Z');
+    expect(formatTime(lateNewYearsEve, 'pl', APP_TIME_ZONE)).toBe('00:30');
+    expect(formatDayMonth(lateNewYearsEve, 'pl', APP_TIME_ZONE)).toBe('1 stycznia');
+    expect(formatTime(lateNewYearsEve, 'pl', 'America/New_York')).toBe('18:30');
+  });
+
+  it('shows a calendar date the same in every zone', () => {
+    expect(formatCalendarDate('2027-01-05', 'pl')).toBe('5 stycznia');
+    expect(formatCalendarDate('2027-01-05', 'en')).toBe('5 January');
+  });
+
+  it('drops seconds and the leading zero of a wall-clock time', () => {
+    expect(formatClockTime('08:00:00')).toBe('8:00');
+    expect(formatClockTime('16:30:00')).toBe('16:30');
   });
 });

@@ -97,6 +97,15 @@ describe.each([
     expect(t('profile.tokens', { count: 22 })).toBe('22 żetony do wydania');
     expect(t('profile.tokens', { count: 1 })).toBe('1 żeton do wydania');
     // Fractions take the "other" form: "1,5 żetonu".
-    expect(t('profile.rewardCost', { count: 1.5 })).toMatch(/ żetonu$/);
+    expect(t('rewards.cost', { count: 1.5 })).toMatch(/ żetonu$/);
+  });
+
+  it('says "Brakuje 1 żetonu", "Brakuje 22 żetonów", "Raz na 7 dni"', () => {
+    expect(t('rewards.cost', { count: 22 })).toBe('22 żetony');
+    expect(t('rewards.cost', { count: 25 })).toBe('25 żetonów');
+    expect(t('rewards.state.missing', { count: 1 })).toBe('Brakuje 1 żetonu');
+    expect(t('rewards.state.missing', { count: 22 })).toBe('Brakuje 22 żetonów');
+    expect(t('rewards.details.cooldownRule', { count: 1 })).toBe('Raz dziennie');
+    expect(t('rewards.details.cooldownRule', { count: 7 })).toBe('Raz na 7 dni');
   });
 });

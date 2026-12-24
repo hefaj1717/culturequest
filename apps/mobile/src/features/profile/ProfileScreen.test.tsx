@@ -5,7 +5,10 @@ import { useMockApi } from '@/lib/mockApi';
 import { renderWithProviders } from '../../../test/renderWithProviders';
 import { ProfileScreen } from './ProfileScreen';
 
-jest.mock('expo-router', () => ({ router: { navigate: jest.fn(), push: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { navigate: jest.fn(), push: jest.fn() },
+  useFocusEffect: jest.fn(),
+}));
 
 beforeEach(() => useMockApi.setState({ mode: 'data', latencyMs: 0 }));
 

@@ -2,28 +2,37 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { EventRowSkeleton } from '@/features/events/components/EventRowSkeleton';
+import { useIsOnline } from '@/lib/network';
+import { useNow } from '@/lib/useNow';
 import { useTheme } from '@/theme';
 import { EmptyState, ErrorState, ListItem, SectionHeader } from '@/ui';
 
 import { useRewards } from '../hooks';
-import { sortRewardsByAvailability } from '../logic';
+import { sortRewards } from '../logic';
+import { useRewardLabels } from '../useRewardLabels';
 
 interface RewardsSectionProps {
+  /** Tokens not held by a code (`tokensAvailable` from the profile). */
   tokens: number;
   onOpen: (rewardId: string) => void;
 }
 
-/** Claimable first; the rest say how many tokens are missing instead of showing a padlock. */
+/** An active code and what can be claimed now on top; the rest say what stands in the way. */
 export function RewardsSection({ tokens, onOpen }: RewardsSectionProps) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
+  const now = useNow();
+  const online = useIsOnline();
+  const labels = useRewardLabels();
   const rewards = useRewards();
-  const items = sortRewardsByAvailability(rewards.data ?? [], tokens);
+  const items = sortRewards(rewards.data ?? [], tokens);
 
   return (
     <View style={{ gap: spacing.xxs }}>
       <SectionHeader title={t('profile.rewards')} />
-      {rewards.isPending ? (
+      {rewards.data === undefined && !online ? (
+        <EmptyState message={t('rewards.offlineEmpty')} />
+      ) : rewards.isPending ? (
         <View accessible accessibilityLabel={t('common.loading')}>
           <EventRowSkeleton />
           <EventRowSkeleton />
@@ -31,21 +40,17 @@ export function RewardsSection({ tokens, onOpen }: RewardsSectionProps) {
       ) : rewards.isError ? (
         <ErrorState onRetry={() => void rewards.refetch()} retrying={rewards.isFetching} />
       ) : items.length === 0 ? (
-        <EmptyState message={t('profile.rewardsEmpty')} />
+        <EmptyState message={t('rewards.empty')} />
       ) : (
-        items.map(({ reward, missing }, index) => (
+        items.map(({ reward, state }, index) => (
           <ListItem
             key={reward.id}
             title={reward.title}
-            subtitle={t('profile.rewardLine', {
+            subtitle={t('rewards.listLine', {
               partner: reward.partner.name,
-              cost: t('profile.rewardCost', { count: reward.tokenCost }),
+              cost: labels.cost(reward.tokenCost),
             })}
-            meta={
-              missing === 0
-                ? t('profile.rewardReady')
-                : t('profile.rewardMissing', { count: missing })
-            }
+            meta={labels.listState(reward, state, now)}
             onPress={() => onOpen(reward.id)}
             divider={index < items.length - 1}
           />

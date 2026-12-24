@@ -4,24 +4,44 @@
  */
 const NBSP = ' ';
 
+/**
+ * The city's clock. Things the server decides in Lublin time (reward hours, cooldowns) are shown
+ * in it whatever zone the phone is set to.
+ */
+export const APP_TIME_ZONE = 'Europe/Warsaw';
+
 export function localeFor(language: string): string {
   return language.startsWith('en') ? 'en-GB' : 'pl-PL';
 }
 
-/** "19:00" */
-export function formatTime(date: Date, language: string): string {
+/** "19:00". Without `timeZone`: the phone's zone. */
+export function formatTime(date: Date, language: string, timeZone?: string): string {
   return new Intl.DateTimeFormat(localeFor(language), {
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
+    timeZone,
   }).format(date);
 }
 
-/** "12 grudnia" / "12 December" */
-export function formatDayMonth(date: Date, language: string): string {
-  return new Intl.DateTimeFormat(localeFor(language), { day: 'numeric', month: 'long' }).format(
-    date,
-  );
+/** "12 grudnia" / "12 December". Without `timeZone`: the phone's zone. */
+export function formatDayMonth(date: Date, language: string, timeZone?: string): string {
+  return new Intl.DateTimeFormat(localeFor(language), {
+    day: 'numeric',
+    month: 'long',
+    timeZone,
+  }).format(date);
+}
+
+/** A calendar date from Postgres ("2027-01-05") as "5 stycznia", the same in every zone. */
+export function formatCalendarDate(isoDate: string, language: string): string {
+  return formatDayMonth(new Date(`${isoDate}T12:00:00Z`), language, 'UTC');
+}
+
+/** A wall-clock time from Postgres ("08:00:00") as "8:00". */
+export function formatClockTime(time: string): string {
+  const [hours = '0', minutes = '00'] = time.split(':');
+  return `${Number(hours)}:${minutes}`;
 }
 
 /** "Sobota 12 grudnia" / "Saturday 12 December" – used as a day heading. */

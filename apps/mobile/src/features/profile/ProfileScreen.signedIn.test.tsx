@@ -5,7 +5,10 @@ import { renderWithProviders } from '../../../test/renderWithProviders';
 import { ProfileScreen } from './ProfileScreen';
 
 jest.mock('@/lib/supabase', () => jest.requireActual('../../../test/supabaseMock').supabaseModule);
-jest.mock('expo-router', () => ({ router: { navigate: jest.fn(), push: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { navigate: jest.fn(), push: jest.fn() },
+  useFocusEffect: jest.fn(),
+}));
 
 const olaRow = {
   id: '10000000-0000-4000-8000-000000000001',
@@ -24,10 +27,34 @@ const olaRow = {
   next_level_xp: 300,
 };
 
+let rewardRows: unknown[] = [];
+
+const rewardRow = {
+  description: null,
+  partner_id: '30000000-0000-4000-8000-000000000003',
+  partner_name: 'Kawiarnia Ratuszowa',
+  partner_address: null,
+  image_url: null,
+  image_blurhash: null,
+  available_from: null,
+  available_until: null,
+  available_days: null,
+  available_start_time: null,
+  available_end_time: null,
+  redeem_cooldown_days: 7,
+  open_now: true,
+  stock_left: null,
+  cooldown_until: null,
+  active_redemption_id: null,
+  active_expires_at: null,
+};
+
 beforeEach(() => {
   resetMockSupabase();
+  rewardRows = [];
   mockSupabase.rpc.mockImplementation((name: string) => {
     if (name === 'get_my_profile') return Promise.resolve({ data: [olaRow], error: null });
+    if (name === 'my_rewards') return Promise.resolve({ data: rewardRows, error: null });
     if (name === 'my_passport') {
       return Promise.resolve({
         data: [
@@ -57,7 +84,28 @@ describe('ProfileScreen for a signed-in account', () => {
       await screen.findByText('Tu zobaczysz wydarzenia, na których zrobisz check-in.'),
     ).toBeOnTheScreen();
     expect(screen.queryByText('Tomek Wiśniewski')).toBeNull();
-    // Rewards are mocks until stage 7: hidden for a real account.
-    expect(screen.queryByText('Możesz odebrać teraz')).toBeNull();
+    expect(
+      await screen.findByText(
+        'Kawiarnie partnerskie dopiero dołączają. Nagrody pojawią się tu wkrótce.',
+      ),
+    ).toBeOnTheScreen();
+    // Never the made-up rewards of the dev bypass.
+    expect(screen.queryByText('Espresso albo herbata')).toBeNull();
+  });
+
+  it('lists real rewards: claimable first, the rest say what is missing', async () => {
+    rewardRows = [
+      { ...rewardRow, id: 'big', title: 'Kawa i ciasto dla dwóch osób', token_cost: 150 },
+      { ...rewardRow, id: 'coffee', title: 'Kawa filtrowana', token_cost: 20 },
+    ];
+    await renderWithProviders(<ProfileScreen />);
+
+    const coffee = await screen.findByText('Kawa filtrowana');
+    const big = screen.getByText('Kawa i ciasto dla dwóch osób');
+    expect(screen.getByText('Kawiarnia Ratuszowa · 20 żetonów')).toBeOnTheScreen();
+    expect(screen.getByText('Możesz odebrać teraz')).toBeOnTheScreen();
+    expect(screen.getByText('Brakuje 105 żetonów')).toBeOnTheScreen();
+    const texts = screen.getAllByText(/^Kawa/).map((node) => node.props.children);
+    expect(texts.indexOf(coffee.props.children)).toBeLessThan(texts.indexOf(big.props.children));
   });
 });

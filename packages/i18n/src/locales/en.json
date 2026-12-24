@@ -107,13 +107,6 @@
     "stampCollected": "{{place}}, collected {{date}}",
     "stampMissing": "{{place}}, not collected yet",
     "rewards": "Rewards",
-    "rewardCost_one": "{{count}} token",
-    "rewardCost_other": "{{count}} tokens",
-    "rewardLine": "{{partner}} · {{cost}}",
-    "rewardReady": "Ready to claim",
-    "rewardMissing_one": "{{count}} more token needed",
-    "rewardMissing_other": "{{count}} more tokens needed",
-    "rewardsEmpty": "Partner cafés are just joining. Rewards will show up here soon.",
     "history": "Recent check-ins",
     "historyLine": "{{date}} · {{place}} · +{{xp}} XP",
     "historyEmpty": "Events you check in at will show up here.",
@@ -494,6 +487,57 @@
       "notAllowed": "This account can't check in.",
       "offline": "No connection. Check-in needs the internet – try again when you have signal.",
       "generic": "Something went wrong. Scan the code again."
+    }
+  },
+  "rewards": {
+    "cost_one": "{{count}} token",
+    "cost_other": "{{count}} tokens",
+    "listLine": "{{partner}} · {{cost}}",
+    "empty": "Partner cafés are just joining. Rewards will show up here soon.",
+    "offlineEmpty": "No connection. We'll show rewards when you're back online.",
+    "notFound": "This reward is no longer on offer.",
+    "state": {
+      "activeCode": "You have an active code",
+      "outOfStock": "Out of stock for now",
+      "cooldown": "Again from {{date}}",
+      "missing_one": "{{count}} more token needed",
+      "missing_other": "{{count}} more tokens needed",
+      "closedSchedule": "Available {{schedule}}",
+      "closedFrom": "Available from {{date}}",
+      "closed": "Not available right now",
+      "ready": "Ready to claim"
+    },
+    "details": {
+      "costLine": "{{cost}} · you have {{balance}}",
+      "hours": "Pick-up hours: {{schedule}}",
+      "until": "On offer until {{date}}",
+      "from": "On offer from {{date}}",
+      "cooldownRule_one": "Once a day",
+      "cooldownRule_other": "Once every {{count}} days",
+      "redeem": "Claim",
+      "redeemHint": "The code works for 5 minutes. Claim it only at the counter.",
+      "showCode": "Show code",
+      "activeCode": "You have an active code. Show it at the counter.",
+      "outOfStock": "Out of stock for now. Check back later.",
+      "cooldown": "Available to you again from {{date}}.",
+      "missing_one": "You need {{count}} more token. You earn tokens with check-ins.",
+      "missing_other": "You need {{count}} more tokens. You earn tokens with check-ins.",
+      "closedSchedule": "Available {{schedule}}.",
+      "closedFrom": "Available from {{date}}.",
+      "closed": "Not available right now.",
+      "offline": "Claiming a reward needs an internet connection."
+    },
+    "dateTime": "{{date}}, {{time}}",
+    "timeRange": "{{start}}–{{end}}",
+    "everyDay": "every day",
+    "weekday": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
     }
   }
 }
