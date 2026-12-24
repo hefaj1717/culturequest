@@ -9,6 +9,10 @@ import { useWelcomeStore } from './welcomeStore';
 
 /** Starts following the session and tells the root layout which routes (or gate screen) to show. */
 export function useAppGate() {
+// React Compiler psuje przekierowanie po zalogowaniu na urządzeniu (czarny ekran).
+  // Nie usuwać bez testu na telefonie. Zob. welcomeHydrated / zewnętrzne store'y.
+  "use no memo";
+  
   const status = useAuthStatus();
   const onboarding = useOnboardingState();
   const signOut = useSignOut();
