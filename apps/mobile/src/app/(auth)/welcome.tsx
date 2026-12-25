@@ -1,9 +1,6 @@
-import { Redirect } from 'expo-router';
-
 import { WelcomeScreen } from '@/features/auth/WelcomeScreen';
-import { useWelcomeStore } from '@/features/auth/welcomeStore';
 
+/** Shown only until the intro is seen; (auth)/_layout sends everyone else to sign-in. */
 export default function WelcomeRoute() {
-  const seen = useWelcomeStore((state) => state.seen);
-  return seen ? <Redirect href="/sign-in" /> : <WelcomeScreen />;
+  return <WelcomeScreen />;
 }
